@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのバンバドロ基礎データ
 pokemonName: 'バンバドロ'
 dexNumber: 750
 usageRank: 156
-updatedDate: '2026-11-28'
+updatedDate: '2026-11-29'
 pubDate: '2026-11-21'
 draft: false
 

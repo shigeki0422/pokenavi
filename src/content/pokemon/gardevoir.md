@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのサーナイト基礎データ
 pokemonName: 'サーナイト'
 dexNumber: 282
 usageRank: 64
-updatedDate: '2026-11-28'
+updatedDate: '2026-11-29'
 pubDate: '2026-11-21'
 draft: false
 

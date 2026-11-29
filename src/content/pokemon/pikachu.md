@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのピカチュウ基礎データ
 pokemonName: 'ピカチュウ'
 dexNumber: 25
 usageRank: 175
-updatedDate: '2026-11-28'
+updatedDate: '2026-11-29'
 pubDate: '2026-11-21'
 draft: false
 

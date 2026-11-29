@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのピジョット基礎データ
 pokemonName: 'ピジョット'
 dexNumber: 18
 usageRank: 160
-updatedDate: '2026-11-28'
+updatedDate: '2026-11-29'
 pubDate: '2026-11-21'
 draft: false
 

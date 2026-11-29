@@ -21,6 +21,7 @@
 
 env: IN(suggest_cache.json) OUT(=IN) FP(panel_fingerprint.json) FORCE(0) MATCHUP_ONLY(0)
 """
+import hashlib
 import json
 import os
 import time
@@ -70,8 +71,15 @@ def refresh_matchup() -> None:
             n_spd += spd != r.get("speed")
             r["speed"] = spd
             n_res += 1
-    json.dump(cache, open(OUT, "w", encoding="utf-8"), ensure_ascii=False)
+    blob = json.dumps(cache, ensure_ascii=False)
+    before = open(OUT, "rb").read() if os.path.exists(OUT) else b""
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write(blob)
+    h_old = hashlib.sha256(before).hexdigest()
+    h_new = hashlib.sha256(blob.encode("utf-8")).hexdigest()
+    verdict = "内容に変化なし → Cloud Run 再デプロイ不要" if h_old == h_new else f"内容が変わった（{h_old[:12]} → {h_new[:12]}）→ Cloud Run 再デプロイが要る"
     print(f"{OUT}: {n_res}提案の相性（一覧の記号）と素早さを作り直した（変化 相性{n_chg}・素早さ{n_spd}）/ {time.time()-t0:.0f}s")
+    print(f"{OUT}: {verdict}")
 
 
 def main() -> None:
