@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのウインディ基礎データ
 pokemonName: 'ウインディ'
 dexNumber: 59
 usageRank: 123
-updatedDate: '2026-11-29'
+updatedDate: '2026-12-01'
 pubDate: '2026-11-21'
 draft: false
 

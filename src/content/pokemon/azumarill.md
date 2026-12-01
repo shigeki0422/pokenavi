@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのマリルリ基礎データ。
 pokemonName: 'マリルリ'
 dexNumber: 184
 usageRank: 93
-updatedDate: '2026-11-29'
+updatedDate: '2026-12-01'
 pubDate: '2026-11-21'
 draft: false
 analysisSlug: 'azumarill-analysis-m2'

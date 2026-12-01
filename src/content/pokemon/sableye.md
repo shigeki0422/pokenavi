@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのヤミラミ基礎データ。
 pokemonName: 'ヤミラミ'
 dexNumber: 302
 usageRank: 75
-updatedDate: '2026-11-29'
+updatedDate: '2026-12-01'
 pubDate: '2026-11-21'
 draft: false
 

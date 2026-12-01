@@ -5,7 +5,7 @@ pokemonName: 'スピンロトム'
 dexNumber: 479
 usageRank: 200
 imageForm: '04'
-updatedDate: '2026-11-29'
+updatedDate: '2026-12-01'
 pubDate: '2026-11-21'
 draft: false
 
