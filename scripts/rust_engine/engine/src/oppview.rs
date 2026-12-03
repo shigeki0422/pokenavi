@@ -117,6 +117,7 @@ impl OppView {
             l.エレキメイカー, l.グラスメイカー, l.サイコメイカー,
             l.いかく, l.ダウンロード, l.トレース, l.かんろなミツ, l.かわりもの,
             l.プレッシャー,
+            l.とくじょう, l.スロースタート,
         ];
         if entry_ab.contains(&ab) {
             self.on_ability(p.name, ab);

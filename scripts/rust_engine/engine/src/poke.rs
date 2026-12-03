@@ -239,6 +239,14 @@ pub struct Poke {
     pub substitute_hp: i64,
     pub transformed: bool,
     pub transform_backup: Option<Box<TransformBackup>>,
+    // ── M-D 追加 ──
+    /// スロースタートの残りターン（abilities.py `_slow_start`）
+    pub slow_start: i64,
+    /// きずなへんげ を使った（1回の対戦で1度だけ。`_bond_used`）
+    pub bond_used: bool,
+    /// ものまねハーブ の基準（相手の能力ランク・相手の名前。items.py `_mh_base` / `_mh_foe`）
+    pub mh_base: Option<[i32; 7]>,
+    pub mh_foe: Option<Sym>,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -279,6 +287,9 @@ impl Poke {
             spd = ((spd as f64) * 0.5).floor() as i64;
         }
         if self.syrup_count > 0 {
+            spd = ((spd as f64) * 0.5).floor() as i64;
+        }
+        if self.slow_start > 0 && self.ability == pack.sy.l.スロースタート {
             spd = ((spd as f64) * 0.5).floor() as i64;
         }
         spd
@@ -831,7 +842,7 @@ pub fn apply_status(pack: &Pack, p: &mut Poke, status: Sym, corrosion: bool, fie
     if ab == l.マグマのよろい && status == st.freeze {
         return false;
     }
-    if (ab == l.すいほう || ab == l.ねつこうかん) && status == st.burn {
+    if (ab == l.すいほう || ab == l.ねつこうかん || ab == l.みずのベール) && status == st.burn {
         return false;
     }
     if (ab == l.ふみん || ab == l.やるき || ab == l.スイートベール) && status == st.sleep {

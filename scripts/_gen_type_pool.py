@@ -164,10 +164,16 @@ def side_weights(nats):
 
 MEGA = {}
 MEGA_AB = {}
+# 同じ図鑑番号のフォームは同じメガ石を持つ（シャリタツ3形・ゲッコウガ2形）。mega_name_jp は
+# 一意なのでメガの行は1つしか置けず、フォーム名の種から引けるようここで図鑑番号で広げる
+_FORMS_BY_DEX = collections.defaultdict(list)
+for _n, _d in con.execute("select pokemon_name,dex_number from pokemon_base_stats"):
+    _FORMS_BY_DEX[_d].append(_n)
 for _r in con.execute(
-        "select base_pokemon_jp,mega_stone,attack,sp_attack,ability from pokemon_mega_stats"):
-    MEGA[(_r[0], _r[1])] = (_r[2], _r[3])
-    MEGA_AB[(_r[0], _r[1])] = _r[4]
+        "select base_pokemon_jp,mega_stone,attack,sp_attack,ability,base_dex from pokemon_mega_stats"):
+    for _sp in {_r[0], *_FORMS_BY_DEX.get(_r[5], [])}:
+        MEGA[(_sp, _r[1])] = (_r[2], _r[3])
+        MEGA_AB[(_sp, _r[1])] = _r[4]
 BASE = {r[0]: (r[1], r[2]) for r in
         con.execute("select pokemon_name,attack,sp_attack from pokemon_base_stats")}
 

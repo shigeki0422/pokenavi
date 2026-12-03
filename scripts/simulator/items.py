@@ -326,3 +326,61 @@ def on_item_consumed(poke: "BattlePokemon", logs: list) -> None:
     if poke.ability == "かるわざ" and poke.item is None:
         poke.stage_speed = min(6, poke.stage_speed + 2)
         logs.append(_sl(poke, f"{poke.name} の かるわざ！ 素早さが大幅に上がった！"))
+
+
+# ── M-D 追加の持ち物 ──────────────────────────────────────────────────────
+
+def assault_vest_blocks(poke: "BattlePokemon") -> bool:
+    """とつげきチョッキ: 変化技を出せない（ぶきようは道具の効果なし）"""
+    return poke.item == "とつげきチョッキ" and poke.ability != "ぶきよう"
+
+
+_ORB_STATUS = {"かえんだま": "burn", "どくどくだま": "badpoison"}
+
+
+def try_status_orb(poke: "BattlePokemon", field, logs: list) -> None:
+    """かえんだま/どくどくだま: ターン終了時（かそく 等の後）に自分をやけど/もうどくにする。
+    既に状態異常・タイプや特性で防がれる時は何も起きない。持ち物は消費しない"""
+    st = _ORB_STATUS.get(poke.item or "")
+    if st is None or not poke.is_alive or poke.ability == "ぶきよう" or poke.status is not None:
+        return
+    if poke.apply_status(st, field=field):
+        if st == "badpoison":
+            poke.bad_poison_count = 0
+        logs.append(_sl(poke, f"{poke.name} は {poke.item} で {'やけど' if st == 'burn' else 'もうどく'} になった！"))
+
+
+_MH_STATS = ("stage_attack", "stage_defense", "stage_sp_attack", "stage_sp_defense",
+             "stage_speed", "stage_accuracy", "stage_evasion")
+
+
+def mirror_herb_reset(holder: "BattlePokemon", foe) -> None:
+    """ものまねハーブ: 持ち主が場に出た時点の相手の能力ランクを基準として覚える"""
+    if foe is None:
+        holder._mh_base = None  # type: ignore
+        return
+    holder._mh_base = tuple(getattr(foe, s, 0) for s in _MH_STATS)  # type: ignore
+    holder._mh_foe = foe.name  # type: ignore
+
+
+def mirror_herb_check(holder: "BattlePokemon", foe, logs: list) -> None:
+    """ものまねハーブ: 相手の能力ランクが基準より上がっていたら、上がった分だけ自分も上げて消費する（1度だけ）。
+    基準は持ち主の登場時・前回の確認時の相手のランク。相手が入れ替わっていたら基準は0（登場後に上がった分）"""
+    if foe is None or holder is None:
+        return
+    cur = tuple(getattr(foe, s, 0) for s in _MH_STATS)
+    base = getattr(holder, "_mh_base", None)
+    if base is None:
+        base = cur
+    elif getattr(holder, "_mh_foe", None) != foe.name:
+        base = (0,) * len(_MH_STATS)
+    if holder.item == "ものまねハーブ" and holder.is_alive and holder.ability != "ぶきよう":
+        ups = [(s, c - b) for s, c, b in zip(_MH_STATS, cur, base) if c > b]
+        if ups:
+            for s, d in ups:
+                setattr(holder, s, min(6, getattr(holder, s, 0) + d))
+            holder.item = None
+            logs.append(_sl(holder, f"{holder.name} の ものまねハーブ！ 相手の能力上昇をまねした！"))
+            on_item_consumed(holder, logs)
+    holder._mh_base = cur  # type: ignore
+    holder._mh_foe = foe.name  # type: ignore

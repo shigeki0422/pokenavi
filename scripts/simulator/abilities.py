@@ -45,7 +45,8 @@ def _apply_forme_type(poke: "BattlePokemon", field: "BattleField", logs: list) -
 # ── 場に出た時 ──────────────────────────────────────────────────────────────
 
 def entry_ability(poke: "BattlePokemon", opponent: "BattlePokemon",
-                  field: "BattleField") -> list[str]:
+                  field: "BattleField", mega: bool = False) -> list[str]:
+    """mega=True はメガシンカで特性が変わった時の呼び出し（とくじょう は場に出た時だけ。REQUIREMENTS M-D）"""
     logs = []
     ab = poke.ability
 
@@ -78,6 +79,8 @@ def entry_ability(poke: "BattlePokemon", opponent: "BattlePokemon",
     _foe = bool(getattr(opponent, "is_alive", False))
     # いかく
     if ab == "いかく" and _foe:
+        _intim_atk0 = opponent.stage_attack
+        _intim_applied = False
         if opponent.ability == "ばんけん":
             opponent.stage_attack = min(6, opponent.stage_attack + 1)
             logs.append(f"{poke.name} の いかく！ しかし {opponent.name} の ばんけん で攻撃が上がった！")
@@ -95,21 +98,40 @@ def entry_ability(poke: "BattlePokemon", opponent: "BattlePokemon",
             opponent.stage_attack = min(6, opponent.stage_attack + 1)
             logs.append(f"{poke.name} の いかく！ しかし {opponent.name} の あまのじゃく で攻撃が上がった！")
         else:
+            _intim_applied = True
             _before = opponent.stage_attack
             opponent.stage_attack = max(-6, opponent.stage_attack - 1)
             logs.append(f"{poke.name} の いかく！ {opponent.name} の攻撃が下がった！")
             # まけんき・かちき: いかくで下げられても発動する（実際に下がったときだけ。abilities.rs と同じ）
             if opponent.stage_attack < _before:
                 on_stat_lowered(opponent, logs)
+        # ビビリだま: いかくを受けたら素早さ+1（特性で防いでも発動。攻撃が既に-6で下がらない時・素早さ+6の時は発動しない。Showdown Adrenaline Orb）
+        if opponent.item == "ビビリだま" and opponent.ability != "ぶきよう" and opponent.stage_speed < 6 \
+                and not (_intim_applied and _intim_atk0 <= -6):
+            opponent.stage_speed = min(6, opponent.stage_speed + 1)
+            opponent.item = None
+            logs.append(f"{opponent.name} の ビビリだま！ 素早さが上がった！")
+            from .items import on_item_consumed
+            on_item_consumed(opponent, logs)
 
-    # ダウンロード
+    # ダウンロード（ランク補正込みの防御 < 特防 なら攻撃+1、それ以外＝同値も含めて特攻+1。Showdown Download）
     if ab == "ダウンロード" and _foe:
-        if opponent.defense <= opponent.sp_defense:
+        if opponent.get_effective_stat("defense") < opponent.get_effective_stat("sp_defense"):
             poke.stage_attack = min(6, poke.stage_attack + 1)
             logs.append(f"{poke.name} の ダウンロード：攻撃が上がった！")
         else:
             poke.stage_sp_attack = min(6, poke.stage_sp_attack + 1)
             logs.append(f"{poke.name} の ダウンロード：特攻が上がった！")
+
+    # とくじょう（メガシャリタツ）: 場に出るたびに特攻+1。メガシンカで特性が変わった時には発動しない
+    if ab == "とくじょう" and not mega:
+        poke.stage_sp_attack = min(6, poke.stage_sp_attack + 1)
+        logs.append(f"{poke.name} の とくじょう！ 特攻が上がった！")
+
+    # スロースタート: 場に出てから5ターンの間 攻撃・素早さが半分（ターン終了時に残りを減らす）
+    if ab == "スロースタート" and not mega:
+        poke._slow_start = 5  # type: ignore
+        logs.append(f"{poke.name} は 調子が 上がらない！")
 
     # てんきや/ぎたい（登場時に天候・フィールドでタイプ変化）
     if ab in ("てんきや", "ぎたい"):
@@ -265,6 +287,18 @@ def on_after_hit(attacker: "BattlePokemon", defender: "BattlePokemon",
         defender.stage_attack = min(6, defender.stage_attack + 1)
         logs.append(f"{defender.name} の ねつこうかん！ 攻撃が上がった！")
 
+    # みずがため（みず技のダメージを受けると防御+2）
+    if alive and ab == "みずがため" and move.type == "みず":
+        defender.stage_defense = min(6, defender.stage_defense + 2)
+        logs.append(f"{defender.name} の みずがため！ 防御がぐーんと上がった！")
+
+    # へんしょく（受けた技のタイプに自分のタイプが変わる。既にそのタイプを持っていれば変わらない）
+    if alive and ab == "へんしょく" and move.category != "status" and move.type \
+            and move.type not in (defender.type1, defender.type2):
+        defender.type1 = move.type
+        defender.type2 = None
+        logs.append(f"{defender.name} の へんしょく！ {move.type} タイプになった！")
+
     # 接触技を受けた時の防御側特性（技の後の反応なので かたやぶり系でも発動する）
     if _contact and attacker.is_alive:
         if ab == "ほのおのからだ" and random.random() < 0.30:
@@ -355,6 +389,9 @@ def on_absorb(defender: "BattlePokemon", move_type: str, logs: list) -> None:
         if not getattr(defender, "_flash_fire_active", False):
             defender._flash_fire_active = True  # type: ignore
             logs.append(f"{defender.name} の もらいび が発動！")
+    if ab == "よびみず" and move_type == "みず":
+        defender.stage_sp_attack = min(6, defender.stage_sp_attack + 1)
+        logs.append(f"{defender.name} の よびみず！ 特攻が上がった！")
     if ab == "でんきエンジン" and move_type == "でんき":
         defender.stage_speed = min(6, defender.stage_speed + 1)
         logs.append(f"{defender.name} の でんきエンジン！ 素早さが上がった！")
@@ -391,6 +428,13 @@ def on_ko(attacker: "BattlePokemon", logs: list) -> None:
         _best = max(_cand, key=lambda k: _cand[k])
         setattr(attacker, _best, min(6, getattr(attacker, _best) + 1))
         logs.append(f"{attacker.name} の うなぎのぼり！ 最も高い能力が上がった！")
+
+    # きずなへんげ（チャンピオンズ版）: 攻撃で相手を倒すと攻撃・特攻・素早さ+1。1回の対戦で1度だけ（フォルムチェンジはしない）
+    if ab == "きずなへんげ" and attacker.is_alive and not getattr(attacker, "_bond_used", False):
+        attacker._bond_used = True  # type: ignore
+        for _st in ("stage_attack", "stage_sp_attack", "stage_speed"):
+            setattr(attacker, _st, min(6, getattr(attacker, _st) + 1))
+        logs.append(f"{attacker.name} の きずなへんげ！ 攻撃・特攻・素早さが上がった！")
 
 
 
@@ -459,6 +503,12 @@ def eot_late_ability(poke: "BattlePokemon", field: "BattleField", logs: list) ->
     # かそく
     if ab == "かそく" and not getattr(poke, "_switched_this_turn", False):
         poke.stage_speed = min(6, poke.stage_speed + 1)
+
+    # スロースタート: 残りターンを減らす（0で解ける）
+    if getattr(poke, "_slow_start", 0) > 0:
+        poke._slow_start -= 1  # type: ignore
+        if poke._slow_start == 0 and ab == "スロースタート":
+            logs.append(f"{poke.name} は 調子を 取り戻した！")
 
     # てんきや/ぎたい（ターン終わりに天候・フィールドでタイプ再計算）
     if ab in ("てんきや", "ぎたい"):
@@ -579,6 +629,7 @@ IMMUNITY_ABILITIES = {
     "こんがりボディ": {"type": "ほのお"},
     "かんそうはだ": {"type": "みず"},   # 回復として扱う
     "そうしょく":   {"type": "くさ"},
+    "よびみず":     {"type": "みず"},
     "どしょく":     {"type": "じめん"},
     "ぼうだん":     {},  # 弾技全般
 }
@@ -607,7 +658,7 @@ def check_move_immunity(defender: "BattlePokemon", move_type: str,
     if ab in ("ちくでん", "ひらいしん", "でんきエンジン") and move_type == "でんき":
         return True
 
-    if ab == "ちょすい" and move_type == "みず":
+    if ab in ("ちょすい", "よびみず") and move_type == "みず":
         return True
 
     if ab in ("もらいび",) and move_type == "ほのお":
@@ -654,7 +705,7 @@ NO_SINGLE_BATTLE_EFFECT = {
     # ダブルバトル専用（味方への効果のため1v1では発動しない）
     "いやしのこころ", "おもてなし", "きみょうなくすり", "きょうせい",
     "テレパシー", "フラワーベール", "フレンドガード", "プラス", "マイナス",
-    "レシーバー", "すじがねいり",
+    "レシーバー", "しれいとう", "きょうえん",
     # 性別未実装のため発動しない
     "とうそうしん", "メロメロボディ",
     # 野生からの逃走だけの特性（トレーナー同士の対戦の交代には効かない。監査200 #8）

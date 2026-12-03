@@ -366,6 +366,15 @@ def calc_damage(
             and field is not None and getattr(field, "grassy_terrain", False):
         dfs = math.floor(dfs * 1.5)
 
+    # とつげきチョッキ（特防1.5倍。特防を参照する技だけ。ぶきようは道具の効果なし）
+    if not _uses_defense and defender.item == "とつげきチョッキ" and defender.ability != "ぶきよう":
+        dfs = math.floor(dfs * 1.5)
+
+    # スロースタート（場に出てから5ターン 攻撃が半分）
+    if _cat == "physical" and move.name_jp != "ボディプレス" and attacker.ability == "スロースタート" \
+            and getattr(attacker, "_slow_start", 0) > 0:
+        atk = math.floor(atk * 0.5)
+
     # ちからもち / ヨガパワー（物理攻撃×2）
     if move.category == "physical" and attacker.ability in ("ちからもち", "ヨガパワー"):
         atk = atk * 2
@@ -652,7 +661,7 @@ def _effective_power(attacker, defender, move, field, eff_type: str = "") -> int
         power = 100 if effective_weather(field, attacker) else 50
     elif move.name_jp in ("くさむすび", "けたぐり"):
         power = _weight_power(_eff_weight(defender))
-    elif move.name_jp in ("しおふき", "ふんか"):
+    elif move.name_jp in ("しおふき", "ふんか", "ドラゴンエナジー"):
         power = max(1, math.floor(150 * attacker.hp / attacker.max_hp))
     elif move.name_jp in ("アシストパワー", "つけあがる"):
         rank_sum = sum(max(0, getattr(attacker, s, 0))
@@ -691,6 +700,10 @@ def _effective_power(attacker, defender, move, field, eff_type: str = "") -> int
         elif ratio > 0.104: power = 100
         elif ratio > 0.031: power = 150
         else:               power = 200
+    elif move.name_jp == "にぎりつぶす":
+        # 相手のHP比で威力変動（最大120）
+        ratio = defender.hp / defender.max_hp if defender.max_hp > 0 else 1.0
+        power = max(1, math.floor(120 * ratio))
     elif move.name_jp == "ハードプレス":
         # 相手のHP比で威力変動（最大100）
         ratio = defender.hp / defender.max_hp if defender.max_hp > 0 else 1.0
@@ -711,7 +724,7 @@ def _effective_power(attacker, defender, move, field, eff_type: str = "") -> int
             "こだわりハチマキ": 130,
             "こだわりメガネ":    90, "こだわりスカーフ":  90,
             "ゴツゴツメット":    80, "くろおび":          80,
-            "きあいのタスキ":    60, "じゅうなんチョッキ": 60,
+            "きあいのタスキ":    60, "とつげきチョッキ":   80,
             "いのちのたま":      30, "くろいヘドロ":       30,
             "メタルコート":      30, "シルクのスカーフ":   20,
             "たべのこし":        20, "どくバリ":           50,
@@ -871,6 +884,12 @@ def _apply_attacker_ability(dmg, attacker, defender, move, field, critical,
     elif ab == "はりこみ" and getattr(defender, "_switched_this_turn", False):
         dmg = math.floor(dmg * 2.0)
     elif ab == "はがねのせいしん" and mtype == "はがね":
+        dmg = math.floor(dmg * 1.5)
+    elif ab == "トランジスタ" and mtype == "でんき":
+        dmg = math.floor(dmg * 1.3)
+    elif ab == "りゅうのあぎと" and mtype == "ドラゴン":
+        dmg = math.floor(dmg * 1.5)
+    elif ab == "どくぼうそう" and move.category == "physical" and attacker.status in ("poison", "badpoison"):
         dmg = math.floor(dmg * 1.5)
     elif ab == "そうだいしょう":
         boost = 1.0 + 0.1 * min(5, attacker.fainted_allies)

@@ -64,3 +64,9 @@ _local/
 
 # Cloudflare Pages Functions のローカル用シークレット
 .dev.vars
+
+# エージェント用の一時ワークツリー（git add -A が embedded repo として拾うため）
+.claude/worktrees/
+
+# ADBクロールの生画像（42GB・12万ファイル。destructive_guard.py が削除を防いでいる実体資産）
+crawl_data/

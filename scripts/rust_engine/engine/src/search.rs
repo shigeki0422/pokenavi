@@ -187,7 +187,7 @@ pub fn futile_move(pack: &Pack, me_s: &Side, op_s: &Side, mv: &crate::damage::DM
     let n = pack.intern.resolve(mv.name);
     let tc = &pack.tc;
     let st = &pack.sy.st;
-    if mv.category == Cat::Status && me.taunt_count > 0 {
+    if mv.category == Cat::Status && (me.taunt_count > 0 || crate::items::assault_vest_blocks(pack, me)) {
         return true;
     }
     if me.throat_chop_count > 0 && pack.flags(mv.name).sound {

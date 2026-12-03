@@ -2645,7 +2645,7 @@ check("じょおうのいげん 通常技は通る", _pq2.hp < _hq2, f"hp={_pq2.
 # 単体バトルで効果のない特性（ダブル専用/性別/情報のみ）：1v1で正常動作（no-op）を明示検証
 from simulator.abilities import NO_SINGLE_BATTLE_EFFECT as _NSE
 _noeff = ["いやしのこころ", "おもてなし", "きみょうなくすり", "きょうせい", "テレパシー",
-          "フラワーベール", "フレンドガード", "プラス", "マイナス", "レシーバー", "すじがねいり",
+          "フラワーベール", "フレンドガード", "プラス", "マイナス", "レシーバー", "しれいとう", "きょうえん",
           "とうそうしん", "メロメロボディ", "にげあし"]
 check("効果なし特性リストが文書と一致", set(_noeff) == _NSE, f"diff={set(_noeff) ^ _NSE}")
 for _ab_ne in _noeff:
@@ -11973,6 +11973,338 @@ try:
           _mc63(_O63[:4], 2, 100_000) == _mc63(_P63[:1] + _O63[:4], 2, 100_000 - 7919)[1:])
 except Exception as _e63:
     check("63 側の交互のテストが実行できる", False, f"{type(_e63).__name__}: {_e63}")
+
+print("\n=== 64. M-D（2026/12/2〜）新特性・新アイテム・バランス調整・新メガ ===")
+from simulator.abilities import entry_ability as _ea64, check_move_immunity as _cmi64, on_ko as _onko64, NO_SINGLE_BATTLE_EFFECT as _NOS64
+from simulator.abilities import eot_late_ability as _eotl64
+from simulator.ai import _filter_valid_by_lock as _fvl64
+from simulator.items import mirror_herb_check as _mhc64, mirror_herb_reset as _mhr64
+from simulator.battle import Action as _A64
+
+def _turn64(p1, p2, m1, m2, f=None):
+    _b = Battle(BattleSide([p1]), BattleSide([p2]), f or BattleField())
+    _b.resume(_Force(m1), _Force(m2), max_turns=1)
+    return _b
+
+# よびみず（みずタイプの技を無効にして特攻+1）
+_yb = make_poke(type1="ドラゴン", ability="よびみず", hp_b=200)
+execute(make_poke(type1="みず", spatk_b=150), _yb, "なみのり")
+check("よびみず みず技は無効でダメージ0", _yb.hp == _yb.max_hp, f"hp={_yb.hp}/{_yb.max_hp}")
+check("よびみず みず技を受けて特攻+1", _yb.stage_sp_attack == 1, f"stage_sp_attack={_yb.stage_sp_attack}")
+_yb2 = make_poke(type1="ドラゴン", ability="よびみず", hp_b=200)
+execute(make_poke(type1="ほのお", spatk_b=150), _yb2, "かえんほうしゃ")
+check("よびみず ほのお技は通り特攻も変化なし(負例)", _yb2.hp < _yb2.max_hp and _yb2.stage_sp_attack == 0)
+check("よびみず check_move_immunity みず=True/くさ=False", _cmi64(_yb2, "みず", "なみのり") and not _cmi64(_yb2, "くさ", "ギガドレイン"))
+
+# みずのベール（やけど状態にならない）
+check("みずのベール やけどにならない", make_poke(ability="みずのベール").apply_status("burn") is False)
+_mv64 = make_poke(ability="みずのベール"); _mv64.apply_status("paralysis")
+check("みずのベール まひは通る(負例)", _mv64.status == "paralysis")
+
+# みずがため（みず技のダメージで防御+2）
+_mg64 = make_poke(type1="ほのお", type2="はがね", ability="みずがため", hp_b=255, spdef_b=200)
+execute(make_poke(type1="みず", spatk_b=50), _mg64, "なみのり")
+check("みずがため みず技で防御+2", _mg64.stage_defense == 2, f"stage_defense={_mg64.stage_defense}")
+_mg64b = make_poke(type1="ほのお", type2="はがね", ability="みずがため", hp_b=255, spdef_b=200)
+execute(make_poke(type1="でんき", spatk_b=50), _mg64b, "10まんボルト")
+check("みずがため でんき技では防御が変動しない(負例)", _mg64b.stage_defense == 0)
+
+# とくじょう（場に出るたびに特攻+1。メガシンカで特性が変わった時は発動しない）
+_tj64 = make_poke(ability="とくじょう"); _ea64(_tj64, make_poke(), BattleField())
+check("とくじょう 場に出て特攻+1", _tj64.stage_sp_attack == 1, f"stage_sp_attack={_tj64.stage_sp_attack}")
+_tj64m = make_poke(ability="とくじょう"); _ea64(_tj64m, make_poke(), BattleField(), mega=True)
+check("とくじょう メガシンカ時は発動しない(負例)", _tj64m.stage_sp_attack == 0)
+
+# きずなへんげ（攻撃で相手を倒すと攻撃・特攻・素早さ+1。1回の対戦で1度だけ）
+_kz64 = make_poke(ability="きずなへんげ", atk_b=200)
+_kz64v = make_poke(hp_b=10, def_b=10); _kz64v.hp = 1
+execute(_kz64, _kz64v, "たいあたり")
+check("きずなへんげ 倒すと攻撃・特攻・素早さ+1",
+      (_kz64.stage_attack, _kz64.stage_sp_attack, _kz64.stage_speed) == (1, 1, 1),
+      f"{(_kz64.stage_attack, _kz64.stage_sp_attack, _kz64.stage_speed)}")
+_kz64v2 = make_poke(hp_b=10, def_b=10); _kz64v2.hp = 1
+execute(_kz64, _kz64v2, "たいあたり")
+check("きずなへんげ 2回目の撃破では上がらない(1度だけ)", (_kz64.stage_attack, _kz64.stage_speed) == (1, 1))
+_kz64n = make_poke(ability="きずなへんげ", atk_b=10)
+execute(_kz64n, make_poke(hp_b=255, def_b=200), "たいあたり")
+check("きずなへんげ 倒さなければ上がらない(負例)", _kz64n.stage_attack == 0 and _kz64n.stage_speed == 0)
+check("きずなへんげ 特性の変化(フォルムチェンジ)はしない", _kz64.ability == "きずなへんげ")
+
+# どくぼうそう（どく状態の時、物理技の威力1.5倍）
+_dk64 = make_poke(ability="どくぼうそう"); _dk64t = make_poke(hp_b=255)
+_dk64_0 = dmg(_dk64, _dk64t, "たいあたり"); _dk64.status = "poison"
+check("どくぼうそう どく状態で物理1.5倍", near(dmg(_dk64, _dk64t, "たいあたり") / _dk64_0, 1.5))
+_dk64.status = "badpoison"
+check("どくぼうそう もうどくでも物理1.5倍", near(dmg(_dk64, _dk64t, "たいあたり") / _dk64_0, 1.5))
+check("どくぼうそう 特殊技は等倍(負例)", near(dmg(_dk64, _dk64t, "りゅうのいぶき") / dmg(make_poke(), _dk64t, "りゅうのいぶき"), 1.0))
+_dk64.status = "burn"
+check("どくぼうそう やけどでは上がらない(負例・やけどで半減)", near(dmg(_dk64, _dk64t, "たいあたり") / _dk64_0, 0.5))
+
+# へんしょく（受けた技のタイプに自分のタイプが変わる）
+_hs64 = make_poke(type1="ノーマル", ability="へんしょく", hp_b=255, spdef_b=200)
+execute(make_poke(type1="ほのお", spatk_b=30), _hs64, "かえんほうしゃ")
+check("へんしょく ほのお技を受けてほのおタイプに", (_hs64.type1, _hs64.type2) == ("ほのお", None), f"{_hs64.type1}/{_hs64.type2}")
+_hs64b = make_poke(type1="ノーマル", ability="へんしょく")
+execute(make_poke(type1="みず"), _hs64b, "いやなおと")
+check("へんしょく 変化技ではタイプは不変(負例)", _hs64b.type1 == "ノーマル")
+
+# ダウンロード（ランク補正込みの 防御<特防 なら攻撃+1、それ以外は特攻+1）
+for _lbl, _db, _sdb, _stg, _want in (("防御が低い→攻撃+1", 80, 120, 0, "stage_attack"),
+                                     ("特防が低い→特攻+1", 120, 80, 0, "stage_sp_attack"),
+                                     ("同値→特攻+1", 100, 100, 0, "stage_sp_attack"),
+                                     ("防御ランク+2で防御が高くなる→特攻+1", 80, 100, 2, "stage_sp_attack")):
+    _dl64 = make_poke(ability="ダウンロード"); _dl64o = make_poke(def_b=_db, spdef_b=_sdb); _dl64o.stage_defense = _stg
+    _ea64(_dl64, _dl64o, BattleField())
+    _other = "stage_sp_attack" if _want == "stage_attack" else "stage_attack"
+    check(f"ダウンロード {_lbl}", getattr(_dl64, _want) == 1 and getattr(_dl64, _other) == 0,
+          f"A={_dl64.stage_attack} C={_dl64.stage_sp_attack}")
+
+# スロースタート（場に出てから5ターン 攻撃・素早さが半分）
+_ss64 = make_poke(ability="スロースタート", spd_b=100); _ss64t = make_poke(hp_b=255)
+_ss64_0 = dmg(_ss64, _ss64t, "たいあたり"); _ss64_s0 = _ss64.get_effective_speed()
+_ea64(_ss64, make_poke(), BattleField())
+check("スロースタート 登場で残り5ターン", getattr(_ss64, "_slow_start", 0) == 5)
+check("スロースタート 物理技の攻撃が半分(0.5)", near(dmg(_ss64, _ss64t, "たいあたり") / _ss64_0, 0.5))
+check("スロースタート 素早さが半分(0.5)", _ss64.get_effective_speed() == _ss64_s0 // 2,
+      f"{_ss64.get_effective_speed()} vs {_ss64_s0}")
+check("スロースタート 特殊技は等倍(負例)", near(dmg(_ss64, _ss64t, "りゅうのいぶき") / dmg(make_poke(), _ss64t, "りゅうのいぶき"), 1.0))
+for _ in range(4):
+    _eotl64(_ss64, BattleField(), [])
+check("スロースタート 4ターン後はまだ半分", _ss64.get_effective_speed() == _ss64_s0 // 2)
+_eotl64(_ss64, BattleField(), [])
+check("スロースタート 5ターン後に元に戻る(負例)", _ss64.get_effective_speed() == _ss64_s0 and near(dmg(_ss64, _ss64t, "たいあたり") / _ss64_0, 1.0))
+from simulator.opponent_view import OpponentView as _OV64
+for _ab64v in ("スロースタート", "とくじょう"):
+    _ov64 = _OV64("t"); _ov64.on_enter(make_poke(name="X" + _ab64v, ability=_ab64v))
+    check(f"{_ab64v} 登場時に相手へ特性が公開される", _ov64._get("X" + _ab64v).known_ability == _ab64v)
+_ov64n = _OV64("t"); _ov64n.on_enter(make_poke(name="Xn", ability="へんしょく"))
+check("へんしょく 登場時には公開されない(負例)", _ov64n._get("Xn").known_ability is None)
+_ss64m = make_poke(ability="スロースタート"); _ea64(_ss64m, make_poke(), BattleField(), mega=True)
+check("スロースタート メガシンカ時の呼び出しでは数え直さない", getattr(_ss64m, "_slow_start", 0) == 0)
+
+# トランジスタ（でんき技の威力1.3倍）
+_tr64t = make_poke(hp_b=255)
+check("トランジスタ でんき技1.3倍", near(dmg(make_poke(ability="トランジスタ"), _tr64t, "10まんボルト") / dmg(make_poke(), _tr64t, "10まんボルト"), 1.3))
+check("トランジスタ 非でんき技は等倍(負例)", near(dmg(make_poke(ability="トランジスタ"), _tr64t, "なみのり") / dmg(make_poke(), _tr64t, "なみのり"), 1.0))
+
+# りゅうのあぎと（ドラゴン技の威力1.5倍）
+check("りゅうのあぎと ドラゴン技1.5倍", near(dmg(make_poke(ability="りゅうのあぎと"), _tr64t, "りゅうのはどう") / dmg(make_poke(), _tr64t, "りゅうのはどう"), 1.5))
+check("りゅうのあぎと 非ドラゴン技は等倍(負例)", near(dmg(make_poke(ability="りゅうのあぎと"), _tr64t, "なみのり") / dmg(make_poke(), _tr64t, "なみのり"), 1.0))
+
+# しれいとう・きょうえん（味方への効果＝シングルでは何もしない）
+for _ab64 in ("しれいとう", "きょうえん"):
+    _np64 = make_poke(ability=_ab64); _np64o = make_poke(); _np64o.stage_attack = 2
+    _ea64(_np64, _np64o, BattleField())
+    check(f"{_ab64} シングルでは効果なし(能力変化なし)", _ab64 in _NOS64 and all(
+        getattr(_np64, s) == 0 for s in ("stage_attack", "stage_defense", "stage_sp_attack", "stage_sp_defense", "stage_speed")))
+
+# すじがねいり（12/2: 相手のみがわりを無視して技を出せる）
+_sg64d = make_poke(hp_b=255, def_b=150); _sg64d._substitute_hp = 50
+execute(make_poke(ability="すじがねいり"), _sg64d, "たいあたり")
+check("すじがねいり みがわりを無視して本体にダメージ", _sg64d.hp < _sg64d.max_hp and _sg64d._substitute_hp == 50,
+      f"hp={_sg64d.hp} sub={_sg64d._substitute_hp}")
+_sg64n = make_poke(hp_b=255, def_b=150); _sg64n._substitute_hp = 50
+execute(make_poke(ability="しんりょく"), _sg64n, "たいあたり")
+check("すじがねいり以外はみがわりが受ける(負例)", _sg64n.hp == _sg64n.max_hp and _sg64n._substitute_hp < 50)
+_sg64s = make_poke(hp_b=255); _sg64s._substitute_hp = 50
+execute(make_poke(ability="すじがねいり"), _sg64s, "でんじは")
+check("すじがねいり みがわりを無視して変化技も通る", _sg64s.status == "paralysis")
+
+# もらいび（12/2: 発動後のほのお威力アップはメガシンカ後も引き継ぐ。交代で消える）
+_mr64 = _bfs(_pps("ヒードラン@ヒードラナイト:ひかえめ:かえんほうしゃ|ラスターカノン|だいちのちから|まもる:2/0/0/32/0/32:もらいび"), _Lx, season="M-8", randomize=False)
+_mr64t = make_poke(hp_b=255, spdef_b=200)
+_mr64.do_mega_evolve(); _mr64_0 = dmg(_mr64, _mr64t, "かえんほうしゃ"); _mr64._flash_fire_active = False
+_mr64 = _bfs(_pps("ヒードラン@ヒードラナイト:ひかえめ:かえんほうしゃ|ラスターカノン|だいちのちから|まもる:2/0/0/32/0/32:もらいび"), _Lx, season="M-8", randomize=False)
+execute(make_poke(type1="ほのお", spatk_b=100), _mr64, "かえんほうしゃ")
+check("もらいび ほのお技を受けて発動", getattr(_mr64, "_flash_fire_active", False) is True and _mr64.hp == _mr64.max_hp)
+_mr64.do_mega_evolve()
+check("もらいび メガシンカ後(みずがため)もほのお1.5倍を引き継ぐ", _mr64.ability == "みずがため" and near(dmg(_mr64, _mr64t, "かえんほうしゃ") / _mr64_0, 1.5))
+_mr64s = BattleSide([_mr64, make_poke()]); _mr64s.switch_to(1)
+check("もらいび 交代で解ける(負例)", getattr(_mr64, "_flash_fire_active", False) is False)
+
+# ── 持ち物 ──
+# かえんだま / どくどくだま（ターン終わりに自分をやけど/もうどく。既に状態異常・タイプ免疫では発動しない）
+for _orb, _st64 in (("かえんだま", "burn"), ("どくどくだま", "badpoison")):
+    _ob64 = make_poke(item=_orb, moves=["まもる"], hp_b=255)
+    _turn64(_ob64, make_poke(moves=["なまける"]), "まもる", "なまける")
+    check(f"{_orb} ターン終わりに{_st64}になる", _ob64.status == _st64 and _ob64.item == _orb, f"status={_ob64.status}")
+    _ob64p = make_poke(item=_orb, moves=["まもる"], hp_b=255); _ob64p.status = "paralysis"
+    _turn64(_ob64p, make_poke(moves=["なまける"]), "まもる", "なまける")
+    check(f"{_orb} 既にまひなら発動しない(負例)", _ob64p.status == "paralysis")
+_ob64f = make_poke(type1="ほのお", item="かえんだま", moves=["まもる"])
+_turn64(_ob64f, make_poke(moves=["なまける"]), "まもる", "なまける")
+check("かえんだま ほのおタイプはやけどしない(負例)", _ob64f.status is None)
+_ob64s = make_poke(type1="はがね", item="どくどくだま", moves=["まもる"])
+_turn64(_ob64s, make_poke(moves=["なまける"]), "まもる", "なまける")
+check("どくどくだま はがねタイプはもうどくにならない(負例)", _ob64s.status is None)
+_ob64k = make_poke(item="かえんだま", ability="ぶきよう", moves=["まもる"])
+_turn64(_ob64k, make_poke(moves=["なまける"]), "まもる", "なまける")
+check("かえんだま ぶきようは発動しない(負例)", _ob64k.status is None)
+
+# とつげきチョッキ（特防1.5倍・変化技を出せない）
+_av64 = make_poke(hp_b=255, spdef_b=100); _av64n = make_poke(hp_b=255, spdef_b=100)
+_av64.item = "とつげきチョッキ"
+check("とつげきチョッキ 特殊技の被ダメ 1/1.5", near(dmg(make_poke(spatk_b=150), _av64, "なみのり") * 1.5, dmg(make_poke(spatk_b=150), _av64n, "なみのり")))
+check("とつげきチョッキ 物理技は等倍(負例)", near(dmg(make_poke(atk_b=150), _av64, "たいあたり") / dmg(make_poke(atk_b=150), _av64n, "たいあたり"), 1.0))
+check("とつげきチョッキ サイコショックは防御参照なので等倍(負例)", near(dmg(make_poke(spatk_b=150), _av64, "サイコショック") / dmg(make_poke(spatk_b=150), _av64n, "サイコショック"), 1.0))
+_av64u = make_poke(item="とつげきチョッキ", moves=["つるぎのまい", "たいあたり"])
+execute(_av64u, make_poke(hp_b=255), "つるぎのまい")
+check("とつげきチョッキ 変化技は失敗(能力変化なし)", _av64u.stage_attack == 0)
+_av64v = _fvl64(list(enumerate(_av64u.moves)), _av64u)
+check("とつげきチョッキ AIの合法手から変化技を除く", [m.name_jp for _, m in _av64v] == ["たいあたり"])
+_av64k = make_poke(item="とつげきチョッキ", ability="ぶきよう", moves=["つるぎのまい"])
+execute(_av64k, make_poke(hp_b=255), "つるぎのまい")
+check("とつげきチョッキ ぶきようなら変化技も出せる(負例)", _av64k.stage_attack == 2)
+
+# ビビリだま（いかくを受けると素早さ+1・消費）
+_bd64 = make_poke(item="ビビリだま"); _ea64(make_poke(ability="いかく"), _bd64, BattleField())
+check("ビビリだま いかくで素早さ+1して消費", _bd64.stage_speed == 1 and _bd64.stage_attack == -1 and _bd64.item is None,
+      f"S={_bd64.stage_speed} A={_bd64.stage_attack} item={_bd64.item}")
+_bd64c = make_poke(item="ビビリだま", ability="クリアボディ"); _ea64(make_poke(ability="いかく"), _bd64c, BattleField())
+check("ビビリだま いかくを特性で防いでも素早さ+1", _bd64c.stage_speed == 1 and _bd64c.stage_attack == 0)
+_bd64m = make_poke(item="ビビリだま"); _bd64m.stage_attack = -6; _ea64(make_poke(ability="いかく"), _bd64m, BattleField())
+check("ビビリだま 攻撃が既に-6なら発動しない(負例)", _bd64m.stage_speed == 0 and _bd64m.item == "ビビリだま")
+_bd64n = make_poke(item="ビビリだま"); _ea64(make_poke(ability="しんりょく"), _bd64n, BattleField())
+check("ビビリだま いかく以外では発動しない(負例)", _bd64n.stage_speed == 0 and _bd64n.item == "ビビリだま")
+
+# ものまねハーブ（相手の能力上昇を1度だけ写す）
+_mh64 = make_poke(item="ものまねハーブ", moves=["まもる"], spd_b=10)
+_mh64o = make_poke(moves=["つるぎのまい", "りゅうのまい"], spd_b=200)
+_mh64b = Battle(BattleSide([_mh64]), BattleSide([_mh64o]), BattleField())
+_mhr64(_mh64, _mh64o)
+_mh64b.resume(_Force("まもる"), _Force("つるぎのまい"), max_turns=1)
+check("ものまねハーブ 相手のつるぎのまい(攻撃+2)を写して消費", _mh64.stage_attack == 2 and _mh64.item is None,
+      f"A={_mh64.stage_attack} item={_mh64.item}")
+_mh64b.resume(_Force("まもる"), _Force("りゅうのまい"), max_turns=2)
+check("ものまねハーブ 2回目の上昇は写さない(1度だけ)", _mh64.stage_attack == 2 and _mh64.stage_speed == 0)
+_mh64n = make_poke(item="ものまねハーブ"); _mh64no = make_poke(); _mhr64(_mh64n, _mh64no)
+_mh64no.stage_attack = -1; _mhc64(_mh64n, _mh64no, [])
+check("ものまねハーブ 能力が下がっただけでは発動しない(負例)", _mh64n.item == "ものまねハーブ" and _mh64n.stage_attack == 0)
+
+# じゃくてんほけん（弱点をつかれた時のみ。等倍では発動しない）
+_jh64 = make_poke(type1="みず", item="じゃくてんほけん", hp_b=255)
+execute(make_poke(type1="ほのお", spatk_b=60), _jh64, "かえんほうしゃ")
+check("じゃくてんほけん 等倍以下では発動しない(負例)", _jh64.stage_attack == 0 and _jh64.item == "じゃくてんほけん")
+
+# ── 12/2 バランス調整（技） ──
+check("いわなだれ 命中95", dl.get_move("いわなだれ").accuracy == 95)
+for _m64 in ("いやなおと", "きんぞくおん", "はがねのつばさ", "こおりのいぶき"):
+    check(f"{_m64} 命中100", dl.get_move(_m64).accuracy == 100, f"acc={dl.get_move(_m64).accuracy}")
+random.seed(64)
+_fl64 = 0
+for _ in range(3000):
+    _fl64d = make_poke(hp_b=255, def_b=200)
+    _fl64a = make_poke(type1="いわ", atk_b=10); _fl64a.stage_accuracy = 6
+    execute(_fl64a, _fl64d, "いわなだれ")
+    _fl64 += 1 if _fl64d.flinched else 0
+check("いわなだれ ひるみ20%(3000回で17〜23%)", 0.17 <= _fl64 / 3000 <= 0.23, f"{_fl64}/3000")
+
+# ── メガ・新種 ──
+_md64 = {
+    "ヒードラン": ("ヒードラナイト", "ほのお", "はがね", "みずがため", (91, 120, 106, 175, 141, 67)),
+    "シャリタツ": ("シャリタツナイト", "ドラゴン", "みず", "とくじょう", (68, 65, 90, 135, 125, 92)),
+    "ラティアス": ("ラティアスナイト", "ドラゴン", "エスパー", "ふゆう", (80, 100, 120, 140, 150, 110)),
+    "ラティオス": ("ラティオスナイト", "ドラゴン", "エスパー", "ふゆう", (80, 130, 100, 160, 120, 110)),
+}
+for _bp, (_st, _t1, _t2, _ab, _stat) in _md64.items():
+    _tpl64 = _dlpk.get_pokemon_template(_bp)
+    _mdd = _tpl64.mega_data.get(_st) if _tpl64 is not None else None
+    check(f"M-D メガ{_bp} 解決・タイプ/特性/種族値", _mdd is not None and (_mdd.type1, _mdd.type2, _mdd.ability) == (_t1, _t2, _ab)
+          and (_mdd.hp, _mdd.attack, _mdd.defense, _mdd.sp_attack, _mdd.sp_defense, _mdd.speed) == _stat)
+# メガシャリタツ: メガシンカ時は とくじょう が発動せず、メガ後に場に出ると発動する
+_sr64 = _bfs(_pps("シャリタツ@シャリタツナイト:ひかえめ:りゅうのはどう|なみのり|まもる|みがわり:2/0/0/32/0/32:よびみず"), _Lx, season="M-8", randomize=False)
+_sr64b = Battle(BattleSide([_sr64, make_poke(moves=["まもる"])]), BattleSide([make_poke(moves=["なまける"], hp_b=255)]), BattleField())
+_sr64b.resume(lambda m, o, f: _A64(type="move", move=m.active.moves[2], move_idx=2, do_mega=True), _Force("なまける"), max_turns=1)
+check("メガシャリタツ メガシンカ時は とくじょう が発動しない", _sr64.mega_evolved and _sr64.ability == "とくじょう" and _sr64.stage_sp_attack == 0)
+from simulator.battle import _entry_effects as _ee64
+_ee64(_sr64, 0, BattleField(), make_poke())
+check("メガシャリタツ メガ後に場に出ると とくじょう で特攻+1", _sr64.stage_sp_attack == 1)
+# メガヒードラン: みずがため（みず技で防御+2）がメガ後に働く
+_hd64 = _bfs(_pps("ヒードラン@ヒードラナイト:ひかえめ:かえんほうしゃ|ラスターカノン|だいちのちから|まもる:2/0/0/32/0/32:もらいび"), _Lx, season="M-8", randomize=False)
+_hd64.do_mega_evolve(); execute(make_poke(type1="みず", spatk_b=30), _hd64, "なみのり")
+check("メガヒードラン みずがため で防御+2", _hd64.stage_defense == 2)
+# メガラティオス: ふゆう でじめん技無効
+_lt64 = _bfs(_pps("ラティオス@ラティオスナイト:おくびょう:りゅうのはどう|サイコキネシス|まもる|みがわり:2/0/0/32/0/32:ふゆう"), _Lx, season="M-8", randomize=False)
+_lt64.do_mega_evolve()
+check("メガラティオス ふゆう でじめん技0", dmg(make_poke(atk_b=150), _lt64, "じしん") == 0 and _lt64.sp_attack > 0)
+# 新種23体: 型を組めて対戦で使える（テンプレート解決・入場・技のダメージ）
+_new64 = [r[0] for r in _dlpk.con.execute("SELECT pokemon_name FROM pokemon_base_stats WHERE id BETWEEN 520 AND 542")]
+_bad64 = []
+for _nm64 in _new64:
+    _ab64n = _dlpk.con.execute("SELECT ability FROM pokemon_species_abilities WHERE pokemon_name=? ORDER BY slot", (_nm64,)).fetchone()[0]
+    _mv64n = [r[0] for r in _dlpk.con.execute("SELECT move_jp FROM pokemon_learnsets l JOIN move_master m ON m.name_jp=l.move_jp "
+                                              "WHERE l.pokemon_name=? AND m.category!='status' ORDER BY m.power DESC LIMIT 4", (_nm64,))]
+    try:
+        _p64 = _bfs(_pps(f"{_nm64}@たべのこし:まじめ:{'|'.join(_mv64n)}:2/32/0/32/0/0:{_ab64n}"), _Lx, season="M-8", randomize=False)
+        _o64 = make_poke(hp_b=255)
+        if not (_p64.max_hp > 0 and len(_p64.moves) == len(_mv64n) and max(dmg(_p64, _o64, m) for m in _p64.moves) > 0):
+            _bad64.append(_nm64)
+    except Exception as _e64:
+        _bad64.append(f"{_nm64}:{type(_e64).__name__}")
+check("M-D 新種23体が型を組めて技でダメージを出せる", len(_new64) == 23 and not _bad64, f"n={len(_new64)} bad={_bad64}")
+# 新規習得技（トリプルアクセル）が既存の技データで動く（フリージオ）
+_fg64 = _bfs(_pps("フリージオ@きあいのタスキ:ようき:トリプルアクセル|フリーズドライ|まもる|みがわり:2/32/0/0/0/32:ふゆう"), _Lx, season="M-8", randomize=False)
+_fg64t = make_poke(type1="ドラゴン", hp_b=255, def_b=200); _fg64t.stage_evasion = -6
+random.seed(1); execute(_fg64, _fg64t, "トリプルアクセル")
+check("フリージオ トリプルアクセルでダメージ", _fg64t.hp < _fg64t.max_hp)
+
+# M-9 新種の固有技のうち、効果の有無が DB から判断できないもの（拘束・能力下降）。
+# 威力の可変は下の「power=NULL の技」と「全種の全技」で機械的に見るのでここには書かない
+for _bm65 in ("マグマストーム", "サンダープリズン"):
+    _bt65 = make_poke(hp_b=255, spdef_b=120)
+    random.seed(3); execute(make_poke(spatk_b=160), _bt65, _bm65)
+    check(f"{_bm65} でバインドする", _bt65.bound_count > 0, f"bound={_bt65.bound_count}")
+for _dm65, _st65 in (("ラスターパージ", "stage_sp_defense"), ("ミストボール", "stage_sp_attack")):
+    _dt65 = make_poke(hp_b=255, spdef_b=120)
+    random.seed(1); execute(make_poke(spatk_b=160), _dt65, _dm65)
+    check(f"{_dm65} で相手の{_st65}が下がる", getattr(_dt65, _st65) < 0, f"{_st65}={getattr(_dt65, _st65)}")
+
+# EV合計ゲートは0.1%刻みの丸め（top10 で 100.1〜100.2%）を弾かない。行の二重計上は弾く
+import re as _re65
+_src65 = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "insert_detail_from_journal.py"), encoding="utf-8").read()
+_m65 = _re65.search(r"^EV_SUM_MAX\s*=\s*([\d.]+)", _src65, _re65.M)
+_v65 = float(_m65.group(1)) if _m65 else 100.0
+check("EV合計ゲートは丸め誤差を通し二重計上を弾く",
+      bool(_m65) and 100.2 <= _v65 < 101.0 and "ev_rate_sum > EV_SUM_MAX" in _src65,
+      f"EV_SUM_MAX={_v65}")
+
+# --- 新シーズンの追加を取りこぼさない常設チェック（2026-12-03 追加）---
+# これまでの新種テストは固定範囲のスナップショット（M-D 新種23体＝id 520-542）で、
+# 次のシーズンで増えた種は監視下に入らなかった。範囲ではなく「最新シーズンの実データ」を見る。
+# power=NULL の技の分岐は上の「DB power=NULL 可変威力技カバレッジ」が既に見ている。
+
+# (2) 最新シーズンの使用率に出る全種が型を組め、その種が実際に使っている技すべてで
+#     ダメージ計算が例外を出さない（status は除く。威力0でも可、落ちないことを見る）
+_sea66 = _dlpk.con.execute("SELECT season FROM pokemon_usage ORDER BY crawled_date DESC LIMIT 1").fetchone()[0]
+_sps66 = [r[0] for r in _dlpk.con.execute(
+    "SELECT pokemon FROM pokemon_usage WHERE season=? AND crawled_date="
+    "(SELECT MAX(crawled_date) FROM pokemon_usage WHERE season=?) ORDER BY rank", (_sea66, _sea66))]
+_o66 = make_poke(hp_b=255)
+_bad66 = []
+for _nm66 in _sps66:
+    _ab66 = _dlpk.con.execute("SELECT ability FROM pokemon_species_abilities WHERE pokemon_name=? ORDER BY slot", (_nm66,)).fetchone()
+    if _ab66 is None:
+        _bad66.append(f"{_nm66}:特性なし"); continue
+    _mv66 = [r[0] for r in _dlpk.con.execute(
+        "SELECT m.name_jp FROM pokemon_moves pm JOIN move_master m ON m.name_jp=pm.move "
+        "WHERE pm.pokemon=? AND pm.season=? AND m.category!='status' GROUP BY m.name_jp", (_nm66, _sea66))]
+    _seed66 = [r[0] for r in _dlpk.con.execute(
+        "SELECT move_jp FROM pokemon_learnsets l JOIN move_master m ON m.name_jp=l.move_jp "
+        "WHERE l.pokemon_name=? AND m.category!='status' AND m.power IS NOT NULL "
+        "ORDER BY m.power DESC LIMIT 4", (_nm66,))]
+    if not _seed66:
+        continue
+    try:
+        _p66 = _bfs(_pps(f"{_nm66}@たべのこし:まじめ:{'|'.join(_seed66)}:2/32/0/32/0/0:{_ab66[0]}"), _Lx, season=_sea66, randomize=False)
+    except Exception as _e66:
+        _bad66.append(f"{_nm66}:組めない:{type(_e66).__name__}"); continue
+    for _one66 in _mv66:
+        try:
+            dmg(_p66, _o66, _Lx.get_move(_one66))
+        except Exception as _e66:
+            _bad66.append(f"{_nm66}/{_one66}:{type(_e66).__name__}")
+check(f"{_sea66} の全種が型を組めて使用中の全技でダメージ計算が通る",
+      len(_sps66) > 0 and not _bad66, f"種={len(_sps66)} bad={_bad66[:8]}")
 
 print(f"結果: {PASS}件 PASS / {FAIL}件 FAIL  (計{PASS+FAIL}件)")
 if FAILURES:

@@ -668,7 +668,7 @@ def _filter_valid_by_lock(valid: list, me: BattlePokemon) -> list:
         valid = [(i, mv) for i, mv in valid if mv.name_jp != me.disabled_move]
     # ちょうはつ中は変化技を選べない・いちゃもん中は直前の技を選べない（A05・A06。全部選べなければわるあがき）
     _restricted = False
-    if me.taunt_count > 0:
+    if me.taunt_count > 0 or (me.item == "とつげきチョッキ" and me.ability != "ぶきよう"):
         valid = [(i, mv) for i, mv in valid if mv.category != "status"]
         _restricted = True
     if me.torment and me.last_used_move:

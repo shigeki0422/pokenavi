@@ -230,3 +230,75 @@ pub fn on_item_consumed(pack: &Pack, p: &mut Poke) {
         p.stage_speed = std::cmp::min(6, p.stage_speed + 2);
     }
 }
+
+// ── M-D 追加の持ち物（items.py と 1:1）──
+
+/// とつげきチョッキ: 変化技を出せない（ぶきようは道具の効果なし）
+pub fn assault_vest_blocks(pack: &Pack, p: &Poke) -> bool {
+    p.item == Some(pack.sy.l.とつげきチョッキ) && p.ability != pack.sy.l.ぶきよう
+}
+
+/// かえんだま/どくどくだま: ターン終了時に自分をやけど/もうどくにする（消費しない）
+pub fn try_status_orb(pack: &Pack, p: &mut Poke, field: &Field) {
+    let l = &pack.sy.l;
+    let st = &pack.sy.st;
+    let s = if p.item == Some(l.かえんだま) {
+        st.burn
+    } else if p.item == Some(l.どくどくだま) {
+        st.badpoison
+    } else {
+        return;
+    };
+    if !p.is_alive || p.ability == l.ぶきよう || p.status.is_some() {
+        return;
+    }
+    if crate::poke::apply_status(pack, p, s, false, Some(field)) && s == st.badpoison {
+        p.bad_poison_count = 0;
+    }
+}
+
+fn stages7(p: &Poke) -> [i32; 7] {
+    let mut a = [0i32; 7];
+    for (i, x) in a.iter_mut().enumerate() {
+        *x = p.stage(i as u8);
+    }
+    a
+}
+
+/// ものまねハーブ: 持ち主が場に出た時点の相手の能力ランクを基準として覚える
+pub fn mirror_herb_reset(holder: &mut Poke, foe: &Poke) {
+    holder.mh_base = Some(stages7(foe));
+    holder.mh_foe = Some(foe.name);
+}
+
+/// ものまねハーブ: 相手の能力ランクが基準より上がっていたら、上がった分だけ自分も上げて消費する（1度だけ）
+pub fn mirror_herb_check(pack: &Pack, holder: &mut Poke, foe: &Poke) {
+    let l = &pack.sy.l;
+    let cur = stages7(foe);
+    let base = match holder.mh_base {
+        None => cur,
+        Some(b) => {
+            if holder.mh_foe != Some(foe.name) {
+                [0i32; 7]
+            } else {
+                b
+            }
+        }
+    };
+    if holder.item == Some(l.ものまねハーブ) && holder.is_alive && holder.ability != l.ぶきよう {
+        let mut any = false;
+        for i in 0..7usize {
+            if cur[i] > base[i] {
+                let v = std::cmp::min(6, holder.stage(i as u8) + (cur[i] - base[i]));
+                holder.set_stage(i as u8, v);
+                any = true;
+            }
+        }
+        if any {
+            holder.item = None;
+            on_item_consumed(pack, holder);
+        }
+    }
+    holder.mh_base = Some(cur);
+    holder.mh_foe = Some(foe.name);
+}

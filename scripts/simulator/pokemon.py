@@ -192,6 +192,8 @@ class BattlePokemon:
             spd = math.floor(spd * 0.5)
         if self.syrup_count > 0:
             spd = math.floor(spd * 0.5)
+        if self.ability == "スロースタート" and getattr(self, "_slow_start", 0) > 0:
+            spd = math.floor(spd * 0.5)
         return spd
 
     def apply_status(self, status: str, corrosion: bool = False, field=None) -> bool:
@@ -211,7 +213,7 @@ class BattlePokemon:
             return False
         if _ab == "マグマのよろい" and status == "freeze":
             return False
-        if _ab in ("すいほう", "ねつこうかん") and status == "burn":
+        if _ab in ("すいほう", "ねつこうかん", "みずのベール") and status == "burn":
             return False
         if _ab in ("ふみん", "やるき", "スイートベール") and status == "sleep":
             return False

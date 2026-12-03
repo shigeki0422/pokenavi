@@ -22,6 +22,7 @@ from .items import (
     is_choice_item, get_speed_item_multiplier,
     try_mental_herb, try_leppa_berry,
     terrain_turns, try_terrain_seed, set_terrain,
+    assault_vest_blocks, try_status_orb, mirror_herb_reset, mirror_herb_check,
 )
 
 
@@ -247,6 +248,8 @@ class BattleSide:
         prev.recharge = False
         prev._defenseless = False  # type: ignore
         prev._octolocked = False  # type: ignore
+        prev._flash_fire_active = False  # type: ignore
+        prev._mh_base = None  # type: ignore
         prev.crit_stage = 0
         prev.perish_count = 0
         prev.destiny_bond = False
@@ -444,6 +447,9 @@ def _entry_effects(poke: BattlePokemon, side_idx: int, field: BattleField,
         )
         if disguise:
             poke._illusion_name = disguise.name  # type: ignore
+
+    # ものまねハーブ: 登場した時点の相手の能力ランクを基準にする（以後に上がった分だけ写す）
+    mirror_herb_reset(poke, opponent if isinstance(opponent, BattlePokemon) else None)
 
     # 特性による入場効果（abilities.pyへ委譲）
     entry_logs = entry_ability(poke, opponent, field)
@@ -873,6 +879,10 @@ def _execute_move_inner(
     if move.category == "status" and attacker.taunt_count > 0:
         logs.append(f"{attacker.name} は ちょうはつ 中で {move.name_jp} が使えない！")
         return logs
+    # とつげきチョッキ: 変化技を出せない（ぶきようは道具の効果なし）
+    if move.category == "status" and assault_vest_blocks(attacker):
+        logs.append(f"{attacker.name} は とつげきチョッキ で {move.name_jp} が使えない！")
+        return logs
 
     # じごくづき中は音技失敗
     from .damage import SOUND_MOVES as _SOUND_MOVES_CHECK
@@ -1049,7 +1059,7 @@ def _execute_move_inner(
         from .damage import SOUND_MOVES as _SM
         if (getattr(defender, "_substitute_hp", 0) > 0 and move.name_jp in _FOE_STATUS
                 and move.name_jp not in _SUB_BYPASS and move.name_jp not in _SM
-                and attacker.ability != "すりぬけ" and defender.ability != "マジックミラー"):
+                and attacker.ability not in ("すりぬけ", "すじがねいり") and defender.ability != "マジックミラー"):
             logs.append(f"しかし {defender.name} の みがわり に防がれた！")
             return logs
         _pending = (opp_action is not None and opp_action.type == "move"
@@ -1524,7 +1534,7 @@ def _execute_move_inner(
 
         # みがわり: ダメージを身代わりが吸収
         sub_hp = getattr(defender, '_substitute_hp', 0)
-        if sub_hp > 0 and move.name_jp not in SOUND_MOVES and attacker.ability != "すりぬけ":  # 音技・すりぬけは貫通
+        if sub_hp > 0 and move.name_jp not in SOUND_MOVES and attacker.ability not in ("すりぬけ", "すじがねいり"):  # 音技・すりぬけ・すじがねいりは貫通
             # みがわり が受けた攻撃: 追加効果・接触の反応・防御側の持ち物/特性は起きない（自分の能力変化・反動・吸収・いのちのたまは起きる）
             if dmg >= sub_hp:
                 defender._substitute_hp = 0  # type: ignore
@@ -2155,7 +2165,7 @@ def _execute_move_inner(
     # おやこあい（単発技のみ2回目を25%で追撃）：本体ヒットを完全に処理・記録した後に追撃を適用する
     _pb_sub = getattr(defender, "_substitute_hp", 0)
     if attacker.ability == "おやこあい" and hits == 1 and total_dmg > 0 and defender.is_alive and _pb_sub > 0 \
-            and move.name_jp not in SOUND_MOVES and attacker.ability != "すりぬけ":
+            and move.name_jp not in SOUND_MOVES and attacker.ability not in ("すりぬけ", "すじがねいり"):
         pb_dmg = max(1, math.floor(total_dmg * 0.25))
         defender._substitute_hp = max(0, _pb_sub - pb_dmg)  # type: ignore
         logs.append(f"おやこあい 追撃！ みがわり に {pb_dmg}ダメ")
@@ -3482,6 +3492,7 @@ def _apply_secondary(attacker, defender, move, dmg, logs, field=None, defender_s
     _BIND_MOVES = {
         "まきつく", "しめつける", "まとわりつく", "ほのおのうず",
         "うずしお", "すなじごく", "トラバサミ",
+        "マグマストーム", "サンダープリズン",
     }
     if n in _BIND_MOVES and dmg > 0 and defender.is_alive and not defender.bound_count and tgt:
         defender.bound_count = random.randint(4, 5)
@@ -3641,6 +3652,8 @@ def _apply_secondary(attacker, defender, move, dmg, logs, field=None, defender_s
         "ワイドブレイカー":("stage_attack",    -1, 1.00),
         "ソウルクラッシュ": ("stage_sp_attack", -1, 1.00),
         "うらみつらみ":   ("stage_attack",      -1, 1.00),
+        "ラスターパージ": ("stage_sp_defense", -1, 0.50),
+        "ミストボール":   ("stage_sp_attack",  -1, 0.50),
     }
     if n in DEF_DOWNS and not force_no_secondary and tgt:
         stat, delta, prob = DEF_DOWNS[n]
@@ -3698,7 +3711,7 @@ def _apply_secondary(attacker, defender, move, dmg, logs, field=None, defender_s
     # ── ひるみ ──────────────────────────────
     FLINCH_MOVES: dict[str, float] = {
         "エアスラッシュ": 0.30, "アイアンヘッド": 0.20, "3ぼんのや": 0.30,
-        "がんせきおとし": 0.30, "いわなだれ": 0.30,
+        "がんせきおとし": 0.30, "いわなだれ": 0.20,
         "ほのおのキバ": 0.10, "かみなりのキバ": 0.10, "こおりのキバ": 0.10,
         "ウォーターフォール": 0.20, "たきのぼり": 0.20,
         "あくのはどう": 0.20,
@@ -3821,7 +3834,7 @@ def _entry_and_mega(p0, p1, field, logs=None, party0=None, party1=None):
         if getattr(p, "mega_data", None) is not None and not p.mega_evolved:
             p.do_mega_evolve()
             lg.append(f"{p.name} はメガ進化した！")
-            lg.extend(entry_ability(p, o, field))
+            lg.extend(entry_ability(p, o, field, mega=True))
             try_white_herb(p, lg)
             try_white_herb(o, lg)
 
@@ -3910,7 +3923,7 @@ def _observe_order(s1, a1, s2, a2, field, p1_first) -> None:
     if getattr(field, "trick_room", False) or s1.tailwind or s2.tailwind:
         return
     _abs = {s1.active.ability, s2.active.ability}
-    if _abs & {"あとだし", "クイックドロウ", "はやあし", "ぶきよう"}:
+    if _abs & {"あとだし", "クイックドロウ", "はやあし", "ぶきよう", "スロースタート"}:
         return
     for me, opp, me_first in ((s1, s2, p1_first), (s2, s1, not p1_first)):
         if me.belief is None or me.active is None or opp.active is None:
@@ -4072,7 +4085,7 @@ class Battle:
                     if poke.item:
                         self.logs.extend(_opp_side.opp_view.on_item(poke.name, poke.item, "メガ進化で判明"))
                     self.logs.extend(_opp_side.opp_view.on_ability(poke.name, poke.ability))
-                    self.logs.extend(entry_ability(poke, _opp_side.active, self.field))
+                    self.logs.extend(entry_ability(poke, _opp_side.active, self.field, mega=True))
                     try_white_herb(poke, self.logs)
                     try_white_herb(_opp_side.active, self.logs)
 
@@ -4155,6 +4168,12 @@ class Battle:
             return self._do_action_body(my_side, opp_side, action, opp_ai, opp_action, defer_self_faint)
         finally:
             self._log_ctx = prev
+            self._mirror_herb_both()
+
+    def _mirror_herb_both(self):
+        """ものまねハーブ: 行動の後・ターン終了の後に、相手の能力ランクが上がった分を写す（side1→side2 の順。battle.rs と同じ）"""
+        for side, opp in ((self.side1, self.side2), (self.side2, self.side1)):
+            mirror_herb_check(side.active, opp.active, self.logs)
 
     def _do_action_body(self, my_side: BattleSide, opp_side: BattleSide,
                         action: Action, opp_ai, opp_action: Optional[Action] = None,
@@ -4436,6 +4455,7 @@ class Battle:
             self._end_of_turn_body()
         finally:
             self._log_ctx = prev
+            self._mirror_herb_both()
 
     def _eot_update(self, side, opp_side):
         """ターン終了時の各段の直後: HPが減った・状態異常になった直後に発動する持ち物（オボン・ラム・ピンチきのみ・ハーブ・ヒメリ）"""
@@ -4740,6 +4760,7 @@ class Battle:
                 p.item = opp_side.active._last_berry  # type: ignore
                 opp_side.active._last_berry = None  # type: ignore
                 self.logs.append(f"{p.name} の ものひろい！ {p.item} を拾った！")
+            try_status_orb(p, self.field, self.logs)
             self._eot_update(side, opp_side)
 
         for side, opp_side in _order:

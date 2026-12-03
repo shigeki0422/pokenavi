@@ -494,7 +494,7 @@ pub fn filter_valid_by_lock(pack: &Pack, me: &Poke) -> Vec<(usize, DMove)> {
     let old = legal_old();
     // ちょうはつ中は変化技・いちゃもん中は直前の技を選べない（A05・A06。全部選べなければわるあがき）
     let mut restricted = false;
-    if !old && me.taunt_count > 0 {
+    if !old && (me.taunt_count > 0 || crate::items::assault_vest_blocks(pack, me)) {
         valid.retain(|(_, mv)| mv.category != Cat::Status);
         restricted = true;
     }

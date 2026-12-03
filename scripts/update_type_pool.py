@@ -91,9 +91,19 @@ def targets():
     return [r[0] for r in rows], d
 
 
+# シーズン初日などでサンプルが偏り、今シーズンのデータでは規則を満たす型が作れない種。
+# 前シーズンの詳細で作る。データが増えたら外す。
+# 2026-12-02(M-9初日): ルチャブルが エレキシード100%・かるわざ100% の1型だけになり、
+#   系統の型が全部シード＝設置役のいないパーティで差し替えられずエラーになった
+DETAIL_SEASON_OVERRIDE = {"ルチャブル": "M-8"}
+
+
 def detail_season(sp):
     """その種の詳細データ（技）がある直近のシーズン"""
     have = {r[0] for r in G.con.execute("select distinct season from pokemon_moves where pokemon=?", (sp,))}
+    forced = DETAIL_SEASON_OVERRIDE.get(sp)
+    if forced and forced in have:
+        return forced
     return next((s for s in _seasons() if s in have), None)
 
 

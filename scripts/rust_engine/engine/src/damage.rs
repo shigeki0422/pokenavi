@@ -203,7 +203,7 @@ pub fn check_move_immunity(pack: &Pack, defender: &Poke, move_type: Ty, move_nam
         return true;
     }
     let water = pack.tc.みず;
-    if ab == s.ab.ちょすい && move_type == water {
+    if (ab == s.ab.ちょすい || ab == s.l.よびみず) && move_type == water {
         return true;
     }
     let fire = pack.tc.ほのお;
@@ -470,7 +470,7 @@ pub fn effective_power(
         power = if effective_weather(pack, field, Some(attacker)).is_some() { 100 } else { 50 };
     } else if n == s.mv.くさむすび || n == s.mv.けたぐり {
         power = weight_power(eff_weight(pack, defender));
-    } else if n == s.mv.しおふき || n == s.mv.ふんか {
+    } else if n == s.mv.しおふき || n == s.mv.ふんか || n == s.mv.ドラゴンエナジー {
         power = std::cmp::max(
             1,
             fl(150.0 * (attacker.hp as f64) / (attacker.max_hp as f64)),
@@ -527,6 +527,12 @@ pub fn effective_power(
             1.0
         };
         power = hp_ratio_power(ratio);
+    } else if n == s.mv.にぎりつぶす {
+        // 相手のHP比で威力変動（最大120）
+        power = std::cmp::max(
+            1,
+            fl(120.0 * (defender.hp as f64) / (defender.max_hp as f64)),
+        );
     } else if n == s.mv.ハードプレス {
         let ratio = if defender.max_hp > 0 {
             (defender.hp as f64) / (defender.max_hp as f64)
@@ -722,6 +728,15 @@ fn apply_attacker_ability(
     } else if ab == s.ab.はりこみ && defender.switched_this_turn {
         fl(d * 2.0)
     } else if ab == s.ab.はがねのせいしん && mty == pack.tc.はがね {
+        fl(d * 1.5)
+    } else if ab == s.l.トランジスタ && mty == pack.tc.でんき {
+        fl(d * 1.3)
+    } else if ab == s.l.りゅうのあぎと && mty == pack.tc.ドラゴン {
+        fl(d * 1.5)
+    } else if ab == s.l.どくぼうそう
+        && mv.category == Cat::Physical
+        && (attacker.status == Some(s.st.poison) || attacker.status == Some(s.st.badpoison))
+    {
         fl(d * 1.5)
     } else if ab == s.ab.そうだいしょう {
         let boost = 1.0 + 0.1 * (std::cmp::min(5, attacker.fainted_allies) as f64);
@@ -958,6 +973,19 @@ pub fn calc_damage(
 
     if defender.ability == s.ab.くさのけがわ && uses_defense && field.grassy_terrain {
         dfs = fl(dfs as f64 * 1.5);
+    }
+
+    // とつげきチョッキ（特防1.5倍。特防を参照する技だけ。damage.py と同じ）
+    if !uses_defense && defender.item == Some(s.l.とつげきチョッキ) && defender.ability != s.ab.ぶきよう {
+        dfs = fl(dfs as f64 * 1.5);
+    }
+    // スロースタート（場に出てから5ターン 攻撃が半分）
+    if cat == Cat::Physical
+        && mv.name != s.mv.ボディプレス
+        && attacker.ability == s.l.スロースタート
+        && attacker.slow_start > 0
+    {
+        atk = fl(atk as f64 * 0.5);
     }
 
     if mv.category == Cat::Physical

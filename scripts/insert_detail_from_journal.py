@@ -2,17 +2,23 @@
 journal.jsonlからM-3詳細データ（技/持ち物/特性/性格/EV/パートナー）をDB投入
 OCR補正マッピング適用済み、マスター照合、INSERT OR IGNORE
 """
-import json, sqlite3, glob, pathlib
+import json, os, sqlite3, glob, pathlib
 from datetime import datetime, timezone
 from pathlib import Path
 
 DB = Path(__file__).parent / "pokenavi.db"
 
 WF_DIRS = [
-    "/Users/shigeki/work/pokenavi/crawl_data/ocr_out_2026-11-21",
+    "/Users/shigeki/work/pokenavi/crawl_data/ocr_out_2026-12-02",
 ]
 
+# 表示が0.1%刻みで丸められているため、正しいデータでも top10 の合計が 100.1〜100.2% になる
+# （2026-12-02 の M-9 初日は16種がこれで弾かれ、EV が1件も入らなかった）。
+# 行の二重計上（スクロールの重複）は数pt単位で超えるので、丸め分だけ許容する
+EV_SUM_MAX = 100.5
+
 OCR_MOVES = {
+    "プレイブバード": "ブレイブバード",
     "てついこうせん": "てっていこうせん",
     "１０まんボルト": "10まんボルト",
     "1０まんボルト": "10まんボルト",
@@ -205,6 +211,7 @@ OCR_ITEMS = {
     "ビットレンズ": "ピントレンズ",
 }
 OCR_ABILITIES = {
+    "こほれダネ": "こぼれダネ",
     "ねっこうかん": "ねつこうかん",
     "もちいび": "もらいび",
     "もらいびで": "もらいび",
@@ -271,6 +278,7 @@ VALID_NATURES = {
     "おだやか","おとなしい","しんちょう","なまいき","まじめ",
 }
 OCR_NATURES = {
+    "わんばく": "わんぱく",
     "よういき": "ようき",
     "よき": "ようき",
     "やんちや": "やんちゃ",
@@ -513,7 +521,7 @@ def resolve_partner_form(name, types):
     type_set = frozenset(types)
     return FORM_BY_TYPES[name].get(type_set, name)
 
-CRAWLED_DATE = "2026-11-21"
+CRAWLED_DATE = "2026-12-02"
 
 # 実在する別の技名に誤読され、マスター照合では検出できないケースの位置指定上書き。
 # GATE2（リスト内重複）で気付いたものを、必ずクロール画像で確認してから登録する。
@@ -523,7 +531,7 @@ MOVE_FIX_BY_DATE = {
         169: {3: "じこさいせい"},  # クレベース: 169/move_00.png で 3位72.6%=じこさいせい を確認
     },
 }
-SEASON = "M-8"
+SEASON = "M-9"
 
 # ランク番号で確定したフォーム名（OCR_POKEMONより優先）、日付別に管理
 #
@@ -799,7 +807,8 @@ def main():
             rec = json.loads(pathlib.Path(js).read_text())
             if "rank" in rec and "pokemon" in rec:
                 all_data[rec["rank"]] = rec
-    MAX_RANK = 200
+    # 一覧が200未満で終わるシーズン初日は実測値を渡す（insert_ranking_from_icons.py と同じ）
+    MAX_RANK = int(os.environ.get("MAX_RANK", 200))
 
     print(f"Journal から取得: {len(all_data)} ランク")
 
@@ -1056,8 +1065,8 @@ def main():
                 print(f"  [GATE_RATE1] {pokemon} rank={rank}: EV1位={top_ev_rate}%<5% スキップ")
             elif ev_rate_sum < 30:
                 print(f"  [GATE_RATE_SUM] {pokemon} rank={rank}: EV合計(top10)={ev_rate_sum:.1f}%<30% スキップ")
-            elif ev_rate_sum > 100:
-                print(f"  [GATE_RATE_SUM] {pokemon} rank={rank}: EV合計(top10)={ev_rate_sum:.1f}%>100% スキップ")
+            elif ev_rate_sum > EV_SUM_MAX:
+                print(f"  [GATE_RATE_SUM] {pokemon} rank={rank}: EV合計(top10)={ev_rate_sum:.1f}%>{EV_SUM_MAX}% スキップ")
             else:
                 for i, ev in enumerate(evs, 1):
                     h,a,b,c,d,s = ev.get("h",0),ev.get("a",0),ev.get("b",0),ev.get("c",0),ev.get("d",0),ev.get("s",0)

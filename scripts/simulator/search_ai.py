@@ -149,7 +149,7 @@ def _futile_move(me, my_side, opp_side, mv, field) -> bool:
     """必ず失敗する手・成功しても効果の無い手か（公開情報だけで判定する）。"""
     n = mv.name_jp
     opp = opp_side.active
-    if mv.category == "status" and me.taunt_count > 0:
+    if mv.category == "status" and (me.taunt_count > 0 or (me.item == "とつげきチョッキ" and me.ability != "ぶきよう")):
         return True
     if me.throat_chop_count > 0 and n in _SOUND:
         return True

@@ -154,6 +154,8 @@ impl Side {
             prev.recharge = false;
             prev.defenseless = false;
             prev.octolocked = false;
+            prev.flash_fire_active = false;
+            prev.mh_base = None;
             prev.crit_stage = 0;
             prev.perish_count = 0;
             prev.destiny_bond = false;
@@ -530,7 +532,9 @@ pub fn entry_effects(
     if let Some(nm) = ill {
         side.party[pi].illusion_name = Some(nm);
     }
-    ab::entry_ability(pack, &mut side.party[pi], opponent, field);
+    // ものまねハーブ: 登場した時点の相手の能力ランクを基準にする（battle.py と同じ）
+    it::mirror_herb_reset(&mut side.party[pi], opponent);
+    ab::entry_ability(pack, &mut side.party[pi], opponent, field, false);
     // 継続中のフィールドに登場したときもシードを発動する（設置時の発動は技・特性の側）
     it::try_terrain_seed(pack, &mut side.party[pi], field);
     // しろいハーブ: 能力が下がった直後に発動（ねばねばネット・いかく 等）
@@ -1266,6 +1270,10 @@ fn execute_move_inner(
     if mv.category == Cat::Status && A!().taunt_count > 0 {
         return;
     }
+    // とつげきチョッキ: 変化技を出せない（battle.py と同じ）
+    if mv.category == Cat::Status && crate::items::assault_vest_blocks(pack, &A!()) {
+        return;
+    }
 
     if A!().throat_chop_count > 0 && pack.flags(n).sound {
         return;
@@ -1440,7 +1448,7 @@ fn execute_move_inner(
             return;
         }
         if D!().substitute_hp > 0 && gag_block(pack, n) && !pack.flags(n).sub_bypass && !pack.flags(n).sound
-            && A!().ability != l.すりぬけ && D!().ability != l.マジックミラー
+            && A!().ability != l.すりぬけ && A!().ability != l.すじがねいり && D!().ability != l.マジックミラー
         {
             return;
         }
@@ -1951,7 +1959,7 @@ fn execute_move_inner(
         }
 
         let sub_hp = D!().substitute_hp;
-        if sub_hp > 0 && !pack.flags(n).sound && A!().ability != l.すりぬけ {
+        if sub_hp > 0 && !pack.flags(n).sound && A!().ability != l.すりぬけ && A!().ability != l.すじがねいり {
             // みがわり が受けた攻撃: 追加効果・接触の反応・防御側の持ち物/特性は起きない（battle.py と同じ）
             if dmg >= sub_hp {
                 D!().substitute_hp = 0;
@@ -2678,7 +2686,7 @@ fn execute_move_inner(
     // おやこあい（2発目も みがわり が残っていれば みがわり が受ける）
     let pb_sub = D!().substitute_hp;
     if A!().ability == l.おやこあい && hits == 1 && total_dmg > 0 && D!().is_alive && pb_sub > 0
-        && !pack.flags(n).sound && A!().ability != l.すりぬけ
+        && !pack.flags(n).sound && A!().ability != l.すりぬけ && A!().ability != l.すじがねいり
     {
         let pb = std::cmp::max(1, ((total_dmg as f64) * 0.25).floor() as i64);
         D!().substitute_hp = std::cmp::max(0, pb_sub - pb);
@@ -4108,6 +4116,10 @@ fn def_downs(pack: &Pack, n: u16) -> Option<(u8, i32, f64)> {
         (0, -1, 1.00)
     } else if n == l.ソウルクラッシュ {
         (2, -1, 1.00)
+    } else if n == l.ラスターパージ {
+        (3, -1, 0.50)
+    } else if n == l.ミストボール {
+        (2, -1, 0.50)
     } else {
         return None;
     };
@@ -4175,7 +4187,7 @@ fn flinch_prob(pack: &Pack, n: u16) -> Option<f64> {
     } else if n == l.がんせきおとし {
         0.30
     } else if n == l.いわなだれ {
-        0.30
+        0.20
     } else if n == l.ほのおのキバ || n == l.かみなりのキバ || n == l.こおりのキバ {
         0.10
     } else if n == l.ウォーターフォール || n == l.たきのぼり {
@@ -4267,7 +4279,9 @@ pub fn apply_secondary(
         || n == l.ほのおのうず
         || n == l.うずしお
         || n == l.すなじごく
-        || n == l.トラバサミ;
+        || n == l.トラバサミ
+        || n == l.マグマストーム
+        || n == l.サンダープリズン;
     if is_bind && dmg > 0 && defender.is_alive && defender.bound_count == 0 && tgt {
         defender.bound_count = rng.randint(4, 5);
         // しめつけバンドを持つのは「縛った側」。EOTで相手を辿らずに済むよう束縛時に控える。
@@ -4840,6 +4854,29 @@ impl Battle {
         mx: usize,
         action: &Action,
         opp_action: Option<&Action>,
+        defer_self_faint: bool,
+        rng: &mut dyn BRng,
+    ) {
+        self.do_action_body(pack, mx, action, opp_action, defer_self_faint, rng);
+        self.mirror_herb_both(pack);
+    }
+
+    /// ものまねハーブ: 行動の後・ターン終了の後に、相手の能力ランクが上がった分を写す（side0→side1。battle.py と同じ）
+    fn mirror_herb_both(&mut self, pack: &Pack) {
+        for sx in 0..2usize {
+            let (me, opp) = split2(&mut self.sides, sx);
+            let mi = me.active_idx;
+            let oi = opp.active_idx;
+            it::mirror_herb_check(pack, &mut me.party[mi], &opp.party[oi]);
+        }
+    }
+
+    fn do_action_body(
+        &mut self,
+        pack: &Pack,
+        mx: usize,
+        action: &Action,
+        opp_action: Option<&Action>,
         _defer_self_faint: bool,
         rng: &mut dyn BRng,
     ) {
@@ -5091,6 +5128,11 @@ impl Battle {
 
     /// battle.py `_end_of_turn_body`（Showdown の残り処理の順。各段は素早さの速い側から。倒れた個体の交代はこの後）
     fn end_of_turn(&mut self, pack: &Pack, rng: &mut dyn BRng) {
+        self.end_of_turn_body(pack, rng);
+        self.mirror_herb_both(pack);
+    }
+
+    fn end_of_turn_body(&mut self, pack: &Pack, rng: &mut dyn BRng) {
         let l = &pack.sy.l;
         let st = &pack.sy.st;
         let we = &pack.sy.we;
@@ -5592,6 +5634,10 @@ impl Battle {
                 self.sides[sx].active_mut().item = b;
                 self.sides[ox].active_mut().last_berry = None;
             }
+            {
+                let Battle { sides, field, .. } = self;
+                it::try_status_orb(pack, sides[sx].active_mut(), field);
+            }
             upd!(sx);
         }
 
@@ -5760,7 +5806,7 @@ impl Battle {
         let (me, opp) = split2(sides, sx);
         let mi = me.active_idx;
         let oi = opp.active_idx;
-        ab::entry_ability(pack, &mut me.party[mi], &mut opp.party[oi], field);
+        ab::entry_ability(pack, &mut me.party[mi], &mut opp.party[oi], field, true);
         it::try_white_herb(pack, &mut me.party[mi]);
         it::try_white_herb(pack, &mut opp.party[oi]);
     }
@@ -5871,7 +5917,7 @@ impl Battle {
                 };
                 let speed_decides = {
                     let (a0, a1) = (self.sides[0].active().ability, self.sides[1].active().ability);
-                    let bad = [l.あとだし, l.クイックドロウ, l.はやあし, l.ぶきよう];
+                    let bad = [l.あとだし, l.クイックドロウ, l.はやあし, l.ぶきよう, l.スロースタート];
                     !self.field.trick_room && !self.sides[0].tailwind && !self.sides[1].tailwind
                         && !bad.contains(&a0) && !bad.contains(&a1)
                 };

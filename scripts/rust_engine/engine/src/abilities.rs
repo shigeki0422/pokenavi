@@ -58,6 +58,7 @@ pub fn entry_ability(
     poke: &mut Poke,
     opponent: &mut Poke,
     field: &mut Field,
+    mega: bool,
 ) {
     let l = &pack.sy.l;
     let we = &pack.sy.we;
@@ -102,6 +103,8 @@ pub fn entry_ability(
     let foe = opponent.is_alive;
     if ab == l.いかく && foe {
         let oab = opponent.ability;
+        let atk0 = opponent.stage_attack;
+        let mut applied = false;
         if oab == l.ばんけん {
             opponent.stage_attack = std::cmp::min(6, opponent.stage_attack + 1);
         } else if oab == l.びびり {
@@ -121,6 +124,7 @@ pub fn entry_ability(
         } else if oab == l.あまのじゃく {
             opponent.stage_attack = std::cmp::min(6, opponent.stage_attack + 1);
         } else {
+            applied = true;
             let before = opponent.stage_attack;
             opponent.stage_attack = std::cmp::max(-6, opponent.stage_attack - 1);
             // まけんき・かちき: いかくで下げられても発動する（実際に下がったときだけ。battle.py と同じ）
@@ -128,14 +132,31 @@ pub fn entry_ability(
                 on_stat_lowered(pack, opponent);
             }
         }
+        // ビビリだま（abilities.py と同じ条件）
+        if opponent.item == Some(l.ビビリだま)
+            && opponent.ability != l.ぶきよう
+            && opponent.stage_speed < 6
+            && !(applied && atk0 <= -6)
+        {
+            opponent.stage_speed = std::cmp::min(6, opponent.stage_speed + 1);
+            opponent.item = None;
+            crate::items::on_item_consumed(pack, opponent);
+        }
     }
 
     if ab == l.ダウンロード && foe {
-        if opponent.defense <= opponent.sp_defense {
+        if opponent.eff_stat(1) < opponent.eff_stat(3) {
             poke.stage_attack = std::cmp::min(6, poke.stage_attack + 1);
         } else {
             poke.stage_sp_attack = std::cmp::min(6, poke.stage_sp_attack + 1);
         }
+    }
+
+    if ab == l.とくじょう && !mega {
+        poke.stage_sp_attack = std::cmp::min(6, poke.stage_sp_attack + 1);
+    }
+    if ab == l.スロースタート && !mega {
+        poke.slow_start = 5;
     }
 
     if ab == l.てんきや || ab == l.ぎたい {
@@ -305,6 +326,17 @@ pub fn on_after_hit(
         defender.stage_attack = std::cmp::min(6, defender.stage_attack + 1);
     }
 
+    // みずがため（みず技のダメージで防御+2）
+    if alive && ab == l.みずがため && mv.ty == pack.tc.みず {
+        defender.stage_defense = std::cmp::min(6, defender.stage_defense + 2);
+    }
+
+    // へんしょく（受けた技のタイプに変わる）
+    if alive && ab == l.へんしょく && mv.category != Cat::Status && !defender.has_type(mv.ty) {
+        defender.type1 = mv.ty;
+        defender.type2 = None;
+    }
+
     if contact && attacker.is_alive {
         if ab == l.ほのおのからだ && rng.random() < 0.30 && apply_status(pack, attacker, st.burn, false, Some(field)) {
             synchronize(pack, attacker, defender, st.burn, field);
@@ -428,6 +460,9 @@ pub fn on_absorb(pack: &Pack, defender: &mut Poke, mty: Ty) {
     if ab == l.もらいび && mty == pack.tc.ほのお && !defender.flash_fire_active {
         defender.flash_fire_active = true;
     }
+    if ab == l.よびみず && mty == pack.tc.みず {
+        defender.stage_sp_attack = std::cmp::min(6, defender.stage_sp_attack + 1);
+    }
     if ab == l.でんきエンジン && mty == pack.tc.でんき {
         defender.stage_speed = std::cmp::min(6, defender.stage_speed + 1);
     }
@@ -464,6 +499,12 @@ pub fn on_ko(pack: &Pack, attacker: &mut Poke) {
             }
         }
         attacker.set_stage(best.0, std::cmp::min(6, attacker.stage(best.0) + 1));
+    }
+    if ab == l.きずなへんげ && attacker.is_alive && !attacker.bond_used {
+        attacker.bond_used = true;
+        for sx in [ST_ATK, ST_SPA, ST_SPE] {
+            attacker.set_stage(sx, std::cmp::min(6, attacker.stage(sx) + 1));
+        }
     }
 }
 
@@ -546,6 +587,9 @@ pub fn eot_late_ability(pack: &Pack, p: &mut Poke, field: &Field, rng: &mut dyn 
 
     if ab == l.かそく && !p.switched_this_turn {
         p.stage_speed = std::cmp::min(6, p.stage_speed + 1);
+    }
+    if p.slow_start > 0 {
+        p.slow_start -= 1;
     }
     if ab == l.てんきや || ab == l.ぎたい {
         apply_forme_type(pack, p, field);

@@ -23,7 +23,21 @@ from simulator.data import NATURE_MODS, _chart_raw, _types, DataLoader, default_
 from simulator.damage import _is_secondary_effect, effect_text_of  # noqa: E402
 from simulator.ability_categories import CATEGORIES as _ABIL_CATS, ABILITY_CAT_BITS as _ABIL_CAT_BITS  # noqa: E402
 
-SEASONS = os.environ.get("DATAPACK_SEASONS", "M-2,M-3,M-4,M-5,M-6,M-7,M-8").split(",")
+# 既定は DB にある詳細（pokemon_moves）のシーズン全部。ここを固定の一覧にしていたため
+# M-9 開始時に datapack へ M-9 の使用率が入らず、Python が M-9 の型プールで動いているのに
+# Rust 側が M-9 を知らない状態になり、信念パリティが 0/40 になった（2026-12-03）
+def _all_seasons():
+    import sqlite3 as _sq
+    _c = _sq.connect(os.path.join(HERE, "..", "pokenavi.db"))
+    try:
+        rows = [r[0] for r in _c.execute(
+            "SELECT DISTINCT season FROM pokemon_moves WHERE rule='single'")]
+    finally:
+        _c.close()
+    return ",".join(sorted(rows, key=lambda s: int(s.split("-")[1])))
+
+
+SEASONS = os.environ.get("DATAPACK_SEASONS", _all_seasons()).split(",")
 
 TOPN = {"moves": 12, "items": 5, "abilities": 3, "natures": 3, "evs": 3}
 
