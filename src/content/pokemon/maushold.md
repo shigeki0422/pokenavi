@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのイッカネズミ基礎デー
 pokemonName: 'イッカネズミ'
 dexNumber: 925
 usageRank: 169
-updatedDate: '2026-12-03'
+updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 

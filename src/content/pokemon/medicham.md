@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのチャーレム基礎データ
 pokemonName: 'チャーレム'
 dexNumber: 308
 usageRank: 133
-updatedDate: '2026-12-03'
+updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 

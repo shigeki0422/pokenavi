@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのシャワーズ基礎データ
 pokemonName: 'シャワーズ'
 dexNumber: 134
 usageRank: 148
-updatedDate: '2026-12-03'
+updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 

@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのカバルドン基礎データ
 pokemonName: 'カバルドン'
 dexNumber: 450
 usageRank: 8
-updatedDate: '2026-12-03'
+updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 

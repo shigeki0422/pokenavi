@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのザングース基礎データ
 pokemonName: 'ザングース'
 dexNumber: 335
 usageRank: 37
-updatedDate: '2026-12-03'
+updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 
@@ -332,7 +332,7 @@ document.querySelectorAll('.pn-rate-wrap').forEach(function(wrap){
 <tbody>
 <tr style="background:#fef9c3">
   <td style="padding:8px 12px;border:1px solid #cbd5e1;text-align:center;font-weight:bold">1</td>
-  <td class="pn-hover-name" style="padding:8px 12px;border:1px solid #cbd5e1;font-weight:bold">どくどくだま</td>
+  <td class="pn-hover-name" style="padding:8px 12px;border:1px solid #cbd5e1;font-weight:bold"><div style="display:flex;align-items:center;gap:6px"><span style="display:inline-block;width:24px;height:24px;background-image:url('/images/items/item-sprite.png');background-size:480px 648px;background-position:-120px -240px;flex-shrink:0"></span>どくどくだま</div></td>
   <td style="padding:6px 12px;border:1px solid #cbd5e1"><div class="pn-rate-wrap"><div style="display:flex;align-items:center;gap:4px"><div style="position:relative;flex:1;min-width:0;background:#e2e8f0;border-radius:3px;height:20px;overflow:hidden"><div style="position:absolute;inset:0;background:#bfdbfe;width:99.9%"></div><span style="position:relative;z-index:1;font-weight:600;font-size:0.88em;padding:0 6px;line-height:20px;white-space:nowrap">99.9%</span></div><span style="width:40px;flex-shrink:0;text-align:right"><span style="font-size:0.78em;color:#16a34a;white-space:nowrap">+0.8</span></span></div><div class="pn-popup"><div style="max-width:260px;white-space:normal;line-height:1.5;margin-bottom:8px">持たせると、戦闘に出た最初のターンの終わりに自分が猛毒状態になる。すでに他の状態異常の時は発動しない。</div><div style="border-top:1px solid #e2e8f0;margin:8px 0"></div><div style="font-size:0.75em;color:#64748b;font-weight:600;margin-bottom:4px;letter-spacing:0.02em">採用率の推移</div><svg width="240" height="74" viewBox="0 0 240 74" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.25"/><stop offset="100%" stop-color="#3b82f6" stop-opacity="0.02"/></linearGradient></defs><line x1="8" y1="8.0" x2="232" y2="8.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/><text x="6" y="11.0" font-size="7" fill="#94a3b8" text-anchor="end">100</text><line x1="8" y1="31.0" x2="232" y2="31.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/><text x="6" y="34.0" font-size="7" fill="#94a3b8" text-anchor="end">99</text><line x1="8" y1="54.0" x2="232" y2="54.0" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/><text x="6" y="57.0" font-size="7" fill="#94a3b8" text-anchor="end">99</text><polygon points="8.0,48.6 232.0,12.5 232.0,54.0 8.0,54.0" fill="url(#ag)"/><polyline points="8.0,48.6 232.0,12.5" fill="none" stroke="#3b82f6" stroke-width="2"/><circle cx="8.0" cy="48.6" r="2.5" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/><circle cx="232.0" cy="12.5" r="3.5" fill="#ef4444" stroke="#fff" stroke-width="1.5"/><text x="8.0" y="41.6" font-size="8.5" fill="#1e293b" font-weight="600" text-anchor="start">99.1%</text><text x="232.0" y="24.5" font-size="8.5" fill="#1e293b" font-weight="600" text-anchor="end">99.9%</text><text x="8.0" y="72.0" font-size="7.5" fill="#6b7280" text-anchor="start">12/2</text><text x="232.0" y="72.0" font-size="7.5" fill="#6b7280" text-anchor="end">12/3</text></svg></div></div></td>
 </tr>
 <tr>

@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのエンブオー基礎データ
 pokemonName: 'エンブオー'
 dexNumber: 500
 usageRank: 109
-updatedDate: '2026-12-03'
+updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 

@@ -5,7 +5,7 @@ pokemonName: 'フロストロトム'
 dexNumber: 479
 usageRank: 999
 imageForm: '03'
-updatedDate: '2026-12-03'
+updatedDate: '2026-12-04'
 pubDate: '2026-05-24'
 draft: false
 

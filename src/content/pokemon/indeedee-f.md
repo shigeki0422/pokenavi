@@ -5,7 +5,7 @@ pokemonName: 'イエッサン(メス)'
 dexNumber: 876
 usageRank: 173
 imageForm: '01'
-updatedDate: '2026-12-03'
+updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 

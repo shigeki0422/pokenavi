@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのマルノーム基礎データ
 pokemonName: 'マルノーム'
 dexNumber: 317
 usageRank: 186
-updatedDate: '2026-12-03'
+updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 

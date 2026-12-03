@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのダイケンキ基礎データ
 pokemonName: 'ダイケンキ'
 dexNumber: 503
 usageRank: 196
-updatedDate: '2026-12-03'
+updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 

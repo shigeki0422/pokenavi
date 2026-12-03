@@ -186,6 +186,14 @@ ITEM_PNG = {
     "グソクムシャナイト": "item-golisopodite.png",
     "セグレイブナイト": "item-baxcalibite.png",
     "ルカリオナイトZ": "item-lucarionite-z.png",
+    # M-9 の新メガストーン。スプライトシートは未収録（シャリタツ・ヒードラン）か
+    # モンスターボールの代替画像（ラティアス・ラティオス）なので 2026-12-03 のクロール画像から切り出し
+    "ヒードラナイト": "item-heatranite.png",
+    "ラティアスナイト": "item-latiasite.png",
+    "ラティオスナイト": "item-latiosite.png",
+    "シャリタツナイト": "item-tatsugirite.png",
+    # ながねぎ も同じく代替画像だったので切り出し
+    "ながねぎ": "item-0259-negi.png",
 }
 # 持ち物アイコンは item_ids.json（pokedbのitem_key）と item-sprite.css（座標の正本）
 # から自動生成する。かつては座標を手書きしており、ゴツゴツメットにふうせんのID(541)を

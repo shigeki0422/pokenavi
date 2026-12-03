@@ -39,9 +39,9 @@
         "icon": "0485-00",
         "rank": 3,
         "slug": "heatran",
-        "suggest": null,
-        "suggestLabel": null,
-        "label": null
+        "suggest": "heatran",
+        "suggestLabel": "ヒードラン",
+        "label": "ヒードラン"
       },
       "ra": 1,
       "rb": 1
@@ -61,9 +61,9 @@
         "icon": "0485-00",
         "rank": 3,
         "slug": "heatran",
-        "suggest": null,
-        "suggestLabel": null,
-        "label": null
+        "suggest": "heatran",
+        "suggestLabel": "ヒードラン",
+        "label": "ヒードラン"
       },
       "ra": 2,
       "rb": 2
@@ -83,9 +83,9 @@
         "icon": "0485-00",
         "rank": 3,
         "slug": "heatran",
-        "suggest": null,
-        "suggestLabel": null,
-        "label": null
+        "suggest": "heatran",
+        "suggestLabel": "ヒードラン",
+        "label": "ヒードラン"
       },
       "ra": 2,
       "rb": 3
@@ -127,9 +127,9 @@
         "icon": "0381-00",
         "rank": 5,
         "slug": "latios",
-        "suggest": null,
-        "suggestLabel": null,
-        "label": null
+        "suggest": "latios",
+        "suggestLabel": "ラティオス",
+        "label": "ラティオス"
       },
       "ra": 3,
       "rb": 2
@@ -140,18 +140,18 @@
         "icon": "0485-00",
         "rank": 3,
         "slug": "heatran",
-        "suggest": null,
-        "suggestLabel": null,
-        "label": null
+        "suggest": "heatran",
+        "suggestLabel": "ヒードラン",
+        "label": "ヒードラン"
       },
       "b": {
         "name": "ラティオス",
         "icon": "0381-00",
         "rank": 5,
         "slug": "latios",
-        "suggest": null,
-        "suggestLabel": null,
-        "label": null
+        "suggest": "latios",
+        "suggestLabel": "ラティオス",
+        "label": "ラティオス"
       },
       "ra": 4,
       "rb": 2
@@ -171,9 +171,9 @@
         "icon": "0485-00",
         "rank": 3,
         "slug": "heatran",
-        "suggest": null,
-        "suggestLabel": null,
-        "label": null
+        "suggest": "heatran",
+        "suggestLabel": "ヒードラン",
+        "label": "ヒードラン"
       },
       "ra": 1,
       "rb": 5
@@ -215,9 +215,9 @@
         "icon": "0381-00",
         "rank": 5,
         "slug": "latios",
-        "suggest": null,
-        "suggestLabel": null,
-        "label": null
+        "suggest": "latios",
+        "suggestLabel": "ラティオス",
+        "label": "ラティオス"
       },
       "ra": 4,
       "rb": 3
@@ -250,18 +250,18 @@
         "icon": "0485-00",
         "rank": 3,
         "slug": "heatran",
-        "suggest": null,
-        "suggestLabel": null,
-        "label": null
+        "suggest": "heatran",
+        "suggestLabel": "ヒードラン",
+        "label": "ヒードラン"
       },
       "b": {
         "name": "ラティアス",
         "icon": "0380-00",
         "rank": 10,
         "slug": "latias",
-        "suggest": null,
-        "suggestLabel": null,
-        "label": null
+        "suggest": "latias",
+        "suggestLabel": "ラティアス",
+        "label": "ラティアス"
       },
       "ra": 6,
       "rb": 1
@@ -327,9 +327,9 @@
         "icon": "0380-00",
         "rank": 10,
         "slug": "latias",
-        "suggest": null,
-        "suggestLabel": null,
-        "label": null
+        "suggest": "latias",
+        "suggestLabel": "ラティアス",
+        "label": "ラティアス"
       },
       "ra": 1,
       "rb": 5
@@ -361,9 +361,9 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         }
       ]
     },
@@ -383,9 +383,9 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "グソクムシャ",
@@ -405,9 +405,9 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "グソクムシャ",
@@ -423,9 +423,9 @@
           "icon": "0381-00",
           "rank": 5,
           "slug": "latios",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "latios",
+          "suggestLabel": "ラティオス",
+          "label": "ラティオス"
         }
       ]
     },
@@ -476,9 +476,9 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "グソクムシャ",
@@ -516,9 +516,9 @@
           "icon": "0381-00",
           "rank": 5,
           "slug": "latios",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "latios",
+          "suggestLabel": "ラティオス",
+          "label": "ラティオス"
         }
       ]
     },
@@ -538,18 +538,18 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "ラティオス",
           "icon": "0381-00",
           "rank": 5,
           "slug": "latios",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "latios",
+          "suggestLabel": "ラティオス",
+          "label": "ラティオス"
         }
       ]
     },
@@ -578,9 +578,9 @@
           "icon": "0381-00",
           "rank": 5,
           "slug": "latios",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "latios",
+          "suggestLabel": "ラティオス",
+          "label": "ラティオス"
         }
       ]
     }
@@ -611,9 +611,9 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "グソクムシャ",
@@ -629,9 +629,9 @@
           "icon": "0381-00",
           "rank": 5,
           "slug": "latios",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "latios",
+          "suggestLabel": "ラティオス",
+          "label": "ラティオス"
         },
         {
           "name": "ゴリランダー",
@@ -669,9 +669,9 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "グソクムシャ",
@@ -687,9 +687,9 @@
           "icon": "0381-00",
           "rank": 5,
           "slug": "latios",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "latios",
+          "suggestLabel": "ラティオス",
+          "label": "ラティオス"
         },
         {
           "name": "ゴリランダー",
@@ -708,9 +708,9 @@
         "icon": "0485-00",
         "rank": 3,
         "slug": "heatran",
-        "suggest": null,
-        "suggestLabel": null,
-        "label": null
+        "suggest": "heatran",
+        "suggestLabel": "ヒードラン",
+        "label": "ヒードラン"
       },
       "partners": [
         {
@@ -745,9 +745,9 @@
           "icon": "0381-00",
           "rank": 5,
           "slug": "latios",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "latios",
+          "suggestLabel": "ラティオス",
+          "label": "ラティオス"
         },
         {
           "name": "ゴリランダー",
@@ -776,9 +776,9 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "アシレーヌ",
@@ -794,9 +794,9 @@
           "icon": "0381-00",
           "rank": 5,
           "slug": "latios",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "latios",
+          "suggestLabel": "ラティオス",
+          "label": "ラティオス"
         },
         {
           "name": "ガブリアス",
@@ -824,9 +824,9 @@
         "icon": "0381-00",
         "rank": 5,
         "slug": "latios",
-        "suggest": null,
-        "suggestLabel": null,
-        "label": null
+        "suggest": "latios",
+        "suggestLabel": "ラティオス",
+        "label": "ラティオス"
       },
       "partners": [
         {
@@ -843,9 +843,9 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "アシレーヌ",
@@ -892,9 +892,9 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "アシレーヌ",
@@ -928,9 +928,9 @@
           "icon": "0381-00",
           "rank": 5,
           "slug": "latios",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "latios",
+          "suggestLabel": "ラティオス",
+          "label": "ラティオス"
         }
       ]
     },
@@ -959,9 +959,9 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "カバルドン",
@@ -1026,18 +1026,18 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "ラティオス",
           "icon": "0381-00",
           "rank": 5,
           "slug": "latios",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "latios",
+          "suggestLabel": "ラティオス",
+          "label": "ラティオス"
         },
         {
           "name": "ボーマンダ",
@@ -1093,9 +1093,9 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "ミミッキュ",
@@ -1142,18 +1142,18 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "ラティオス",
           "icon": "0381-00",
           "rank": 5,
           "slug": "latios",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "latios",
+          "suggestLabel": "ラティオス",
+          "label": "ラティオス"
         },
         {
           "name": "グソクムシャ",
@@ -1172,9 +1172,9 @@
         "icon": "0380-00",
         "rank": 10,
         "slug": "latias",
-        "suggest": null,
-        "suggestLabel": null,
-        "label": null
+        "suggest": "latias",
+        "suggestLabel": "ラティアス",
+        "label": "ラティアス"
       },
       "partners": [
         {
@@ -1182,9 +1182,9 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "アシレーヌ",
@@ -1258,18 +1258,18 @@
           "icon": "0381-00",
           "rank": 5,
           "slug": "latios",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "latios",
+          "suggestLabel": "ラティオス",
+          "label": "ラティオス"
         },
         {
           "name": "ヘイラッシャ",
           "icon": "0977-00",
           "rank": 11,
           "slug": "dondozo",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "dondozo",
+          "suggestLabel": "ヘイラッシャ",
+          "label": "ヘイラッシャ"
         },
         {
           "name": "アーマーガア",
@@ -1288,9 +1288,9 @@
         "icon": "0977-00",
         "rank": 11,
         "slug": "dondozo",
-        "suggest": null,
-        "suggestLabel": null,
-        "label": null
+        "suggest": "dondozo",
+        "suggestLabel": "ヘイラッシャ",
+        "label": "ヘイラッシャ"
       },
       "partners": [
         {
@@ -1307,18 +1307,18 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "ラティオス",
           "icon": "0381-00",
           "rank": 5,
           "slug": "latios",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "latios",
+          "suggestLabel": "ラティオス",
+          "label": "ラティオス"
         },
         {
           "name": "グソクムシャ",
@@ -1374,9 +1374,9 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "ゲッコウガ",
@@ -1423,9 +1423,9 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "グソクムシャ",
@@ -1490,9 +1490,9 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "ルカリオ",
@@ -1548,9 +1548,9 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "グソクムシャ",
@@ -1566,9 +1566,9 @@
           "icon": "0381-00",
           "rank": 5,
           "slug": "latios",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "latios",
+          "suggestLabel": "ラティオス",
+          "label": "ラティオス"
         }
       ]
     },
@@ -1646,9 +1646,9 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "グソクムシャ",
@@ -1673,18 +1673,18 @@
           "icon": "0381-00",
           "rank": 5,
           "slug": "latios",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "latios",
+          "suggestLabel": "ラティオス",
+          "label": "ラティオス"
         },
         {
           "name": "ヘイラッシャ",
           "icon": "0977-00",
           "rank": 11,
           "slug": "dondozo",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "dondozo",
+          "suggestLabel": "ヘイラッシャ",
+          "label": "ヘイラッシャ"
         }
       ]
     },
@@ -1722,9 +1722,9 @@
           "icon": "0485-00",
           "rank": 3,
           "slug": "heatran",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
         },
         {
           "name": "ゴリランダー",
@@ -1740,9 +1740,9 @@
           "icon": "0381-00",
           "rank": 5,
           "slug": "latios",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": null
+          "suggest": "latios",
+          "suggestLabel": "ラティオス",
+          "label": "ラティオス"
         }
       ]
     }

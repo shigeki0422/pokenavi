@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのメガニウム基礎データ
 pokemonName: 'メガニウム'
 dexNumber: 154
 usageRank: 34
-updatedDate: '2026-12-03'
+updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 
