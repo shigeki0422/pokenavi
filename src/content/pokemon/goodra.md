@@ -1,23 +1,25 @@
 ---
 title: 'ヌメルゴン | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのヌメルゴン基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率156位。'
+description: 'ポケモンチャンピオンズのヌメルゴン基礎データ。種族値・タイプ相性・特性・覚える技を掲載。使用率圏外。'
 pokemonName: 'ヌメルゴン'
 dexNumber: 706
-usageRank: 156
+usageRank: 999
 updatedDate: '2026-12-03'
 pubDate: '2026-12-02'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['りゅうせいぐん', 'アシッドボム', 'かえんほうしゃ', '10まんボルト']
-  topMovePct: [100.0, 100.0, 100.0, 100.0]
-  topItems: ['とつげきチョッキ']
-  topItemPct: [100.0]
+  season: 'M-8'
+  topMoves: ['りゅうせいぐん', 'かえんほうしゃ', '10まんボルト', 'れいとうビーム']
+  topMovePct: [48.7, 43.5, 39.2, 24.2]
+  topItems: ['たべのこし', 'オボンのみ', 'たつじんのおび']
+  topItemPct: [27.2, 20.5, 13.3]
   topAbility: 'ぬめぬめ'
-  topAbilityPct: 100.0
-  topNature: 'おだやか'
-  topNaturePct: 100.0
+  topAbilityPct: 45.8
+  topNature: 'ひかえめ'
+  topNaturePct: 45.1
+  topNature2: 'おだやか'
+  topNaturePct2: 22.6
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
@@ -28,7 +30,7 @@ faq:
       <img src="/images/types/type-15-dragon.png" alt="ドラゴン" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.706</strong>　／　使用率 <strong style="color:#dc2626">156位</strong>
+      全国図鑑 <strong>No.706</strong>　／　使用率 <strong style="color:#dc2626">圏外</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-02</div>
   </div>

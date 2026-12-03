@@ -23,6 +23,10 @@
 !guide_pool_m8.json
 !diag_ref_m8.json
 !diag_adv_m8.json
+!archetypes_m9.json
+!guide_pool_m9.json
+!diag_ref_m9.json
+!diag_adv_m9.json
 !pool_versions.json
 simulator/__pycache__
 **/__pycache__

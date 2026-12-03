@@ -1,23 +1,25 @@
 ---
 title: 'マニューラ | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのマニューラ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率149位。'
+description: 'ポケモンチャンピオンズのマニューラ基礎データ。種族値・タイプ相性・特性・覚える技を掲載。使用率圏外。'
 pokemonName: 'マニューラ'
 dexNumber: 461
-usageRank: 149
+usageRank: 999
 updatedDate: '2026-12-03'
 pubDate: '2026-12-02'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['つるぎのまい', 'はたきおとす', 'こおりのつぶて', 'トリプルアクセル']
-  topMovePct: [100.0, 100.0, 100.0, 100.0]
-  topItems: ['きあいのタスキ']
-  topItemPct: [100.0]
-  topAbility: 'わるいてぐせ'
-  topAbilityPct: 100.0
+  season: 'M-8'
+  topMoves: ['トリプルアクセル', 'はたきおとす', 'こおりのつぶて', 'どくづき']
+  topMovePct: [73.6, 72.2, 59.3, 26.1]
+  topItems: ['きあいのタスキ', 'いのちのたま', 'こだわりスカーフ']
+  topItemPct: [55.1, 18.8, 5.8]
+  topAbility: 'プレッシャー'
+  topAbilityPct: 53.5
   topNature: 'ようき'
-  topNaturePct: 100.0
+  topNaturePct: 62.9
+  topNature2: 'いじっぱり'
+  topNaturePct2: 24.3
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
@@ -29,7 +31,7 @@ faq:
       <img src="/images/types/type-14-ice.png" alt="こおり" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.461</strong>　／　使用率 <strong style="color:#dc2626">149位</strong>
+      全国図鑑 <strong>No.461</strong>　／　使用率 <strong style="color:#dc2626">圏外</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-02</div>
   </div>

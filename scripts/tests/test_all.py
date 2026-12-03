@@ -6371,6 +6371,19 @@ check("Rust belief.rs のフォールバック列（2箇所）が Python の _FA
       len(_rfb26s) == 2 and all(x == _OBf26._FALLBACK_SEASONS == _SAf26._MOVE_SEASONS for x in _rfb26s)
       and _OBf26._FALLBACK_SEASONS[0] == _PV26.season(), f"{_rfb26s} / {_OBf26._FALLBACK_SEASONS} / {_SAf26._MOVE_SEASONS}")
 
+# venv の .so（pokenavi_engine）が Rust のソースより古くないか。2026-12-03: run_gates.sh の maturin は VD_GATE=1 の
+# ときだけ走っていたため、既定シーズンを M-9 にした 15:11 の変更を含まない 09:05 ビルドが残り、
+# 「診断の1戦 predict=side1」が Python/Rust の乖離に見えた。
+import glob as _gl26s
+_so26s = _os26.path.join(str(Path(__file__).parent.parent), "venv", "lib", "python3.12",
+                         "site-packages", "pokenavi_engine", "pokenavi_engine.cpython-312-darwin.so")
+_src26s = [f for d in ("engine", "pyengine") for f in
+           _gl26s.glob(_os26.path.join(str(Path(__file__).parent.parent), "rust_engine", d, "**", "*.rs"), recursive=True)]
+_new26s = max(((_os26.path.getmtime(f), _os26.path.basename(f)) for f in _src26s), default=(0, ""))
+check("venv の pokenavi_engine.so が Rust のソースより新しい（maturin develop の忘れ検出）",
+      _os26.path.exists(_so26s) and bool(_src26s) and _os26.path.getmtime(_so26s) >= _new26s[0],
+      f".so={_os26.path.exists(_so26s) and _os26.path.getmtime(_so26s):.0f} / 最新ソース {_new26s[1]}={_new26s[0]:.0f}")
+
 # Rust は sim.rs の BELIEF_SEASON="M-2" 定数を使うため、M-2 以外では Python 経路に落とす
 try:
     import engine_dispatch as _ED26
@@ -6749,7 +6762,7 @@ if _sv32 is None: os.environ.pop("JOINT_BUILD", None)
 else: os.environ["JOINT_BUILD"] = _sv32
 check("型候補: JOINT_BUILD=0 なら型候補を読み込まない（旧挙動）", _ob32c.joint is False and _ob32c._builds == {})
 check("信念シーズン: BELIEF_SEASON > POOL_SEASON > season の版のシーズン の順で解決する（使用率行のあるシーズン）",
-      _ds32() in ("M-2", "M-3", "M-4", "M-5", "M-6", "M-7", "M-8"), _ds32())
+      _ds32() in ("M-2", "M-3", "M-4", "M-5", "M-6", "M-7", "M-8", "M-9"), _ds32())
 
 # ════════════════════════════════════════════════════════════════
 # SearchAI の計測用フック（既定OFFで本番挙動が変わらないこと）
@@ -10844,7 +10857,9 @@ def _t54_parity():
         "E4": ([f"ドヒドイデ@{N}:ずぶとい:どくびし:0/0/0/0/0/0:さいせいりょく", f"カビゴン@{N}:しんちょう:のろい:0/0/0/0/0/0:あついしぼう"],
                ["ガブリアス@こだわりハチマキ:いじっぱり:じしん:0/32/0/0/0/32:さめはだ"], range(3, 5)),
         "E1/E5": ([f"フォレトス@{N}:いじっぱり:だいばくはつ:0/32/0/0/0/32:がんじょう", f"ガブリアス@{N}:いじっぱり:じしん:0/32/0/0/0/32:さめはだ"],
-                  [f"カビゴン@{N}:わんぱく:のろい|のしかかり:32/0/32/0/0/0:あついしぼう"], range(1, 7)),
+                  [f"カビゴン@{N}:わんぱく:のろい|のしかかり:32/0/32/0/0/0:あついしぼう"],
+                  # 17 は相打ち（下の E1 の照合が要る局面）。2026-12-03 の M-9 切り替えで 1〜6 では出なくなった
+                  list(range(1, 7)) + [17]),
     }
     mm, res = [], {}
     for k, (pa, pb, seeds) in PAR.items():

@@ -1,23 +1,25 @@
 ---
 title: 'クレッフィ | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのクレッフィ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率157位。'
+description: 'ポケモンチャンピオンズのクレッフィ基礎データ。種族値・タイプ相性・特性・覚える技を掲載。使用率圏外。'
 pokemonName: 'クレッフィ'
 dexNumber: 707
-usageRank: 157
+usageRank: 999
 updatedDate: '2026-12-03'
 pubDate: '2026-12-02'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['ひかりのかべ', 'リフレクター', 'てっていこうせん', 'でんじは']
-  topMovePct: [100.0, 100.0, 100.0, 100.0]
-  topItems: ['ひかりのねんど']
-  topItemPct: [100.0]
+  season: 'M-8'
+  topMoves: ['リフレクター', 'ひかりのかべ', 'てっていこうせん', 'でんじは']
+  topMovePct: [73.1, 70.9, 58.5, 39.6]
+  topItems: ['ひかりのねんど', 'たべのこし', 'オボンのみ']
+  topItemPct: [64.5, 9.0, 2.9]
   topAbility: 'いたずらごころ'
-  topAbilityPct: 100.0
-  topNature: 'おだやか'
-  topNaturePct: 100.0
+  topAbilityPct: 97.2
+  topNature: 'ずぶとい'
+  topNaturePct: 51.9
+  topNature2: 'おだやか'
+  topNaturePct2: 20.4
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
@@ -29,7 +31,7 @@ faq:
       <img src="/images/types/type-17-fairy.png" alt="フェアリー" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.707</strong>　／　使用率 <strong style="color:#dc2626">157位</strong>
+      全国図鑑 <strong>No.707</strong>　／　使用率 <strong style="color:#dc2626">圏外</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-02</div>
   </div>

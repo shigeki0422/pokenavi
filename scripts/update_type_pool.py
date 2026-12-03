@@ -95,7 +95,7 @@ def targets():
 # 前シーズンの詳細で作る。データが増えたら外す。
 # 2026-12-02(M-9初日): ルチャブルが エレキシード100%・かるわざ100% の1型だけになり、
 #   系統の型が全部シード＝設置役のいないパーティで差し替えられずエラーになった
-DETAIL_SEASON_OVERRIDE = {"ルチャブル": "M-8"}
+DETAIL_SEASON_OVERRIDE = {}
 
 
 def detail_season(sp):

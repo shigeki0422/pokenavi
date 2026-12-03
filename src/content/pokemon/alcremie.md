@@ -1,23 +1,25 @@
 ---
 title: 'マホイップ | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのマホイップ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率159位。'
+description: 'ポケモンチャンピオンズのマホイップ基礎データ。種族値・タイプ相性・特性・覚える技を掲載。使用率圏外。'
 pokemonName: 'マホイップ'
 dexNumber: 869
-usageRank: 159
+usageRank: 999
 updatedDate: '2026-12-03'
 pubDate: '2026-12-02'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['じこさいせい', 'とける', 'めいそう', 'ドレインキッス']
-  topMovePct: [100.0, 100.0, 100.0, 100.0]
-  topItems: ['オボンのみ']
-  topItemPct: [100.0]
+  season: 'M-8'
+  topMoves: ['めいそう', 'とける', 'じこさいせい', 'みわくのボイス']
+  topMovePct: [81.4, 72.9, 67.9, 52.3]
+  topItems: ['たべのこし', 'オボンのみ', 'リリバのみ']
+  topItemPct: [56.5, 17.2, 4.0]
   topAbility: 'アロマベール'
-  topAbilityPct: 100.0
+  topAbilityPct: 76.0
   topNature: 'ずぶとい'
-  topNaturePct: 100.0
+  topNaturePct: 56.3
+  topNature2: 'おだやか'
+  topNaturePct2: 20.8
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
@@ -28,7 +30,7 @@ faq:
       <img src="/images/types/type-17-fairy.png" alt="フェアリー" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.869</strong>　／　使用率 <strong style="color:#dc2626">159位</strong>
+      全国図鑑 <strong>No.869</strong>　／　使用率 <strong style="color:#dc2626">圏外</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-02</div>
   </div>
@@ -386,7 +388,7 @@ document.querySelectorAll('.pn-rate-wrap').forEach(function(wrap){
 </tr>
 <tr>
   <td style="padding:8px 12px;border:1px solid #cbd5e1;text-align:center;">5</td>
-  <td style="padding:8px 12px;border:1px solid #cbd5e1;"><div style="display:flex;align-items:center"><img src="/images/pokemon/pokemon-0978-01.webp" alt="シャリタツ(たれた)" style="width:28px;height:28px;vertical-align:middle;margin-right:6px" loading="lazy"><a href="/pokemon/tatsugiri-droopy/" style="color:inherit;text-decoration:none">シャリタツ(たれた)</a></div></td>
+  <td style="padding:8px 12px;border:1px solid #cbd5e1;"><div style="display:flex;align-items:center"><img src="/images/pokemon/pokemon-0978-01.webp" alt="シャリタツ(そった)" style="width:28px;height:28px;vertical-align:middle;margin-right:6px" loading="lazy"><a href="/pokemon/tatsugiri-curly/" style="color:inherit;text-decoration:none">シャリタツ(そった)</a></div></td>
   <td style="padding:6px 12px;border:1px solid #cbd5e1"><div style="padding:2px 0;color:#94a3b8;font-size:0.85em">—</div></td>
 </tr>
 </tbody>

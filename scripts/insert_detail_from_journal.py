@@ -9,7 +9,7 @@ from pathlib import Path
 DB = Path(__file__).parent / "pokenavi.db"
 
 WF_DIRS = [
-    "/Users/shigeki/work/pokenavi/crawl_data/ocr_out_2026-12-02",
+    "/Users/shigeki/work/pokenavi/crawl_data/ocr_out_2026-12-03",
 ]
 
 # 表示が0.1%刻みで丸められているため、正しいデータでも top10 の合計が 100.1〜100.2% になる
@@ -521,7 +521,44 @@ def resolve_partner_form(name, types):
     type_set = frozenset(types)
     return FORM_BY_TYPES[name].get(type_set, name)
 
-CRAWLED_DATE = "2026-12-02"
+# 画面表記が同じでスプライトの色だけが違うフォーム。同居パネルは名前だけで判別できないので
+# アイコンの色相で決める（2026-12-03: シャリタツが全部「シャリタツ」と出て10件落ちた）
+FORM_BY_HUE = {
+    "シャリタツ": {9: "シャリタツ(そった)", 172: "シャリタツ(たれた)", 26: "シャリタツ(のびた)"},
+}
+# 同居パネル内の1行分のアイコン位置（_c_partner_*.png・5行/枚）
+_PT_ROW_H, _PT_ROW_Y0, _PT_ICON_X = 126, 327, (266, 360)
+
+
+def detail_dir_of(rank):
+    return (f"/Users/shigeki/work/pokenavi/crawl_data/champ_crawl_{CRAWLED_DATE}"
+            f"/detail/{rank:03d}")
+
+
+def resolve_partner_by_icon(name, detail_dir, idx):
+    """同居リストの idx 番目（1始まり）のアイコンの色でフォームを決める"""
+    table = FORM_BY_HUE.get(name)
+    if not table:
+        return name
+    import cv2, numpy as np
+    panel = cv2.imread(os.path.join(
+        detail_dir, f"_c_partner_{0 if idx <= 5 else 1:02d}.png"))
+    if panel is None:
+        return name
+    y = _PT_ROW_Y0 + _PT_ROW_H * ((idx - 1) % 5)
+    crop = panel[y + 12:y + 100, _PT_ICON_X[0]:_PT_ICON_X[1]]
+    hsv = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)
+    mask = (hsv[:, :, 1] > 120) & (hsv[:, :, 2] > 120)
+    hues = hsv[:, :, 0][mask].astype(int)
+    if len(hues) < 50:
+        return name
+    def near(h0):
+        d = np.abs(hues - h0)
+        return int(np.sum(np.minimum(d, 180 - d) <= 8))
+    best = max(table, key=near)
+    return table[best] if near(best) >= 50 else name
+
+CRAWLED_DATE = "2026-12-03"
 
 # 実在する別の技名に誤読され、マスター照合では検出できないケースの位置指定上書き。
 # GATE2（リスト内重複）で気付いたものを、必ずクロール画像で確認してから登録する。
@@ -1091,6 +1128,7 @@ def main():
         for i, pt in enumerate(rec.get("partners", []), 1):
             pname = OCR_POKEMON.get(pt["name"], pt["name"])
             pname = resolve_partner_form(pname, pt.get("types", []))
+            pname = resolve_partner_by_icon(pname, detail_dir_of(rank), i)
             if pname not in pokemon_master:
                 partner_unknown.add(pt["name"])
                 continue

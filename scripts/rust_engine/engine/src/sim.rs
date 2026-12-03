@@ -314,7 +314,7 @@ pub fn belief_season() -> &'static str {
     S.get_or_init(|| {
         std::env::var("BELIEF_SEASON")
             .or_else(|_| std::env::var("POOL_SEASON"))
-            .unwrap_or_else(|_| "M-8".to_string())
+            .unwrap_or_else(|_| "M-9".to_string())
     })
 }
 

@@ -40,13 +40,18 @@ WHICH="${1:-all}"
 # 忘れると fresh_parity が「実装の不一致」に見える乖離を出す（2026-09-14 に 7/200 で発生）。
 venv/bin/python _rust_engine/datapack_export.py
 (cd rust_engine && cargo build --release)
+# 2026-12-03: .so の作り直しは VD_GATE=1 のときだけだったので、09:05 ビルドの .so が 15:11 の既定シーズン変更
+#   （M-8→M-9）を含まないまま残り、test_all の 診断の1戦 predict=side1 が Python/Rust の乖離に見えた。常に作り直す。
+VIRTUAL_ENV="$(pwd)/venv" venv/bin/maturin develop -m rust_engine/pyengine/Cargo.toml --release -q
 
 if [ "$WHICH" = "all" ] || [ "$WHICH" = "r03" ]; then
   venv/bin/python _rust_engine/gate_r0.py
   (cd _rust_engine
    ../rust_engine/target/release/gate_r1 datapack.json cases/shard_0*.jsonl cases/synth_00.jsonl
+   # turn_82 = M-D（2026/12/2〜）の新特性・新アイテム・新メガ・新種を明示した党（ターン進行の効果＝
+   # かえんだま・ものまねハーブ・スロースタート 等は wasm の1v1照合では拾えないのでここで突き合わせる）
    R2_COVERAGE_OUT=coverage_r2.json ../rust_engine/target/release/gate_r2 datapack.json \
-     cases/turn_0*.jsonl cases/turn_80.jsonl cases/turn_81.jsonl
+     cases/turn_0*.jsonl cases/turn_80.jsonl cases/turn_81.jsonl cases/turn_82.jsonl
    # R3-T1: CPython MT19937 ビット一致
    ../rust_engine/target/release/gate_r3_rng cases/rng_00.jsonl
    # R3-T2/T3: フル対戦パリティ（gg 50,000 / heuristic 10,000 / partial-spec 2,000）
@@ -78,7 +83,6 @@ if [ "$WHICH" = "all" ] || [ "$WHICH" = "r4" ]; then
   # そのバッチは入力3点が失われて動かない＝現状どこからも使われていないため、既定では回さない。
   # この経路を再び使うときは必ず VD_GATE=1 で緑にしてからにすること。
   if [ "${VD_GATE:-0}" = "1" ]; then
-    VIRTUAL_ENV="$(pwd)/venv" venv/bin/maturin develop -m rust_engine/pyengine/Cargo.toml --release -q
     VD_N="${VD_N:-40}" venv/bin/python _rust_engine/gate_r4_vsdist.py
   else
     echo "=== R4 vsdist: 既知乖離のためスキップ（VD_GATE=1 で実行）==="
