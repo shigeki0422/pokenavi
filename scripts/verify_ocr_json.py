@@ -59,6 +59,27 @@ for f in files:
 
 dup_names = {v for k, v in seen.items() if list(seen.values()).count(v) > 1}
 
+# イダイトウはオス・メスとも No.902 みず/ゴースト で、タイプでもテキストでも判別できない。
+# 過去に「赤いたてがみ＝メス」と取り違えて rank をまるごと入れ替えた日が2回ある
+# （2026-08-10・2026-09-10）。技で裏を取る: オス(A112)は物理・メス(C100)は特殊。
+IDAITOU_PHYS = {"おはかまいり", "ウェーブタックル", "もろはのずつき", "サイコファング",
+                "がむしゃら", "こおりのキバ", "アクアブレイク", "たきのぼり"}
+IDAITOU_SPEC = {"ハイドロポンプ", "なみのり", "れいとうビーム", "シャドーボール",
+                "ふぶき", "マッドショット", "ハイドロカノン"}
+swapped = []
+for f in files:
+    d = json.loads(f.read_text())
+    name = ranking.get(d["rank"]) or d["pokemon"]
+    if "イダイトウ" not in name:
+        continue
+    mv = {m["name"] if isinstance(m, dict) else m for m in d.get("moves", [])}
+    phys, spec = len(mv & IDAITOU_PHYS), len(mv & IDAITOU_SPEC)
+    if phys == spec:
+        continue
+    looks = "オス" if phys > spec else "メス"
+    if looks not in name:
+        swapped.append((d["rank"], name, looks, phys, spec))
+
 print(f"JSON {len(files)}件 / 未処理 {len(missing)}件 / 要確認 {len(bad)}件 / 空 {len(empty)}件 / フォーム差 {len(form)}件")
 if missing:
     print("  未処理:", missing)
@@ -72,5 +93,8 @@ if form:
     print("\n  フォーム要確認（ability画像でNo./タイプを目視のうえ確定）:")
     for r, p, e in sorted(form):
         print(f"    {r}: OCR={p}  {e}")
+for r, name, looks, phys, spec in swapped:
+    print(f"  🚨 rank={r:3d} {name} だが技は{looks}寄り（物理{phys}/特殊{spec}）"
+          f" … たてがみ 赤=オス/青緑=メス で画像を確認する")
 
-sys.exit(1 if (missing or bad or empty) else 0)
+sys.exit(1 if (missing or bad or empty or swapped) else 0)
