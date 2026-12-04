@@ -1,25 +1,25 @@
 ---
 title: 'バチンウニ | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのバチンウニ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率192位。'
+description: 'ポケモンチャンピオンズのバチンウニ基礎データ。種族値・タイプ相性・特性・覚える技を掲載。使用率圏外。'
 pokemonName: 'バチンウニ'
 dexNumber: 871
-usageRank: 192
+usageRank: 999
 updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['ライジングボルト', 'ねっとう', 'おきみやげ', 'まきびし']
-  topMovePct: [77.8, 63.0, 51.9, 40.7]
-  topItems: ['グランドコート', 'こだわりメガネ', 'ふうせん']
-  topItemPct: [44.4, 25.9, 14.8]
+  season: 'M-8'
+  topMoves: ['ライジングボルト', 'おきみやげ', 'ふいうち', 'まきびし']
+  topMovePct: [79.9, 68.3, 51.1, 36.0]
+  topItems: ['グランドコート', 'エレキシード', 'きあいのタスキ']
+  topItemPct: [45.0, 13.7, 8.3]
   topAbility: 'エレキメイカー'
-  topAbilityPct: 77.8
-  topNature: 'ひかえめ'
-  topNaturePct: 29.6
-  topNature2: 'のんき'
-  topNaturePct2: 25.9
+  topAbilityPct: 99.6
+  topNature: 'れいせい'
+  topNaturePct: 36.3
+  topNature2: 'ずぶとい'
+  topNaturePct2: 16.5
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
@@ -30,7 +30,7 @@ faq:
       <img src="/images/types/type-12-electric.png" alt="でんき" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.871</strong>　／　使用率 <strong style="color:#dc2626">192位</strong>
+      全国図鑑 <strong>No.871</strong>　／　使用率 <strong style="color:#dc2626">圏外</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-03</div>
   </div>
@@ -547,7 +547,7 @@ document.querySelectorAll('.pn-rate-wrap').forEach(function(wrap){
 </tr>
 <tr style="background:#fafafa">
   <td style="padding:8px 12px;border:1px solid #cbd5e1;text-align:center;">8</td>
-  <td style="padding:8px 12px;border:1px solid #cbd5e1;"><div style="display:flex;align-items:center"><img src="/images/pokemon/pokemon-0978-00.webp" alt="シャリタツ(たれた)" style="width:28px;height:28px;vertical-align:middle;margin-right:6px" loading="lazy"><a href="/pokemon/tatsugiri-droopy/" style="color:inherit;text-decoration:none">シャリタツ(たれた)</a></div></td>
+  <td style="padding:8px 12px;border:1px solid #cbd5e1;"><div style="display:flex;align-items:center"><img src="/images/pokemon/pokemon-0978-01.webp" alt="シャリタツ(たれた)" style="width:28px;height:28px;vertical-align:middle;margin-right:6px" loading="lazy"><a href="/pokemon/tatsugiri-droopy/" style="color:inherit;text-decoration:none">シャリタツ(たれた)</a></div></td>
   <td style="padding:6px 12px;border:1px solid #cbd5e1"><div class="pn-rate-wrap"><div style="display:flex;align-items:center;gap:12px;padding:2px 0"><span style="font-size:0.9em;color:#1e293b">平均 <strong>6.0位</strong></span><span style="font-size:0.82em;color:#dc2626">前回比 -4</span></div><div class="pn-popup" style="min-width:220px"><div style="font-size:0.8em;color:#64748b;margin-bottom:6px">順位推移（数字が小さいほど多く同居）</div><svg viewBox="0 0 240 72" style="width:100%;max-width:240px;height:auto;display:block" xmlns="http://www.w3.org/2000/svg">
 <line x1="8" y1="8" x2="232" y2="8" stroke="#e2e8f0" stroke-width="1"/>
 <text x="6" y="11" text-anchor="end" fill="#94a3b8" font-size="8">1</text>

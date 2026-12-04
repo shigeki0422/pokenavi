@@ -1,25 +1,25 @@
 ---
 title: 'オーロット | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのオーロット基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率200位。'
+description: 'ポケモンチャンピオンズのオーロット基礎データ。種族値・タイプ相性・特性・覚える技を掲載。使用率圏外。'
 pokemonName: 'オーロット'
 dexNumber: 709
-usageRank: 200
+usageRank: 999
 updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['まもる', 'やどりぎのタネ', 'みがわり', 'ポルターガイスト']
-  topMovePct: [77.8, 77.8, 66.7, 66.7]
-  topItems: ['オボンのみ', 'じゃくてんほけん']
-  topItemPct: [77.8, 22.2]
+  season: 'M-7'
+  topMoves: ['やどりぎのタネ', 'ウッドホーン', 'まもる', 'おにび']
+  topMovePct: [76.0, 57.2, 51.7, 47.3]
+  topItems: ['オボンのみ', 'カゴのみ', 'ラムのみ']
+  topItemPct: [86.1, 3.2, 2.3]
   topAbility: 'しゅうかく'
-  topAbilityPct: 77.8
-  topNature: 'しんちょう'
-  topNaturePct: 66.7
-  topNature2: 'いじっぱり'
-  topNaturePct2: 22.2
+  topAbilityPct: 93.7
+  topNature: 'わんぱく'
+  topNaturePct: 43.2
+  topNature2: 'しんちょう'
+  topNaturePct2: 26.1
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
@@ -31,7 +31,7 @@ faq:
       <img src="/images/types/type-11-grass.png" alt="くさ" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.709</strong>　／　使用率 <strong style="color:#dc2626">200位</strong>
+      全国図鑑 <strong>No.709</strong>　／　使用率 <strong style="color:#dc2626">圏外</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-03</div>
   </div>

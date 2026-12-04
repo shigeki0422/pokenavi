@@ -1,23 +1,25 @@
 ---
 title: 'クレベース | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのクレベース基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率184位。'
+description: 'ポケモンチャンピオンズのクレベース基礎データ。種族値・タイプ相性・特性・覚える技を掲載。使用率圏外。'
 pokemonName: 'クレベース'
 dexNumber: 713
-usageRank: 184
+usageRank: 999
 updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['じこさいせい', 'てっぺき', 'ボディプレス', 'ゆきなだれ']
-  topMovePct: [100.0, 100.0, 100.0, 86.7]
-  topItems: ['ゴツゴツメット', 'オボンのみ']
-  topItemPct: [86.7, 13.3]
+  season: 'M-6'
+  topMoves: ['ボディプレス', 'じこさいせい', 'てっぺき', 'ミラーコート']
+  topMovePct: [84.9, 80.0, 69.1, 48.9]
+  topItems: ['ゴツゴツメット', 'たべのこし', 'オボンのみ']
+  topItemPct: [45.9, 21.6, 15.3]
   topAbility: 'がんじょう'
-  topAbilityPct: 100.0
+  topAbilityPct: 89.6
   topNature: 'わんぱく'
-  topNaturePct: 100.0
+  topNaturePct: 60.1
+  topNature2: 'のんき'
+  topNaturePct2: 18.1
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
@@ -28,7 +30,7 @@ faq:
       <img src="/images/types/type-14-ice.png" alt="こおり" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.713</strong>　／　使用率 <strong style="color:#dc2626">184位</strong>
+      全国図鑑 <strong>No.713</strong>　／　使用率 <strong style="color:#dc2626">圏外</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-03</div>
   </div>

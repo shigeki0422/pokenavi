@@ -1,25 +1,25 @@
 ---
 title: 'カミツオロチ | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのカミツオロチ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率193位。'
+description: 'ポケモンチャンピオンズのカミツオロチ基礎データ。種族値・タイプ相性・特性・覚える技を掲載。使用率圏外。'
 pokemonName: 'カミツオロチ'
 dexNumber: 1019
-usageRank: 193
+usageRank: 999
 updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['りゅうせいぐん', 'ギガドレイン', 'だいちのちから', 'ふいうち']
-  topMovePct: [89.5, 73.7, 68.4, 57.9]
-  topItems: ['とつげきチョッキ', 'きあいのタスキ', 'オボンのみ']
-  topItemPct: [68.4, 26.3, 5.3]
+  season: 'M-8'
+  topMoves: ['きまぐレーザー', 'だいちのちから', 'リーフストーム', 'あくび']
+  topMovePct: [83.1, 72.9, 50.4, 31.5]
+  topItems: ['たべのこし', 'ハバンのみ', 'いのちのたま']
+  topItemPct: [19.1, 17.8, 11.5]
   topAbility: 'さいせいりょく'
-  topAbilityPct: 100.0
+  topAbilityPct: 87.2
   topNature: 'ひかえめ'
-  topNaturePct: 89.5
+  topNaturePct: 57.5
   topNature2: 'れいせい'
-  topNaturePct2: 5.3
+  topNaturePct2: 16.3
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
@@ -31,7 +31,7 @@ faq:
       <img src="/images/types/type-15-dragon.png" alt="ドラゴン" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.1019</strong>　／　使用率 <strong style="color:#dc2626">193位</strong>
+      全国図鑑 <strong>No.1019</strong>　／　使用率 <strong style="color:#dc2626">圏外</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-03</div>
   </div>

@@ -1,23 +1,12 @@
 ---
 title: 'ブーピッグ | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのブーピッグ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率198位。'
+description: 'ポケモンチャンピオンズのブーピッグ基礎データ。種族値・タイプ相性・特性・覚える技を掲載。使用率圏外。'
 pokemonName: 'ブーピッグ'
 dexNumber: 326
-usageRank: 198
-updatedDate: '2026-12-04'
+usageRank: 999
 pubDate: '2026-12-03'
 draft: false
 
-faq:
-  season: 'M-9'
-  topMoves: ['だいちのちから', 'こごえるかぜ', 'ミラーコート', 'サイコショック']
-  topMovePct: [83.3, 58.3, 58.3, 50.0]
-  topItems: ['とつげきチョッキ', 'たべのこし']
-  topItemPct: [66.7, 33.3]
-  topAbility: 'あついしぼう'
-  topAbilityPct: 100.0
-  topNature: 'ひかえめ'
-  topNaturePct: 100.0
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
@@ -28,7 +17,7 @@ faq:
       <img src="/images/types/type-13-psychic.png" alt="エスパー" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.326</strong>　／　使用率 <strong style="color:#dc2626">198位</strong>
+      全国図鑑 <strong>No.326</strong>　／　使用率 <strong style="color:#dc2626">圏外</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-03</div>
   </div>

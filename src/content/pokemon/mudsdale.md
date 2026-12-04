@@ -1,25 +1,25 @@
 ---
 title: 'バンバドロ | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのバンバドロ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率181位。'
+description: 'ポケモンチャンピオンズのバンバドロ基礎データ。種族値・タイプ相性・特性・覚える技を掲載。使用率圏外。'
 pokemonName: 'バンバドロ'
 dexNumber: 750
-usageRank: 181
+usageRank: 999
 updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 
 faq:
-  season: 'M-9'
+  season: 'M-8'
   topMoves: ['じしん', 'ボディプレス', 'ステルスロック', 'ほえる']
-  topMovePct: [100.0, 95.2, 90.5, 90.5]
-  topItems: ['たべのこし', 'オボンのみ', 'とつげきチョッキ']
-  topItemPct: [90.5, 4.8, 4.8]
+  topMovePct: [81.8, 79.3, 61.4, 48.2]
+  topItems: ['たべのこし', 'オボンのみ', 'カゴのみ']
+  topItemPct: [35.8, 28.4, 13.4]
   topAbility: 'じきゅうりょく'
-  topAbilityPct: 100.0
-  topNature: 'いじっぱり'
-  topNaturePct: 85.7
-  topNature2: 'わんぱく'
-  topNaturePct2: 14.3
+  topAbilityPct: 95.7
+  topNature: 'わんぱく'
+  topNaturePct: 58.6
+  topNature2: 'しんちょう'
+  topNaturePct2: 19.2
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
@@ -30,7 +30,7 @@ faq:
       <img src="/images/types/type-04-ground.png" alt="じめん" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.750</strong>　／　使用率 <strong style="color:#dc2626">181位</strong>
+      全国図鑑 <strong>No.750</strong>　／　使用率 <strong style="color:#dc2626">圏外</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-03</div>
   </div>

@@ -1,25 +1,25 @@
 ---
 title: 'マルノーム | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのマルノーム基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率186位。'
+description: 'ポケモンチャンピオンズのマルノーム基礎データ。種族値・タイプ相性・特性・覚える技を掲載。使用率圏外。'
 pokemonName: 'マルノーム'
 dexNumber: 317
-usageRank: 186
+usageRank: 999
 updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['アンコール', 'どくびし', 'ヘドロばくだん', 'れいとうビーム']
-  topMovePct: [87.0, 87.0, 78.3, 78.3]
-  topItems: ['ふうせん', 'オボンのみ', 'たべのこし']
-  topItemPct: [78.3, 13.0, 8.7]
+  season: 'M-7'
+  topMoves: ['どくどく', 'ボディプレス', 'とける', 'アンコール']
+  topMovePct: [49.9, 40.2, 39.6, 34.0]
+  topItems: ['たべのこし', 'ふうせん', 'オボンのみ']
+  topItemPct: [37.7, 16.6, 16.0]
   topAbility: 'ヘドロえき'
-  topAbilityPct: 91.3
-  topNature: 'ひかえめ'
-  topNaturePct: 78.3
-  topNature2: 'おだやか'
-  topNaturePct2: 13.0
+  topAbilityPct: 64.3
+  topNature: 'わんぱく'
+  topNaturePct: 34.1
+  topNature2: 'ずぶとい'
+  topNaturePct2: 21.9
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
@@ -30,7 +30,7 @@ faq:
       <img src="/images/types/type-03-poison.png" alt="どく" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.317</strong>　／　使用率 <strong style="color:#dc2626">186位</strong>
+      全国図鑑 <strong>No.317</strong>　／　使用率 <strong style="color:#dc2626">圏外</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-03</div>
   </div>

@@ -1,25 +1,25 @@
 ---
 title: 'プテラ | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのプテラ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率189位。'
+description: 'ポケモンチャンピオンズのプテラ基礎データ。種族値・タイプ相性・特性・覚える技を掲載。使用率圏外。'
 pokemonName: 'プテラ'
 dexNumber: 142
-usageRank: 189
+usageRank: 999
 updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['こおりのキバ', 'じしん', 'がんせきふうじ', 'かみくだく']
-  topMovePct: [92.9, 71.4, 57.1, 50.0]
-  topItems: ['プテラナイト']
-  topItemPct: [100.0]
-  topAbility: 'プレッシャー'
-  topAbilityPct: 71.4
-  topNature: 'いじっぱり'
-  topNaturePct: 78.6
-  topNature2: 'ようき'
-  topNaturePct2: 21.4
+  season: 'M-8'
+  topMoves: ['ダブルウイング', 'じしん', 'いわなだれ', 'こおりのキバ']
+  topMovePct: [72.4, 53.8, 51.2, 49.3]
+  topItems: ['プテラナイト', 'きあいのタスキ', 'いのちのたま']
+  topItemPct: [68.7, 15.9, 4.0]
+  topAbility: 'きんちょうかん'
+  topAbilityPct: 65.2
+  topNature: 'ようき'
+  topNaturePct: 56.3
+  topNature2: 'いじっぱり'
+  topNaturePct2: 36.8
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
@@ -31,7 +31,7 @@ faq:
       <img src="/images/types/type-02-flying.png" alt="ひこう" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.142</strong>　／　使用率 <strong style="color:#dc2626">189位</strong>
+      全国図鑑 <strong>No.142</strong>　／　使用率 <strong style="color:#dc2626">圏外</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-03</div>
   </div>

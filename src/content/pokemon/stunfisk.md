@@ -1,25 +1,25 @@
 ---
 title: 'マッギョ | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのマッギョ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率183位。'
+description: 'ポケモンチャンピオンズのマッギョ基礎データ。種族値・タイプ相性・特性・覚える技を掲載。使用率圏外。'
 pokemonName: 'マッギョ'
 dexNumber: 618
-usageRank: 183
+usageRank: 999
 updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['あくび', 'ステルスロック', 'ほうでん', 'イカサマ']
-  topMovePct: [100.0, 100.0, 96.7, 53.3]
-  topItems: ['オボンのみ', 'ふうせん', 'たべのこし']
-  topItemPct: [66.7, 30.0, 3.3]
+  season: 'M-4'
+  topMoves: ['だいちのちから', 'ステルスロック', '10まんボルト', 'あくび']
+  topMovePct: [69.3, 68.6, 58.9, 55.4]
+  topItems: ['オボンのみ', 'たべのこし', 'たつじんのおび']
+  topItemPct: [40.9, 21.7, 10.6]
   topAbility: 'せいでんき'
-  topAbilityPct: 96.7
-  topNature: 'ずぶとい'
-  topNaturePct: 66.7
-  topNature2: 'おだやか'
-  topNaturePct2: 33.3
+  topAbilityPct: 82.2
+  topNature: 'おだやか'
+  topNaturePct: 40.6
+  topNature2: 'ひかえめ'
+  topNaturePct2: 19.8
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
@@ -31,7 +31,7 @@ faq:
       <img src="/images/types/type-12-electric.png" alt="でんき" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.618</strong>　／　使用率 <strong style="color:#dc2626">183位</strong>
+      全国図鑑 <strong>No.618</strong>　／　使用率 <strong style="color:#dc2626">圏外</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-03</div>
   </div>

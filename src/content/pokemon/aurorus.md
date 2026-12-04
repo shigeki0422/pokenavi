@@ -1,25 +1,25 @@
 ---
 title: 'アマルルガ | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのアマルルガ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率154位。'
+description: 'ポケモンチャンピオンズのアマルルガ基礎データ。種族値・タイプ相性・特性・覚える技を掲載。使用率圏外。'
 pokemonName: 'アマルルガ'
 dexNumber: 699
-usageRank: 154
+usageRank: 999
 updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['フリーズドライ', 'アンコール', 'ステルスロック', 'オーロラベール']
-  topMovePct: [100.0, 93.0, 93.0, 93.0]
-  topItems: ['ひかりのねんど', 'シュカのみ']
-  topItemPct: [93.0, 7.0]
+  season: 'M-8'
+  topMoves: ['オーロラベール', 'ふぶき', 'ステルスロック', 'フリーズドライ']
+  topMovePct: [75.9, 60.2, 56.9, 52.8]
+  topItems: ['ひかりのねんど', 'きあいのタスキ', 'オボンのみ']
+  topItemPct: [53.1, 17.1, 5.6]
   topAbility: 'ゆきふらし'
-  topAbilityPct: 100.0
+  topAbilityPct: 91.5
   topNature: 'ずぶとい'
-  topNaturePct: 93.0
+  topNaturePct: 32.7
   topNature2: 'ひかえめ'
-  topNaturePct2: 7.0
+  topNaturePct2: 29.0
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
@@ -31,7 +31,7 @@ faq:
       <img src="/images/types/type-14-ice.png" alt="こおり" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.699</strong>　／　使用率 <strong style="color:#dc2626">154位</strong>
+      全国図鑑 <strong>No.699</strong>　／　使用率 <strong style="color:#dc2626">圏外</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-03</div>
   </div>

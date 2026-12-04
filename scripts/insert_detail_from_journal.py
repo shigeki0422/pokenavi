@@ -9,7 +9,7 @@ from pathlib import Path
 DB = Path(__file__).parent / "pokenavi.db"
 
 WF_DIRS = [
-    "/Users/shigeki/work/pokenavi/crawl_data/ocr_out_2026-12-03",
+    "/Users/shigeki/work/pokenavi/crawl_data/ocr_out_2026-12-04",
 ]
 
 # 表示が0.1%刻みで丸められているため、正しいデータでも top10 の合計が 100.1〜100.2% になる
@@ -558,7 +558,7 @@ def resolve_partner_by_icon(name, detail_dir, idx):
     best = max(table, key=near)
     return table[best] if near(best) >= 50 else name
 
-CRAWLED_DATE = "2026-12-03"
+CRAWLED_DATE = "2026-12-04"
 
 # 実在する別の技名に誤読され、マスター照合では検出できないケースの位置指定上書き。
 # GATE2（リスト内重複）で気付いたものを、必ずクロール画像で確認してから登録する。
@@ -1044,9 +1044,11 @@ def main():
             items_sum = sum(it.get("rate", 0) for it in items)
             if top_item_rate < 10:
                 print(f"  [GATE_RATE1] {pokemon} rank={rank}: 持ち物1位={top_item_rate}%<10% スキップ")
-            elif items_sum < 70 and len(items) > 1:
-                # 合計が低いのはパネル取りこぼしのサイン。ただしゲーム側の表示が
-                # 1件だけのときは合計が低くても正常（例: 2026-09-10 ガメノデス 59.2%のみ）
+            elif items_sum < 70 and len(items) >= 5:
+                # 合計が低いのはパネル取りこぼしのサイン。ただし取りこぼしは
+                # 1ページ（5件）単位でしか起きないので、5件未満なら合計が低くても
+                # 画面がそう表示している（例: 2026-09-10 ガメノデス 59.2%のみ、
+                # 2026-12-04 ピカチュウ でんきだま34.2%＋きあいのタスキ11.1% の2件のみ）
                 print(f"  [GATE_RATE_SUM] {pokemon} rank={rank}: 持ち物合計={items_sum:.1f}%<70% スキップ")
             else:
                 for i, it in enumerate(items, 1):

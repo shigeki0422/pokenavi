@@ -1,25 +1,25 @@
 ---
 title: 'エモンガ | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのエモンガ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率142位。'
+description: 'ポケモンチャンピオンズのエモンガ基礎データ。種族値・タイプ相性・特性・覚える技を掲載。使用率圏外。'
 pokemonName: 'エモンガ'
 dexNumber: 587
-usageRank: 142
+usageRank: 999
 updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['ほっぺすりすり', 'はねやすめ', 'あまえる', 'ちょうはつ']
-  topMovePct: [85.5, 72.7, 65.5, 63.6]
-  topItems: ['ゴツゴツメット', 'こだわりメガネ', 'たべのこし']
-  topItemPct: [65.5, 14.5, 10.9]
-  topAbility: 'せいでんき'
-  topAbilityPct: 74.5
-  topNature: 'ずぶとい'
-  topNaturePct: 63.6
+  season: 'M-8'
+  topMoves: ['ほっぺすりすり', 'アンコール', 'エアスラッシュ', 'はねやすめ']
+  topMovePct: [88.4, 78.7, 72.7, 64.5]
+  topItems: ['ゴツゴツメット', 'きあいのタスキ', 'オボンのみ']
+  topItemPct: [59.6, 17.1, 4.9]
+  topAbility: 'でんきエンジン'
+  topAbilityPct: 85.4
+  topNature: 'おだやか'
+  topNaturePct: 44.0
   topNature2: 'おくびょう'
-  topNaturePct2: 21.8
+  topNaturePct2: 19.9
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
@@ -31,7 +31,7 @@ faq:
       <img src="/images/types/type-02-flying.png" alt="ひこう" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.587</strong>　／　使用率 <strong style="color:#dc2626">142位</strong>
+      全国図鑑 <strong>No.587</strong>　／　使用率 <strong style="color:#dc2626">圏外</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-03</div>
   </div>

@@ -1,23 +1,25 @@
 ---
 title: 'サンダース | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのサンダース基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率199位。'
+description: 'ポケモンチャンピオンズのサンダース基礎データ。種族値・タイプ相性・特性・覚える技を掲載。使用率圏外。'
 pokemonName: 'サンダース'
 dexNumber: 135
-usageRank: 199
+usageRank: 999
 updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['10まんボルト', 'みわくのボイス', 'ねがいごと', 'ほえる']
-  topMovePct: [100.0, 100.0, 84.6, 84.6]
-  topItems: ['ふうせん', 'こだわりメガネ', 'きあいのタスキ']
-  topItemPct: [76.9, 15.4, 7.7]
+  season: 'M-8'
+  topMoves: ['10まんボルト', 'みわくのボイス', 'ボルトチェンジ', 'シャドーボール']
+  topMovePct: [79.9, 59.1, 48.7, 44.9]
+  topItems: ['きあいのタスキ', 'こだわりスカーフ', 'いのちのたま']
+  topItemPct: [20.5, 12.4, 11.6]
   topAbility: 'ちくでん'
-  topAbilityPct: 100.0
+  topAbilityPct: 84.7
   topNature: 'おくびょう'
-  topNaturePct: 100.0
+  topNaturePct: 67.3
+  topNature2: 'ひかえめ'
+  topNaturePct2: 23.9
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
@@ -28,7 +30,7 @@ faq:
       <img src="/images/types/type-12-electric.png" alt="でんき" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.135</strong>　／　使用率 <strong style="color:#dc2626">199位</strong>
+      全国図鑑 <strong>No.135</strong>　／　使用率 <strong style="color:#dc2626">圏外</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-03</div>
   </div>

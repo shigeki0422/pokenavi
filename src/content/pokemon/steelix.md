@@ -1,25 +1,25 @@
 ---
 title: 'ハガネール | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのハガネール基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率197位。'
+description: 'ポケモンチャンピオンズのハガネール基礎データ。種族値・タイプ相性・特性・覚える技を掲載。使用率圏外。'
 pokemonName: 'ハガネール'
 dexNumber: 208
-usageRank: 197
+usageRank: 999
 updatedDate: '2026-12-04'
 pubDate: '2026-12-03'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['ねむる', 'ねごと', 'てっぺき', 'ボディプレス']
-  topMovePct: [75.0, 75.0, 75.0, 75.0]
-  topItems: ['ハガネールナイト', 'ゴツゴツメット', 'こだわりハチマキ']
-  topItemPct: [50.0, 33.3, 16.7]
+  season: 'M-8'
+  topMoves: ['じしん', 'ボディプレス', 'ステルスロック', 'ヘビーボンバー']
+  topMovePct: [69.1, 66.8, 47.0, 45.3]
+  topItems: ['ハガネールナイト', 'たべのこし', 'オボンのみ']
+  topItemPct: [29.6, 18.6, 13.3]
   topAbility: 'がんじょう'
-  topAbilityPct: 83.3
-  topNature: 'わんぱく'
-  topNaturePct: 75.0
-  topNature2: 'ゆうかん'
-  topNaturePct2: 8.3
+  topAbilityPct: 75.7
+  topNature: 'いじっぱり'
+  topNaturePct: 45.3
+  topNature2: 'わんぱく'
+  topNaturePct2: 23.8
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
@@ -31,7 +31,7 @@ faq:
       <img src="/images/types/type-04-ground.png" alt="じめん" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.208</strong>　／　使用率 <strong style="color:#dc2626">197位</strong>
+      全国図鑑 <strong>No.208</strong>　／　使用率 <strong style="color:#dc2626">圏外</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-03</div>
   </div>
