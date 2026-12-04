@@ -465,4 +465,4 @@ M-5のライチュウは使用率18位で、ライチュウナイトYが採用�
 
 ---
 
-*関連記事：[サザンドラ考察 M-5](/blog/hydreigon-analysis-m5/)*
+*関連記事：[サザンドラ考察 M-4](/blog/hydreigon-analysis-m4/)*

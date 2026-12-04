@@ -383,7 +383,7 @@ M-2のペリッパーはオボンのみ54.0%で「自身が場に留まって雨
 
 ## 関連記事
 
-- [ラグラージ考察 M-3](/blog/lagoon-analysis-m3/)（同居率1位のパートナー）
+- [ラグラージ考察 M-3](/blog/swampert-analysis-m3/)（同居率1位のパートナー）
 - [ガブリアス考察 M-3](/blog/garchomp-analysis-m3/)
 - [ミミッキュ考察 M-3](/blog/mimikyu-analysis-m3/)
 
