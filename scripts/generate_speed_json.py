@@ -57,10 +57,18 @@ def main():
 
     con = sqlite3.connect(DB_PATH)
     base = {}
+    base_by_name = {}
     for name, dex, form, t1, t2, spd in con.execute(
         "SELECT pokemon_name, dex_number, form_index, type1, type2, speed FROM pokemon_base_stats"
     ):
         base[f"{dex:04d}-{form:02d}"] = {"name": name, "types": [t for t in (t1, t2) if t], "speed": spd}
+        base_by_name[name] = base[f"{dex:04d}-{form:02d}"]
+
+    # リージョンフォームは種族値マスタでは form_index=99 で入っているのに、archetypes.json の
+    # キーは builder-data の画像ID（0038-01 等）なので突き合わない。名前で引き直す
+    # （アローラキュウコン・ガラルヤドキング・ヒスイ系・フラエッテ(永遠) が素早さページから落ちていた）。
+    icon2name = {sp["icon"]: sp["n"] for sp in
+                 json.loads((ROOT / "public" / "builder-data" / "species.json").read_text(encoding="utf-8"))}
 
     mega = {}
     for mname, bname, stone, dex, t1, t2, spd in con.execute(
@@ -83,7 +91,7 @@ def main():
     for key, entry in arch.items():
         if key == "_version" or not isinstance(entry, dict):
             continue
-        b = base.get(key)
+        b = base.get(key) or base_by_name.get(icon2name.get(key, ""))
         if not b:
             continue
         # 型を「素の姿」と「メガ」に分け、メガ側は mega_stone から種族値を引く

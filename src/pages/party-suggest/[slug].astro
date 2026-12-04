@@ -1,5 +1,4 @@
 ---
-import { readFileSync } from 'node:fs';
 import { MATCHUP_SEASON } from '../../consts';
 import { getCollection } from 'astro:content';
 import BaseHead from '../../components/BaseHead.astro';
@@ -7,6 +6,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import PartySuggestApp from '../../components/PartySuggestApp.astro';
 import rankingData from '../../data/ranking.json';
+import { partySuggestSlugs } from '../../utils/partySuggestSlugs';
 import articleMeta from '../../data/article-meta.json';
 
 export async function getStaticPaths() {
@@ -41,41 +41,12 @@ export async function getStaticPaths() {
     }
   }
 
-  // Cloud Run の /species と同じ中身（export_species_json.py が書く）。ビルドを Cloud Run に依存させない
-  const species: { label: string; sp: string; mega: string; rank: number }[] = JSON.parse(readFileSync('public/suggest-data/species.json', 'utf-8'));
-
-  // 同じsp(和名)にメガが複数ある場合だけスラッグを分ける。無印のメガと
-  // メガ○○Z のように末尾文字が無い系統が混ざると、以前は両方 String(メガの数)
-  // になって衝突し、片方のページが黙って消えていた(メガルカリオで発生)。
-  const megaCountBySp: Record<string, number> = {};
-  for (const s of species) {
-    if (s.mega) megaCountBySp[s.sp] = (megaCountBySp[s.sp] ?? 0) + 1;
-  }
-
+  // スラッグの決め方は src/utils/partySuggestSlugs.ts（ポケモン情報ページ等の
+  // 「軸から構築」リンクと同じ正本）。入力は Cloud Run の /species と同じ
+  // public/suggest-data/species.json で、ビルドを Cloud Run に依存させない。
   const paths = [];
-  const usedSlugs = new Set<string>();
-  for (const s of species) {
-    const baseSlug = spToSlug[s.sp];
-    if (!baseSlug) continue;
+  for (const { slug, s, baseSlug } of partySuggestSlugs(spToSlug)) {
     const rank = rankMap[s.sp];
-
-    let slug: string;
-    if (s.mega) {
-      const variant = (megaCountBySp[s.sp] ?? 0) > 1
-        ? /([XYZ])$/.exec(s.label)?.[1]?.toLowerCase()
-        : undefined;
-      slug = variant ? `mega-${baseSlug}-${variant}` : `mega-${baseSlug}`;
-    } else {
-      slug = baseSlug;
-    }
-    // 上の規則で分けきれない系統が増えても黙ってページが消えないようにする
-    if (usedSlugs.has(slug)) {
-      let n = 2;
-      while (usedSlugs.has(`${slug}-${n}`)) n++;
-      slug = `${slug}-${n}`;
-    }
-    usedSlugs.add(slug);
-
     paths.push({
       params: { slug },
       props: { label: s.label, sp: s.sp, rank, baseSlug, isMega: !!s.mega, articleSlug: articleBySp[s.sp] ?? null },

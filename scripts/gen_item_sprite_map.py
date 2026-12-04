@@ -10,6 +10,7 @@ import glob
 import json
 import os
 import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "src", "content", "pokemon", "*.md")
@@ -26,6 +27,13 @@ def main():
                 votes[name.strip()][(int(x), int(y))] += 1
     conflicts = {k: dict(v) for k, v in votes.items() if len(v) > 1}
     out = {k: list(v.most_common(1)[0][0]) for k, v in sorted(votes.items())}
+    # ページは採用率上位の持ち物しか載せないので、載らなかったぶん（M-9 の くろいてっきゅう）は
+    # ページと同じ対応表から直接引く。
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from generate_pokemon_pages import ITEM_SPRITE
+    for name, xy in ITEM_SPRITE.items():
+        out.setdefault(name, list(xy))
+    out = dict(sorted(out.items()))
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(out)}種 → {OUT}")

@@ -7,7 +7,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import MatchupBreakdownPopup from '../../components/MatchupBreakdownPopup.astro';
 import { getMatchups, getMatchupBreakdown, getCounterBreakdown, getCounterMatchup, counterDefenders } from '../../scripts/party-builder/matchup-static';
-import partySuggestSlugs from '../../data/party-suggest-slugs.json';
+import { partySuggestSlugSet } from '../../utils/partySuggestSlugs';
 import { MATCHUP_SEASON } from '../../consts';
 
 /**
@@ -61,7 +61,7 @@ export async function getStaticPaths() {
 
 const { defenderName, defenderIcon, defenderSlug, defenderRank, defenderAnalysisSlug } = Astro.props;
 
-const psSlugSet = new Set(partySuggestSlugs as string[]);
+const psSlugSet = await partySuggestSlugSet();
 
 const pokemonPages = await getCollection('pokemon', (p) => !p.data.draft);
 

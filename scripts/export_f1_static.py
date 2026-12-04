@@ -237,6 +237,11 @@ def export_icons(con):
         if ":" in r["pokemon"]:
             base, _, form = r["pokemon"].partition(":")
             out[f"{base}({form})"] = r["pokemon_id"]
+    # pokemon_id が空のままクロールされた種（M-9 の カクレオン・フリージオ・ブーピッグ）は
+    # 種族値マスタで補う。ranking.json（generate_ranking_json.py）と同じ出どころ。
+    for name, dex, form in con.execute(
+            "SELECT pokemon_name, dex_number, form_index FROM pokemon_base_stats"):
+        out.setdefault(_normalize_poke_name(name), f"{dex:04d}-{form:02d}")
     return out
 
 
@@ -244,6 +249,17 @@ def main():
     os.makedirs(META_DIR, exist_ok=True)
     os.makedirs(SUBJ_DIR, exist_ok=True)
     con = sqlite3.connect(DB); con.row_factory = sqlite3.Row
+
+    # icons.json・move_types.json は DB だけから作れて、簡単構築（PartySuggestApp）が
+    # 現シーズンの表示に使う。f1_cache の総当たりを回さずに毎日のクロール後へ追従させる。
+    if os.environ.get("META_ONLY"):
+        for name, obj in (("icons.json", export_icons(con)),
+                          ("move_types.json", {r["name_jp"]: r["type"] for r in
+                                               con.execute("SELECT name_jp, type FROM move_master")})):
+            with open(os.path.join(META_DIR, name), "w", encoding="utf-8") as f:
+                json.dump(obj, f, ensure_ascii=False, separators=(",", ":"))
+            print(f"  {name}: {len(obj)}件")
+        return
 
     rankers = {}; saved = {}; index_subjects = []; ai_ver = None
     for season, cache_dir in SEASON_CACHE_PAIRS:
