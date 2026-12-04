@@ -123,7 +123,9 @@ for (const p of pokemonPages) {
   if (!breakdowns.length) continue;
 
   const rank = p.data.usageRank ?? null;
-  const poolEntry = poolByName[p.data.pokemonName];
+  // 対面ページは「両方が上位プールに入る組み合わせ」しか無い。候補だけを見ていたため、
+  // 上位30体の外の対策ページ（/counters/gallade/ 等）から約500本が404 になっていた。
+  const poolEntry = poolByName[p.data.pokemonName] && poolByName[defenderName];
   const matchupHref = poolEntry
     ? `/matchup/${pairSlug(p.data.pokemonName, p.id, rank, defenderName, defenderSlug, defenderRank)}/`
     : null;

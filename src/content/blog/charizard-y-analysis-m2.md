@@ -786,4 +786,4 @@ Y型の主力2技（かえんほうしゃ＋ソーラービーム）が環境TOP
 
 ---
 
-**[この構成を軸にした簡単構築を試す →](/party-suggest/mega-charizard/)**
+**[この構成を軸にした簡単構築を試す →](/party-suggest/mega-charizard-y/)**

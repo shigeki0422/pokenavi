@@ -641,4 +641,4 @@ X採用率34.9%・性格分布34.4%・積み技合計55.8%（りゅうのまい+
 
 ---
 
-**[この構成を軸にした簡単構築を試す →](/party-suggest/mega-charizard/)**
+**[この構成を軸にした簡単構築を試す →](/party-suggest/mega-charizard-x/)**

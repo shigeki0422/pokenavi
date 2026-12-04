@@ -65,17 +65,34 @@ const basePath = path.startsWith('/en/') ? path.slice(3)
                : path === '/en' || path === '/en/' ? '/'
                : path === '/ko' || path === '/ko/' ? '/'
                : path;
-// 考察記事(/blog/)はen/koに翻訳ページが存在しないため、言語切り替え時はパスを引き継がずトップページへ
-const isBlogPath = basePath === '/blog' || basePath.startsWith('/blog/');
-// 日本語版しかないページは言語切替で各言語のトップへ送る(/en/builds/ 等は存在しない)
-const isJaOnlyPath = isBlogPath || ['/builds', '/builds/', '/speed', '/speed/'].includes(basePath) || basePath.startsWith('/speed/');
-const langUrls = isJaOnlyPath
-  ? { ja: '/', en: '/en/', ko: '/ko/' }
-  : {
-      ja: basePath || '/',
-      en: basePath === '/' ? '/en/' : `/en${basePath}`,
-      ko: basePath === '/' ? '/ko/' : `/ko${basePath}`,
-    };
+/** en/ko に実在するルートを src/pages/en/ から直接読む。手書きの除外リストだと
+ * ページが増えるたびに漏れ、言語切替が404へ飛んでいた（/en/party-suggest/<種>/ ・
+ * /en/ranking/<シーズン>/ ・/en/counters/ 等で約1500本）。en と ko は同じ構成。 */
+const enRoutes = Object.keys(import.meta.glob('../pages/en/**/*.astro'));
+const exactRoutes = new Set<string>();
+const dynamicRoots: string[] = [];
+for (const f of enRoutes) {
+  const r = f.replace('../pages/en', '').replace(/\.astro$/, '').replace(/\/index$/, '');
+  if (/\[/.test(r)) dynamicRoots.push(r.replace(/\/\[[^/]*\]$/, ''));
+  else exactRoutes.add(r || '/');
+}
+/** その言語で実際に出せる一番近いパス。無ければ各言語のトップ。 */
+const i18nPath = (jaPath: string) => {
+  const p = jaPath.replace(/\/$/, '') || '/';
+  if (exactRoutes.has(p) || dynamicRoots.some((d) => d && p.startsWith(d + '/'))) return p;
+  const parts = p.split('/');
+  for (let i = parts.length - 1; i > 1; i--) {
+    const anc = parts.slice(0, i).join('/');
+    if (exactRoutes.has(anc)) return anc;
+  }
+  return '/';
+};
+const altPath = i18nPath(basePath);
+const langUrls = {
+  ja: basePath || '/',
+  en: altPath === '/' ? '/en/' : `/en${altPath}/`,
+  ko: altPath === '/' ? '/ko/' : `/ko${altPath}/`,
+};
 ---
 
 <div class="sidebar-overlay" id="sidebar-overlay"></div>

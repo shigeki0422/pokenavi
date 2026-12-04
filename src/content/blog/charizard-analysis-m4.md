@@ -587,4 +587,4 @@ M-4のリザードンは使用率11位を維持しつつ、メガリザードナ
 
 ---
 
-**[この構成を軸にした簡単構築を試す →](/party-suggest/mega-charizard/)**
+**[メガYを軸にした簡単構築を試す →](/party-suggest/mega-charizard-y/)**　**[メガXはこちら →](/party-suggest/mega-charizard-x/)**
