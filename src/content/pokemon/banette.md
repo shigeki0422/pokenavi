@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのジュペッタ基礎データ
 pokemonName: 'ジュペッタ'
 dexNumber: 354
 usageRank: 86
-updatedDate: '2026-12-04'
+updatedDate: '2026-12-05'
 pubDate: '2026-12-04'
 draft: false
 

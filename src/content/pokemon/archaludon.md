@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのブリジュラス基礎デー
 pokemonName: 'ブリジュラス'
 dexNumber: 1018
 usageRank: 12
-updatedDate: '2026-12-04'
+updatedDate: '2026-12-05'
 pubDate: '2026-12-04'
 draft: false
 

@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのトリデプス基礎データ
 pokemonName: 'トリデプス'
 dexNumber: 411
 usageRank: 999
-updatedDate: '2026-12-04'
+updatedDate: '2026-12-05'
 pubDate: '2026-05-24'
 draft: false
 

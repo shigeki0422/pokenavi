@@ -1,10 +1,10 @@
 ---
 title: 'ライチュウ | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのライチュウ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率44位。'
+description: 'ポケモンチャンピオンズのライチュウ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率45位。'
 pokemonName: 'ライチュウ'
 dexNumber: 26
-usageRank: 44
-updatedDate: '2026-12-04'
+usageRank: 45
+updatedDate: '2026-12-05'
 pubDate: '2026-12-04'
 draft: false
 
@@ -30,7 +30,7 @@ faq:
       <img src="/images/types/type-12-electric.png" alt="でんき" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.26</strong>　／　使用率 <strong style="color:#dc2626">44位</strong>
+      全国図鑑 <strong>No.26</strong>　／　使用率 <strong style="color:#dc2626">45位</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-04</div>
   </div>

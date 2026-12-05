@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのガルーラ基礎データ。
 pokemonName: 'ガルーラ'
 dexNumber: 115
 usageRank: 94
-updatedDate: '2026-12-04'
+updatedDate: '2026-12-05'
 pubDate: '2026-12-04'
 draft: false
 

@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのコータス基礎データ。
 pokemonName: 'コータス'
 dexNumber: 324
 usageRank: 142
-updatedDate: '2026-12-04'
+updatedDate: '2026-12-05'
 pubDate: '2026-12-04'
 draft: false
 

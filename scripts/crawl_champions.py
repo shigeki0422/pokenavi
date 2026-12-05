@@ -46,6 +46,12 @@ if os.environ.get("PANELS"):
         raise SystemExit(f"PANELS に知らないパネル {_bad}（指定できるのは {PANELS}）")
     PANELS = [p for p in PANELS if p in _want]   # 画面の並び順は変えない
 PANEL_MAX_SCROLL = {"move": 1, "item": 1, "partner": 1, "nature": 1, "ev": 8, "ability": 0}
+if os.environ.get("PANEL_SCROLL"):   # 例: PANEL_SCROLL=move=0（ランキングだけ要る日）
+    for _kv in os.environ["PANEL_SCROLL"].split(","):
+        _k, _v = _kv.split("=")
+        if _k.strip() not in PANEL_MAX_SCROLL:
+            raise SystemExit(f"PANEL_SCROLL に知らないパネル {_k}")
+        PANEL_MAX_SCROLL[_k.strip()] = int(_v)
 
 PROGRESS_FILE = f"{OUTPUT_DIR}/last_rank.txt"
 

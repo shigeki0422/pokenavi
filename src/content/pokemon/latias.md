@@ -1,10 +1,10 @@
 ---
 title: 'ラティアス | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのラティアス基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率8位。'
+description: 'ポケモンチャンピオンズのラティアス基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率9位。'
 pokemonName: 'ラティアス'
 dexNumber: 380
-usageRank: 8
-updatedDate: '2026-12-04'
+usageRank: 9
+updatedDate: '2026-12-05'
 pubDate: '2026-12-04'
 draft: false
 
@@ -31,7 +31,7 @@ faq:
       <img src="/images/types/type-13-psychic.png" alt="エスパー" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.380</strong>　／　使用率 <strong style="color:#dc2626">8位</strong>
+      全国図鑑 <strong>No.380</strong>　／　使用率 <strong style="color:#dc2626">9位</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-04</div>
   </div>
