@@ -353,6 +353,69 @@ def _type_icons(rank_dir):
     return None
 
 
+# 特性パネルの1行目（2400x1080 の技パネルの画面。左端に特性欄が写るので
+# ランキングだけの日でも読める）。ability_00.png は特性欄が中央に来るので使わない。
+ABILITY_BOX = (60, 320, 560, 420)
+ABILITY_REF_DIR = Path(__file__).parent / "ability_refs"
+ABILITY_MATCH_MIN = 0.80
+
+# 図鑑番号もタイプも同じで特性だけが違う姿。タイプアイコン（check_forms）では
+# 見分けられず、アイコン照合は両方を同じ名前に寄せるので毎日 重複で止まっていた。
+# {基本の名前: (既定の名前, {1行目の特性: その姿の名前})}
+ABILITY_FORMS = {
+    "ゲッコウガ": ("ゲッコウガ", {"きずなへんげ": "ゲッコウガ(きずな)"}),
+}
+
+
+def _ability_templates():
+    if not ABILITY_REF_DIR.exists():
+        return {}
+    t = {p.stem: cv2.imread(str(p)) for p in ABILITY_REF_DIR.glob("*.png")}
+    return {k: v for k, v in t.items() if v is not None}
+
+
+def read_first_ability(rank_dir, templates):
+    """特性パネルの1行目の特性名を返す。読めなければ (None, スコア)。"""
+    p = rank_dir / "move_00.png"
+    if not p.exists() or not templates:
+        return None, 0.0
+    im = cv2.imread(str(p))
+    x0, y0, x1, y1 = ABILITY_BOX
+    if im is None or im.shape[1] < x1 or im.shape[0] < y1:
+        return None, 0.0
+    row = im[y0:y1, x0:x1]
+    best, score = None, -1.0
+    for name, t in templates.items():
+        sc = float(cv2.matchTemplate(row, t, cv2.TM_CCOEFF_NORMED).max())
+        if sc > score:
+            best, score = name, sc
+    return (best if score >= ABILITY_MATCH_MIN else None), score
+
+
+def resolve_ability_forms(matched, target_dir):
+    """特性だけが違う姿を、特性パネルの1行目を読んで正しい名前に振り直す。"""
+    group = {}
+    for base, (default, by_ability) in ABILITY_FORMS.items():
+        for n in (default, *by_ability.values()):
+            group[n] = base
+    templates = _ability_templates()
+    fixed, unread = [], []
+    for rank in sorted(matched):
+        name, score, method = matched[rank]
+        if method == "override" or name not in group:
+            continue
+        default, by_ability = ABILITY_FORMS[group[name]]
+        ability, sc = read_first_ability(target_dir / f"{rank:03d}", templates)
+        if ability is None:
+            unread.append((rank, name, sc))
+            continue
+        want = by_ability.get(ability, default)
+        if want != name:
+            matched[rank] = (want, score, "ability")
+        fixed.append((rank, want, ability))
+    return fixed, unread
+
+
 def check_forms(conn, matched, target_dir):
     """ヘッダーのタイプアイコンを読み、マスターのタイプと食い違う行を返す。
 
@@ -383,6 +446,11 @@ def check_forms(conn, matched, target_dir):
 
     warn = []
     for rank, name in sorted(matched.items()):
+        # 呼び出し側の matched は {順位: (名前, スコア, 方法)}。そのまま渡すと
+        # name がタプルになり types に無いので全件 continue し、検査が丸ごと
+        # 素通りしていた（2026-12-06 まで気づかず）
+        if not isinstance(name, str):
+            raise TypeError("check_forms には {順位: 名前} を渡す")
         if name not in types:
             continue
         ic = _type_icons(target_dir / f"{rank:03d}")
@@ -480,6 +548,18 @@ def main():
             print(f"  rank={rank:3d} → {name} (score={score:.3f})")
             print(f"    画像: {target_dir}/{rank:03d}/_c_ability_00.png")
 
+    # 特性だけが違う姿（ゲッコウガ）を先に振り分ける
+    ab_fixed, ab_unread = resolve_ability_forms(matched, target_dir)
+    if ab_fixed:
+        print(f"\n特性で姿を確定: {len(ab_fixed)}件")
+        for rank, name, ability in ab_fixed:
+            print(f"  rank={rank:3d} → {name}（1行目の特性 {ability}）")
+    if ab_unread:
+        print(f"\n⚠ 特性が読めず姿を確定できない: {len(ab_unread)}件")
+        for rank, name, sc in ab_unread:
+            print(f"  rank={rank:3d} {name}（最良スコア {sc:.3f}）")
+            print(f"    画像: {target_dir}/{rank:03d}/move_00.png")
+
     # 重複チェック
     seen = {}
     dupes = []
@@ -519,7 +599,7 @@ def main():
     from generate_pokemon_pages import POKEMON_DATA
     id_map = {name: data.get("id") for name, data in POKEMON_DATA.items()}
 
-    form_warn = check_forms(conn, matched, target_dir)
+    form_warn = check_forms(conn, {r: v[0] for r, v in matched.items()}, target_dir)
     if form_warn:
         print(f"\n🚨 タイプ不一致 {len(form_warn)}件（姿違いの取り違えの疑い）:")
         for rank, name, want, got in form_warn:
@@ -1166,10 +1246,9 @@ TARGETS["2026-11-03"] = {}
 #   183位は名前表示が「マツギヨ」に見えるが No.618・でんき/じめん でマッギョ。
 # 20位(きずなへんげ100%)=ゲッコウガ(きずな) / 45位(へんげんじざい82.6%)=通常ゲッコウガ。
 # 181位は No.336 どく単・すりぬけ96.9% でハブネーク（バチンウニ score=0.649 の誤マッチ）。
-# 2026-12-06: 22位(きずなへんげ)=ゲッコウガ(きずな) / 52位(へんげんじざい・げきりゅう)=通常。
-TARGETS["2026-12-06"] = {
-    52: "ゲッコウガ",
-}
+# 2026-12-06: ゲッコウガ2形は resolve_ability_forms が特性パネルの1行目で自動判別する
+# （この日まで毎日 重複で止まり、手でオーバーライドを書いていた）。
+TARGETS["2026-12-06"] = {}
 
 # 2026-12-05: 21位(きずなへんげ)=ゲッコウガ(きずな) / 50位(へんげんじざい・げきりゅう)=通常ゲッコウガ。
 #   ランキングのみの日は特性パネルを撮らないが、技パネルの画面左に特性欄が写るのでそこで判別した。

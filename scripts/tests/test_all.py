@@ -12321,6 +12321,55 @@ for _nm66 in _sps66:
 check(f"{_sea66} の全種が型を組めて使用中の全技でダメージ計算が通る",
       len(_sps66) > 0 and not _bad66, f"種={len(_sps66)} bad={_bad66[:8]}")
 
+print("\n=== 67. 使用率ランキングの投入: 特性だけが違う姿の振り分け ===")
+try:
+    import os as _os67, tempfile as _tf67, cv2 as _cv67, numpy as _np67, sqlite3 as _sq67
+    import insert_ranking_from_icons as _IR67
+    _d67 = _os67.path.join(_os67.path.dirname(_os67.path.abspath(__file__)), "..")
+
+    def _canvas67(ability):
+        """特性パネルの1行目にその特性が写っている技パネルの画面を作る。"""
+        im = _np67.zeros((1080, 2400, 3), dtype=_np67.uint8)
+        ref = _cv67.imread(_os67.path.join(_d67, "ability_refs", f"{ability}.png"))
+        x0, y0 = _IR67.ABILITY_BOX[0] + 10, _IR67.ABILITY_BOX[1] + 20
+        im[y0:y0 + ref.shape[0], x0:x0 + ref.shape[1]] = ref
+        return im
+
+    with _tf67.TemporaryDirectory() as _td67:
+        for _rk67, _ab67 in ((22, "きずなへんげ"), (52, "へんげんじざい")):
+            _os67.makedirs(_os67.path.join(_td67, f"{_rk67:03d}"))
+            _cv67.imwrite(_os67.path.join(_td67, f"{_rk67:03d}", "move_00.png"), _canvas67(_ab67))
+        from pathlib import Path as _P67
+        _m67 = {22: ("ゲッコウガ", 0.99, "match"), 52: ("ゲッコウガ", 0.98, "match")}
+        _fixed67, _unread67 = _IR67.resolve_ability_forms(_m67, _P67(_td67))
+        check("67 きずなへんげの行は ゲッコウガ(きずな)、へんげんじざいの行は通常ゲッコウガになる",
+              _m67[22][0] == "ゲッコウガ(きずな)" and _m67[52][0] == "ゲッコウガ" and not _unread67,
+              str((_m67, _unread67)))
+        check("67 振り分けた行は方法が ability になる", _m67[22][2] == "ability" and _m67[52][2] == "match")
+
+        _mo67 = {22: ("ゲッコウガ", 1.0, "override")}
+        _IR67.resolve_ability_forms(_mo67, _P67(_td67))
+        check("67 手で指定した行（override）は振り分けない", _mo67[22][0] == "ゲッコウガ")
+
+        _os67.makedirs(_os67.path.join(_td67, "077"))
+        _cv67.imwrite(_os67.path.join(_td67, "077", "move_00.png"), _np67.zeros((1080, 2400, 3), dtype=_np67.uint8))
+        _mn67 = {77: ("ゲッコウガ", 0.9, "match")}
+        _, _un77 = _IR67.resolve_ability_forms(_mn67, _P67(_td67))
+        check("67 特性が読めない行は黙って通さず未確定として返す",
+              len(_un77) == 1 and _mn67[77][0] == "ゲッコウガ", str(_un77))
+
+    _cn67 = _sq67.connect(_os67.path.join(_d67, "pokenavi.db"))
+    try:
+        _IR67.check_forms(_cn67, {1: ("アシレーヌ", 1.0, "match")}, _P67(_td67))
+        _raised67 = False
+    except TypeError:
+        _raised67 = True
+    _cn67.close()
+    check("67 タイプ照合に {順位: (名前,...)} を渡したら止まる（素通りして検査が効かなくなるのを防ぐ）",
+          _raised67)
+except Exception as _e67:
+    check("67 姿の振り分けのテストが実行できる", False, f"{type(_e67).__name__}: {_e67}")
+
 print(f"結果: {PASS}件 PASS / {FAIL}件 FAIL  (計{PASS+FAIL}件)")
 if FAILURES:
     print(f"\n--- 失敗リスト ---")
