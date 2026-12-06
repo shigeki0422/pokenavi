@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのスコヴィラン基礎デー
 pokemonName: 'スコヴィラン'
 dexNumber: 952
 usageRank: 76
-updatedDate: '2026-12-05'
+updatedDate: '2026-12-06'
 pubDate: '2026-12-04'
 draft: false
 

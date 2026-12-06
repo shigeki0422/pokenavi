@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのレジエレキ基礎データ
 pokemonName: 'レジエレキ'
 dexNumber: 894
 usageRank: 19
-updatedDate: '2026-12-05'
+updatedDate: '2026-12-06'
 pubDate: '2026-12-04'
 draft: false
 

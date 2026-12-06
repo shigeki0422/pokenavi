@@ -1228,7 +1228,7 @@
       "core": {
         "name": "マスカーニャ",
         "icon": "0908-00",
-        "rank": 10,
+        "rank": 9,
         "slug": "meowscarada",
         "suggest": "meowscarada",
         "suggestLabel": "マスカーニャ",
@@ -1460,7 +1460,7 @@
       "core": {
         "name": "カイリュー",
         "icon": "0149-00",
-        "rank": 13,
+        "rank": 12,
         "slug": "dragonite",
         "suggest": "dragonite",
         "suggestLabel": "カイリュー",

@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのポリゴンZ基礎データ�
 pokemonName: 'ポリゴンZ'
 dexNumber: 474
 usageRank: 42
-updatedDate: '2026-12-05'
+updatedDate: '2026-12-06'
 pubDate: '2026-12-04'
 draft: false
 

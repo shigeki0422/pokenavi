@@ -1,10 +1,10 @@
 ---
 title: 'フリージオ | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのフリージオ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率136位。'
+description: 'ポケモンチャンピオンズのフリージオ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率138位。'
 pokemonName: 'フリージオ'
 dexNumber: 615
-usageRank: 136
-updatedDate: '2026-12-05'
+usageRank: 138
+updatedDate: '2026-12-06'
 pubDate: '2026-12-04'
 draft: false
 
@@ -30,7 +30,7 @@ faq:
       <img src="/images/types/type-14-ice.png" alt="こおり" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.615</strong>　／　使用率 <strong style="color:#dc2626">136位</strong>
+      全国図鑑 <strong>No.615</strong>　／　使用率 <strong style="color:#dc2626">138位</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-04</div>
   </div>
