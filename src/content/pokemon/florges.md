@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのフラージェス基礎デー
 pokemonName: 'フラージェス'
 dexNumber: 671
 usageRank: 999
-updatedDate: '2026-12-06'
+updatedDate: '2026-12-07'
 pubDate: '2026-12-04'
 draft: false
 

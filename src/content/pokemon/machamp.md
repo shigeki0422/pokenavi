@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのカイリキー基礎データ
 pokemonName: 'カイリキー'
 dexNumber: 68
 usageRank: 999
-updatedDate: '2026-12-06'
+updatedDate: '2026-12-07'
 pubDate: '2026-12-03'
 draft: false
 

@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのデスカーン基礎データ
 pokemonName: 'デスカーン'
 dexNumber: 563
 usageRank: 170
-updatedDate: '2026-12-06'
+updatedDate: '2026-12-07'
 pubDate: '2026-12-04'
 draft: false
 

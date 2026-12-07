@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのルカリオ基礎データ。
 pokemonName: 'ルカリオ'
 dexNumber: 448
 usageRank: 18
-updatedDate: '2026-12-06'
+updatedDate: '2026-12-07'
 pubDate: '2026-12-04'
 draft: false
 

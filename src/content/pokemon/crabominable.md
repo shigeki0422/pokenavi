@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのケケンカニ基礎データ
 pokemonName: 'ケケンカニ'
 dexNumber: 740
 usageRank: 999
-updatedDate: '2026-12-06'
+updatedDate: '2026-12-07'
 pubDate: '2026-05-24'
 draft: false
 

@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのクレベース基礎データ
 pokemonName: 'クレベース'
 dexNumber: 713
 usageRank: 999
-updatedDate: '2026-12-06'
+updatedDate: '2026-12-07'
 pubDate: '2026-12-03'
 draft: false
 

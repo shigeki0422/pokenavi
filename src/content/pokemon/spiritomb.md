@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのミカルゲ基礎データ。
 pokemonName: 'ミカルゲ'
 dexNumber: 442
 usageRank: 194
-updatedDate: '2026-12-06'
+updatedDate: '2026-12-07'
 pubDate: '2026-05-24'
 draft: false
 
