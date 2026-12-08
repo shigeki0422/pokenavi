@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのガブリアス基礎データ
 pokemonName: 'ガブリアス'
 dexNumber: 445
 usageRank: 2
-updatedDate: '2026-12-07'
+updatedDate: '2026-12-08'
 pubDate: '2026-12-04'
 draft: false
 

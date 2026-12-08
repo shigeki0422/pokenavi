@@ -213,7 +213,7 @@
       "b": {
         "name": "ボーマンダ",
         "icon": "0373-00",
-        "rank": 7,
+        "rank": 6,
         "slug": "salamence",
         "suggest": "salamence",
         "suggestLabel": "ボーマンダ",
@@ -281,7 +281,7 @@
       "b": {
         "name": "ドラパルト",
         "icon": "0887-00",
-        "rank": 58,
+        "rank": 56,
         "slug": "dragapult",
         "suggest": "dragapult",
         "suggestLabel": "ドラパルト",
@@ -938,7 +938,7 @@
       "core": {
         "name": "ボーマンダ",
         "icon": "0373-00",
-        "rank": 7,
+        "rank": 6,
         "slug": "salamence",
         "suggest": "salamence",
         "suggestLabel": "ボーマンダ",
@@ -1042,7 +1042,7 @@
         {
           "name": "ボーマンダ",
           "icon": "0373-00",
-          "rank": 7,
+          "rank": 6,
           "slug": "salamence",
           "suggest": "salamence",
           "suggestLabel": "ボーマンダ",

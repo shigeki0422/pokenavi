@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのレントラー基礎データ
 pokemonName: 'レントラー'
 dexNumber: 405
 usageRank: 999
-updatedDate: '2026-12-07'
+updatedDate: '2026-12-08'
 pubDate: '2026-12-03'
 draft: false
 

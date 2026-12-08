@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのウツボット基礎データ
 pokemonName: 'ウツボット'
 dexNumber: 71
 usageRank: 106
-updatedDate: '2026-12-07'
+updatedDate: '2026-12-08'
 pubDate: '2026-12-04'
 draft: false
 

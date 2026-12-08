@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのシャリタツ(そった)基�
 pokemonName: 'シャリタツ(そった)'
 dexNumber: 978
 usageRank: 73
-updatedDate: '2026-12-07'
+updatedDate: '2026-12-08'
 pubDate: '2026-12-04'
 draft: false
 

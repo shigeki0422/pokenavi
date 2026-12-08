@@ -5,7 +5,7 @@ pokemonName: 'ゲッコウガ(きずな)'
 dexNumber: 658
 usageRank: 23
 imageForm: '01'
-updatedDate: '2026-12-07'
+updatedDate: '2026-12-08'
 pubDate: '2026-12-04'
 draft: false
 
