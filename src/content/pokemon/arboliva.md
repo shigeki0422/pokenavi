@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのオリーヴァ基礎データ
 pokemonName: 'オリーヴァ'
 dexNumber: 930
 usageRank: 116
-updatedDate: '2026-12-08'
+updatedDate: '2026-12-09'
 pubDate: '2026-12-04'
 draft: false
 

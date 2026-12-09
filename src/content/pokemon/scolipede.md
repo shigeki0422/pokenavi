@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのペンドラー基礎データ
 pokemonName: 'ペンドラー'
 dexNumber: 545
 usageRank: 102
-updatedDate: '2026-12-08'
+updatedDate: '2026-12-09'
 pubDate: '2026-12-04'
 draft: false
 analysisSlug: 'scolipede-analysis-m3'

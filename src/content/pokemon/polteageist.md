@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのポットデス基礎データ
 pokemonName: 'ポットデス'
 dexNumber: 855
 usageRank: 107
-updatedDate: '2026-12-08'
+updatedDate: '2026-12-09'
 pubDate: '2026-12-04'
 draft: false
 analysisSlug: 'polteageist-analysis-m2'

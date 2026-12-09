@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのマホイップ基礎データ
 pokemonName: 'マホイップ'
 dexNumber: 869
 usageRank: 999
-updatedDate: '2026-12-08'
+updatedDate: '2026-12-09'
 pubDate: '2026-12-02'
 draft: false
 

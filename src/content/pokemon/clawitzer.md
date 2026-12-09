@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのブロスター基礎データ
 pokemonName: 'ブロスター'
 dexNumber: 693
 usageRank: 999
-updatedDate: '2026-12-08'
+updatedDate: '2026-12-09'
 pubDate: '2026-05-24'
 draft: false
 

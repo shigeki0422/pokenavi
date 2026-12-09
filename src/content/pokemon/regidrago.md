@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのレジドラゴ基礎データ
 pokemonName: 'レジドラゴ'
 dexNumber: 895
 usageRank: 77
-updatedDate: '2026-12-08'
+updatedDate: '2026-12-09'
 pubDate: '2026-12-04'
 draft: false
 
