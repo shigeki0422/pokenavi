@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのピクシー基礎データ。
 pokemonName: 'ピクシー'
 dexNumber: 36
 usageRank: 52
-updatedDate: '2026-12-09'
+updatedDate: '2026-12-10'
 pubDate: '2026-12-04'
 draft: false
 

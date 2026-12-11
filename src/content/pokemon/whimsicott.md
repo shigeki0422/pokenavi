@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのエルフーン基礎データ
 pokemonName: 'エルフーン'
 dexNumber: 547
 usageRank: 99
-updatedDate: '2026-12-09'
+updatedDate: '2026-12-10'
 pubDate: '2026-12-04'
 draft: false
 

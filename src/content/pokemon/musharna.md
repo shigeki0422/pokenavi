@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのムシャーナ基礎データ
 pokemonName: 'ムシャーナ'
 dexNumber: 518
 usageRank: 999
-updatedDate: '2026-12-09'
+updatedDate: '2026-12-10'
 pubDate: '2026-05-24'
 draft: false
 

@@ -1,10 +1,10 @@
 ---
 title: 'ペロリーム | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのペロリーム基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率130位。'
+description: 'ポケモンチャンピオンズのペロリーム基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率133位。'
 pokemonName: 'ペロリーム'
 dexNumber: 685
-usageRank: 130
-updatedDate: '2026-12-09'
+usageRank: 133
+updatedDate: '2026-12-10'
 pubDate: '2026-12-04'
 draft: false
 
@@ -30,7 +30,7 @@ faq:
       <img src="/images/types/type-17-fairy.png" alt="フェアリー" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.685</strong>　／　使用率 <strong style="color:#dc2626">130位</strong>
+      全国図鑑 <strong>No.685</strong>　／　使用率 <strong style="color:#dc2626">133位</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-04</div>
   </div>

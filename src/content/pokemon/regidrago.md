@@ -1,10 +1,10 @@
 ---
 title: 'レジドラゴ | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのレジドラゴ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率77位。'
+description: 'ポケモンチャンピオンズのレジドラゴ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率78位。'
 pokemonName: 'レジドラゴ'
 dexNumber: 895
-usageRank: 77
-updatedDate: '2026-12-09'
+usageRank: 78
+updatedDate: '2026-12-10'
 pubDate: '2026-12-04'
 draft: false
 
@@ -30,7 +30,7 @@ faq:
       <img src="/images/types/type-15-dragon.png" alt="ドラゴン" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.895</strong>　／　使用率 <strong style="color:#dc2626">77位</strong>
+      全国図鑑 <strong>No.895</strong>　／　使用率 <strong style="color:#dc2626">78位</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-04</div>
   </div>
