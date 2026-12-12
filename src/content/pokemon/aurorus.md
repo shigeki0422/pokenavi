@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのアマルルガ基礎データ
 pokemonName: 'アマルルガ'
 dexNumber: 699
 usageRank: 999
-updatedDate: '2026-12-10'
+updatedDate: '2026-12-12'
 pubDate: '2026-12-03'
 draft: false
 

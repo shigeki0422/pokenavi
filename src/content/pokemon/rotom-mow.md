@@ -5,22 +5,22 @@ pokemonName: 'カットロトム'
 dexNumber: 479
 usageRank: 999
 imageForm: '05'
-updatedDate: '2026-12-10'
+updatedDate: '2026-12-12'
 pubDate: '2026-12-04'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['リーフストーム', 'ボルトチェンジ', '10まんボルト', 'トリック']
-  topMovePct: [100.0, 100.0, 69.0, 57.6]
-  topItems: ['こだわりメガネ', 'こだわりスカーフ', 'たつじんのおび']
-  topItemPct: [41.0, 29.2, 9.7]
+  season: 'M-8'
+  topMoves: ['リーフストーム', 'ボルトチェンジ', '10まんボルト', 'おにび']
+  topMovePct: [97.8, 78.5, 55.8, 42.1]
+  topItems: ['こだわりスカーフ', 'オボンのみ', 'きせきのタネ']
+  topItemPct: [31.3, 20.5, 10.0]
   topAbility: 'ふゆう'
   topAbilityPct: 100.0
   topNature: 'ひかえめ'
-  topNaturePct: 70.4
+  topNaturePct: 57.8
   topNature2: 'おくびょう'
-  topNaturePct2: 22.7
+  topNaturePct2: 18.8
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">

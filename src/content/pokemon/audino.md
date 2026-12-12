@@ -4,22 +4,22 @@ description: 'ポケモンチャンピオンズのタブンネ基礎データ。
 pokemonName: 'タブンネ'
 dexNumber: 531
 usageRank: 999
-updatedDate: '2026-12-10'
+updatedDate: '2026-12-12'
 pubDate: '2026-12-04'
 draft: false
 
 faq:
-  season: 'M-9'
+  season: 'M-8'
   topMoves: ['トリックルーム', 'いやしのねがい', 'アンコール', 'かえんほうしゃ']
-  topMovePct: [57.9, 57.2, 49.8, 40.1]
-  topItems: ['タブンネナイト', 'ヨプのみ', 'オボンのみ']
-  topItemPct: [51.5, 34.1, 12.0]
+  topMovePct: [75.8, 74.7, 64.3, 54.9]
+  topItems: ['ヨプのみ', 'タブンネナイト', 'オボンのみ']
+  topItemPct: [33.3, 27.9, 23.4]
   topAbility: 'さいせいりょく'
-  topAbilityPct: 58.9
-  topNature: 'ひかえめ'
-  topNaturePct: 34.4
-  topNature2: 'ずぶとい'
-  topNaturePct2: 24.7
+  topAbilityPct: 95.8
+  topNature: 'ずぶとい'
+  topNaturePct: 49.9
+  topNature2: 'のんき'
+  topNaturePct2: 24.0
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">

@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのサダイジャ基礎データ
 pokemonName: 'サダイジャ'
 dexNumber: 844
 usageRank: 999
-updatedDate: '2026-12-10'
+updatedDate: '2026-12-12'
 pubDate: '2026-05-24'
 draft: false
 

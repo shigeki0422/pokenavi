@@ -4,22 +4,22 @@ description: 'ポケモンチャンピオンズのカラマネロ基礎データ
 pokemonName: 'カラマネロ'
 dexNumber: 687
 usageRank: 999
-updatedDate: '2026-12-10'
+updatedDate: '2026-12-12'
 pubDate: '2026-12-04'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['バトンタッチ', 'ばかぢから', 'めいそう', 'はたきおとす']
-  topMovePct: [69.9, 45.6, 38.9, 36.3]
-  topItems: ['カラマネナイト', 'たべのこし', 'カゴのみ']
-  topItemPct: [31.0, 27.0, 13.7]
-  topAbility: 'きゅうばん'
-  topAbilityPct: 63.3
-  topNature: 'おだやか'
-  topNaturePct: 50.0
-  topNature2: 'わんぱく'
-  topNaturePct2: 19.0
+  season: 'M-8'
+  topMoves: ['ばかぢから', 'バトンタッチ', 'はたきおとす', 'ひっくりかえす']
+  topMovePct: [75.4, 50.8, 50.7, 29.7]
+  topItems: ['カラマネナイト', 'オボンのみ', 'たべのこし']
+  topItemPct: [44.6, 16.4, 15.3]
+  topAbility: 'あまのじゃく'
+  topAbilityPct: 67.7
+  topNature: 'しんちょう'
+  topNaturePct: 27.4
+  topNature2: 'いじっぱり'
+  topNaturePct2: 21.4
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">

@@ -4,22 +4,22 @@ description: 'ポケモンチャンピオンズのキュウコン基礎データ
 pokemonName: 'キュウコン'
 dexNumber: 38
 usageRank: 999
-updatedDate: '2026-12-10'
+updatedDate: '2026-12-12'
 pubDate: '2026-12-04'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['アンコール', 'かえんほうしゃ', 'オーバーヒート', 'ソーラービーム']
-  topMovePct: [50.2, 49.3, 45.3, 44.4]
-  topItems: ['あついいわ', 'こだわりメガネ', 'だっしゅつボタン']
-  topItemPct: [63.6, 13.3, 11.1]
+  season: 'M-8'
+  topMoves: ['ソーラービーム', 'アンコール', 'おにび', 'かえんほうしゃ']
+  topMovePct: [53.5, 48.8, 42.3, 38.7]
+  topItems: ['あついいわ', 'きあいのタスキ', 'こだわりスカーフ']
+  topItemPct: [47.0, 8.9, 6.8]
   topAbility: 'ひでり'
-  topAbilityPct: 96.0
+  topAbilityPct: 93.9
   topNature: 'おくびょう'
-  topNaturePct: 64.9
+  topNaturePct: 56.2
   topNature2: 'ひかえめ'
-  topNaturePct2: 29.3
+  topNaturePct2: 23.4
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">

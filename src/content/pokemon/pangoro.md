@@ -4,22 +4,22 @@ description: 'ポケモンチャンピオンズのゴロンダ基礎データ。
 pokemonName: 'ゴロンダ'
 dexNumber: 675
 usageRank: 999
-updatedDate: '2026-12-10'
+updatedDate: '2026-12-12'
 pubDate: '2026-12-04'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['ドレインパンチ', 'どくづき', 'つけあがる', 'ビルドアップ']
-  topMovePct: [54.6, 45.0, 45.0, 35.7]
-  topItems: ['ロゼルのみ', 'きあいのタスキ', 'とつげきチョッキ']
-  topItemPct: [35.7, 32.8, 12.2]
-  topAbility: 'かたやぶり'
-  topAbilityPct: 72.7
+  season: 'M-5'
+  topMoves: ['バレットパンチ', 'ドレインパンチ', 'DDラリアット', 'インファイト']
+  topMovePct: [73.1, 51.7, 49.9, 33.9]
+  topItems: ['きあいのタスキ', 'いのちのたま', 'オボンのみ']
+  topItemPct: [47.3, 11.4, 6.7]
+  topAbility: 'てつのこぶし'
+  topAbilityPct: 45.9
   topNature: 'いじっぱり'
-  topNaturePct: 58.4
+  topNaturePct: 66.8
   topNature2: 'ゆうかん'
-  topNaturePct2: 29.4
+  topNaturePct2: 18.2
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">

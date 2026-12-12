@@ -1,25 +1,25 @@
 ---
 title: 'ピカチュウ | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのピカチュウ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率198位。'
+description: 'ポケモンチャンピオンズのピカチュウ基礎データ。種族値・タイプ相性・特性・覚える技を掲載。使用率圏外。'
 pokemonName: 'ピカチュウ'
 dexNumber: 25
-usageRank: 198
-updatedDate: '2026-12-10'
+usageRank: 999
+updatedDate: '2026-12-12'
 pubDate: '2026-12-04'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['10まんボルト', 'じゃれつく', 'うそなき', 'かみなりパンチ']
-  topMovePct: [73.5, 65.0, 54.7, 54.7]
-  topItems: ['でんきだま', 'きあいのタスキ']
-  topItemPct: [34.2, 11.1]
+  season: 'M-8'
+  topMoves: ['ボルテッカー', 'でんこうせっか', 'なみのり', 'くさむすび']
+  topMovePct: [35.8, 34.8, 34.5, 34.2]
+  topItems: ['でんきだま', 'きあいのタスキ', 'ラムのみ']
+  topItemPct: [68.7, 15.0, 13.2]
   topAbility: 'せいでんき'
-  topAbilityPct: 68.8
+  topAbilityPct: 58.8
   topNature: 'おくびょう'
-  topNaturePct: 68.4
+  topNaturePct: 43.7
   topNature2: 'ようき'
-  topNaturePct2: 14.5
+  topNaturePct2: 24.2
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
@@ -30,7 +30,7 @@ faq:
       <img src="/images/types/type-12-electric.png" alt="でんき" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.25</strong>　／　使用率 <strong style="color:#dc2626">198位</strong>
+      全国図鑑 <strong>No.25</strong>　／　使用率 <strong style="color:#dc2626">圏外</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-04</div>
   </div>

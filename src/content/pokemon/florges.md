@@ -4,22 +4,22 @@ description: 'ポケモンチャンピオンズのフラージェス基礎デー
 pokemonName: 'フラージェス'
 dexNumber: 671
 usageRank: 999
-updatedDate: '2026-12-10'
+updatedDate: '2026-12-12'
 pubDate: '2026-12-04'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['ムーンフォース', 'めいそう', 'こうごうせい', 'バトンタッチ']
-  topMovePct: [82.5, 81.0, 58.4, 57.6]
-  topItems: ['たべのこし', 'こだわりメガネ', 'じゃくてんほけん']
-  topItemPct: [51.7, 12.6, 11.9]
+  season: 'M-5'
+  topMoves: ['めいそう', 'ムーンフォース', 'こうごうせい', 'ドレインキッス']
+  topMovePct: [71.9, 70.2, 43.8, 39.0]
+  topItems: ['たべのこし', 'おおきなねっこ', 'オボンのみ']
+  topItemPct: [34.1, 19.8, 16.9]
   topAbility: 'フラワーベール'
-  topAbilityPct: 81.8
+  topAbilityPct: 80.0
   topNature: 'おだやか'
-  topNaturePct: 61.3
+  topNaturePct: 50.2
   topNature2: 'ひかえめ'
-  topNaturePct2: 33.8
+  topNaturePct2: 24.8
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
