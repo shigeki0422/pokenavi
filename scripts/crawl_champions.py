@@ -167,32 +167,72 @@ def same_rank_shown(path_a, path_b):
 
 
 PKG = "jp.pokemon.pokemonchampions"
-# 画面オフからランキング画面まで（2026-10-17 に実機で確定）。座標は 2400x1080 の実座標
-LAUNCH_TAPS = [("START", 1200, 884, 35), ("バトル", 1496, 396, 6),
-               ("バトルデータ", 1416, 924, 6), ("ランクバトル", 768, 306, 6),
-               ("ポケモンタブ", 1837, 156, 6)]
-NOTICE_CLOSE = (958, 996)
+LAUNCH_REF_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "launch_refs")
+MATCH_MIN = 0.80
+# 画面オフからランキング画面まで。座標直打ちだと項目が1行増えた日に全部空振りする
+# （2026-12-11 にバトルメニューへ「オンライン大会」が入り、起動シーケンスが丸ごと失敗した）。
+# 押したいラベルを画面から探して、見つかった位置を押す。
+# (参照画像, 探す範囲(x1,y1,x2,y2), 押した後の待ち秒)。範囲は同じ文字が別の場所にもある時の
+# 取り違え防止（「ランクバトル」はバトルメニューにもバトルデータ画面にもある）。
+LAUNCH_STEPS = [
+    ("title_start",     (880, 740, 1520, 1030), 35),
+    ("home_battle",     (1230, 160, 1750, 440), 8),
+    ("menu_battledata", (1150, 140, 2150, 1060), 8),
+    ("bd_rankbattle",   (250, 140, 1200, 1060), 8),
+    ("rank_pokemontab", (1680, 90, 2080, 240), 8),
+]
+# 起動時に割り込む全画面ダイアログ（お知らせ・大会の告知）。「閉じる」を見つけたら閉じる
+DIALOG_CLOSE_REF = "dialog_close"
 
 
-def notice_shown():
-    """その日の最初の起動で出るお知らせ画面か（オンライン大会の告知）。
-    出ていないのに「閉じる」を押すとホーム画面の別の場所を叩くので、必ず見てから押す"""
-    ref_path = os.path.join(os.path.dirname(__file__), "launch_refs", "notice_title.png")
-    probe = f"{OUTPUT_DIR}/_probe_notice.png"
-    # 画面が撮れない・参照が無いときに False を返すと、お知らせが出ていても閉じずに次へ進み、
-    # ホーム画面のつもりでお知らせ画面の別の場所を叩く。判断できないなら進まず止める
-    if not os.path.exists(ref_path):
-        log(f"❌ お知らせ判定の参照画像が無い: {ref_path}")
-        sys.exit(1)
-    if not screenshot(probe):
-        log("❌ お知らせ判定の画面が撮れない（画面オフ・adb不調）。出ているか分からないまま進めない")
-        sys.exit(1)
+def find_ref(screen_path, ref_name, region=None, ref_dir=None):
+    """参照画像が画面のどこにあるか。(score, cx, cy) を返す。見つからなければ score が低い値"""
     import cv2
-    ref, cur = cv2.imread(ref_path), cv2.imread(probe)
-    if ref is None or cur is None:
-        log("❌ お知らせ判定の画像を読めない")
+    ref = cv2.imread(os.path.join(ref_dir or LAUNCH_REF_DIR, f"{ref_name}.png"))
+    cur = cv2.imread(screen_path)
+    if ref is None:
+        log(f"❌ 参照画像が無い: {ref_name}.png")
         sys.exit(1)
-    return float(cv2.matchTemplate(cur[0:200, :], ref, cv2.TM_CCOEFF_NORMED).max()) >= 0.8
+    if cur is None:
+        return (0.0, 0, 0)
+    ox = oy = 0
+    if region:
+        x1, y1, x2, y2 = region
+        x1, y1 = max(x1, 0), max(y1, 0)
+        x2, y2 = min(x2, cur.shape[1]), min(y2, cur.shape[0])
+        if x2 - x1 < ref.shape[1] or y2 - y1 < ref.shape[0]:
+            return (0.0, 0, 0)
+        cur, ox, oy = cur[y1:y2, x1:x2], x1, y1
+    if cur.shape[0] < ref.shape[0] or cur.shape[1] < ref.shape[1]:
+        return (0.0, 0, 0)
+    res = cv2.matchTemplate(cur, ref, cv2.TM_CCOEFF_NORMED)
+    _, score, _, loc = cv2.minMaxLoc(res)
+    return (float(score), ox + loc[0] + ref.shape[1] // 2, oy + loc[1] + ref.shape[0] // 2)
+
+
+def wait_and_tap(ref_name, region, wait_after, timeout=60):
+    """ラベルが出るまで待ってから、その位置を押す。
+    割り込みダイアログが被っている間は閉じて待ち続ける（アプリ更新直後はロードが長い）"""
+    probe = f"{OUTPUT_DIR}/_probe_{ref_name}.png"
+    deadline = time.time() + timeout
+    closed = 0
+    while True:
+        if screenshot(probe, retries=1):
+            score, cx, cy = find_ref(probe, ref_name, region)
+            if score >= MATCH_MIN:
+                tap(cx, cy, wait=wait_after)
+                return
+            d_score, dx, dy = find_ref(probe, DIALOG_CLOSE_REF)
+            if d_score >= MATCH_MIN and closed < 4:
+                closed += 1
+                log(f"起動シーケンス: 割り込みダイアログを閉じる（{closed}回目）")
+                tap(dx, dy, wait=6)
+                continue
+        if time.time() >= deadline:
+            log(f"❌ 起動シーケンス: 『{ref_name}』が {timeout}秒 待っても画面に出ない（一致率={score:.3f}）")
+            log(f"   {probe} を確認する。項目が増減して文字の見た目が変わったなら launch_refs/{ref_name}.png を撮り直す")
+            sys.exit(1)
+        time.sleep(2)
 
 
 def launch_to_ranking():
@@ -206,15 +246,9 @@ def launch_to_ranking():
     log("起動シーケンス: アプリ起動")
     adb(f"shell monkey -p {PKG} -c android.intent.category.LAUNCHER 1")
     time.sleep(20)
-    for name, x, y, wait in LAUNCH_TAPS:
-        log(f"起動シーケンス: {name}")
-        tap(x, y, wait=wait)
-        if name == "START":
-            if notice_shown():
-                log("起動シーケンス: お知らせを閉じる（その日の最初の起動）")
-                tap(*NOTICE_CLOSE, wait=6)
-            else:
-                log("起動シーケンス: お知らせは出ていない")
+    for ref_name, region, wait_after in LAUNCH_STEPS:
+        log(f"起動シーケンス: {ref_name}")
+        wait_and_tap(ref_name, region, wait_after)
     log("起動シーケンス: 完了（ランキング画面のはず。この後の先頭確認で検証する）")
 
 
