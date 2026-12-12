@@ -1,9 +1,9 @@
 ---
 title: 'ゲッコウガ(きずな) | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのゲッコウガ(きずな)基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率24位。'
+description: 'ポケモンチャンピオンズのゲッコウガ(きずな)基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率25位。'
 pokemonName: 'ゲッコウガ(きずな)'
 dexNumber: 658
-usageRank: 24
+usageRank: 25
 imageForm: '01'
 updatedDate: '2026-12-12'
 pubDate: '2026-12-11'
@@ -32,7 +32,7 @@ faq:
       <img src="/images/types/type-16-dark.png" alt="あく" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.658</strong>　／　使用率 <strong style="color:#dc2626">24位</strong>
+      全国図鑑 <strong>No.658</strong>　／　使用率 <strong style="color:#dc2626">25位</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-11</div>
   </div>
