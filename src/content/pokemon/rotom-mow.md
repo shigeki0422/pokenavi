@@ -5,7 +5,7 @@ pokemonName: 'カットロトム'
 dexNumber: 479
 usageRank: 999
 imageForm: '05'
-updatedDate: '2026-12-12'
+updatedDate: '2026-12-13'
 pubDate: '2026-12-04'
 draft: false
 

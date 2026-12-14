@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのヤドキング基礎データ
 pokemonName: 'ヤドキング'
 dexNumber: 199
 usageRank: 131
-updatedDate: '2026-12-12'
+updatedDate: '2026-12-13'
 pubDate: '2026-12-11'
 draft: false
 

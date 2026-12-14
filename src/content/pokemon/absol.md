@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのアブソル基礎データ。
 pokemonName: 'アブソル'
 dexNumber: 359
 usageRank: 95
-updatedDate: '2026-12-12'
+updatedDate: '2026-12-13'
 pubDate: '2026-12-11'
 draft: false
 

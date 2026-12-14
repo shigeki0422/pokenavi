@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのオオニューラ基礎デー
 pokemonName: 'オオニューラ'
 dexNumber: 903
 usageRank: 43
-updatedDate: '2026-12-12'
+updatedDate: '2026-12-13'
 pubDate: '2026-12-11'
 draft: false
 

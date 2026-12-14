@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのフライゴン基礎データ
 pokemonName: 'フライゴン'
 dexNumber: 330
 usageRank: 113
-updatedDate: '2026-12-12'
+updatedDate: '2026-12-13'
 pubDate: '2026-12-11'
 draft: false
 

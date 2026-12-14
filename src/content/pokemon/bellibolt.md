@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのハラバリー基礎データ
 pokemonName: 'ハラバリー'
 dexNumber: 939
 usageRank: 88
-updatedDate: '2026-12-12'
+updatedDate: '2026-12-13'
 pubDate: '2026-12-11'
 draft: false
 

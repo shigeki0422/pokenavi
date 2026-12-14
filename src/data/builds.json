@@ -191,7 +191,7 @@
       "b": {
         "name": "ボーマンダ",
         "icon": "0373-00",
-        "rank": 6,
+        "rank": 5,
         "slug": "salamence",
         "suggest": "salamence",
         "suggestLabel": "ボーマンダ",
@@ -820,6 +820,64 @@
     },
     {
       "core": {
+        "name": "ボーマンダ",
+        "icon": "0373-00",
+        "rank": 5,
+        "slug": "salamence",
+        "suggest": "salamence",
+        "suggestLabel": "ボーマンダ",
+        "label": "ボーマンダ"
+      },
+      "partners": [
+        {
+          "name": "アシレーヌ",
+          "icon": "0730-00",
+          "rank": 1,
+          "slug": "primarina",
+          "suggest": "primarina",
+          "suggestLabel": "アシレーヌ",
+          "label": "アシレーヌ"
+        },
+        {
+          "name": "グソクムシャ",
+          "icon": "0768-00",
+          "rank": 2,
+          "slug": "golisopod",
+          "suggest": "mega-golisopod",
+          "suggestLabel": "メガグソクムシャ",
+          "label": "メガグソクムシャ"
+        },
+        {
+          "name": "ヒードラン",
+          "icon": "0485-00",
+          "rank": 3,
+          "slug": "heatran",
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
+        },
+        {
+          "name": "カバルドン",
+          "icon": "0450-00",
+          "rank": 8,
+          "slug": "hippowdon",
+          "suggest": "hippowdon",
+          "suggestLabel": "カバルドン",
+          "label": "カバルドン"
+        },
+        {
+          "name": "ガブリアス",
+          "icon": "0445-00",
+          "rank": 1,
+          "slug": "garchomp",
+          "suggest": "garchomp",
+          "suggestLabel": "ガブリアス",
+          "label": "ガブリアス"
+        }
+      ]
+    },
+    {
+      "core": {
         "name": "ラティオス",
         "icon": "0381-00",
         "rank": 5,
@@ -936,64 +994,6 @@
     },
     {
       "core": {
-        "name": "ボーマンダ",
-        "icon": "0373-00",
-        "rank": 6,
-        "slug": "salamence",
-        "suggest": "salamence",
-        "suggestLabel": "ボーマンダ",
-        "label": "ボーマンダ"
-      },
-      "partners": [
-        {
-          "name": "アシレーヌ",
-          "icon": "0730-00",
-          "rank": 1,
-          "slug": "primarina",
-          "suggest": "primarina",
-          "suggestLabel": "アシレーヌ",
-          "label": "アシレーヌ"
-        },
-        {
-          "name": "グソクムシャ",
-          "icon": "0768-00",
-          "rank": 2,
-          "slug": "golisopod",
-          "suggest": "mega-golisopod",
-          "suggestLabel": "メガグソクムシャ",
-          "label": "メガグソクムシャ"
-        },
-        {
-          "name": "ヒードラン",
-          "icon": "0485-00",
-          "rank": 3,
-          "slug": "heatran",
-          "suggest": "heatran",
-          "suggestLabel": "ヒードラン",
-          "label": "ヒードラン"
-        },
-        {
-          "name": "カバルドン",
-          "icon": "0450-00",
-          "rank": 8,
-          "slug": "hippowdon",
-          "suggest": "hippowdon",
-          "suggestLabel": "カバルドン",
-          "label": "カバルドン"
-        },
-        {
-          "name": "ガブリアス",
-          "icon": "0445-00",
-          "rank": 1,
-          "slug": "garchomp",
-          "suggest": "garchomp",
-          "suggestLabel": "ガブリアス",
-          "label": "ガブリアス"
-        }
-      ]
-    },
-    {
-      "core": {
         "name": "カバルドン",
         "icon": "0450-00",
         "rank": 8,
@@ -1024,7 +1024,7 @@
         {
           "name": "ボーマンダ",
           "icon": "0373-00",
-          "rank": 6,
+          "rank": 5,
           "slug": "salamence",
           "suggest": "salamence",
           "suggestLabel": "ボーマンダ",
@@ -1274,7 +1274,7 @@
         {
           "name": "ゲンガー",
           "icon": "0094-00",
-          "rank": 23,
+          "rank": 22,
           "slug": "gengar",
           "suggest": "gengar",
           "suggestLabel": "ゲンガー",
