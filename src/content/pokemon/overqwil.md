@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのハリーマン基礎データ
 pokemonName: 'ハリーマン'
 dexNumber: 904
 usageRank: 134
-updatedDate: '2026-12-13'
+updatedDate: '2026-12-14'
 pubDate: '2026-12-11'
 draft: false
 analysisSlug: 'overqwil-analysis-m3'

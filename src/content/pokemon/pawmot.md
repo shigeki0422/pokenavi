@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのパーモット基礎データ
 pokemonName: 'パーモット'
 dexNumber: 923
 usageRank: 66
-updatedDate: '2026-12-13'
+updatedDate: '2026-12-14'
 pubDate: '2026-12-11'
 draft: false
 

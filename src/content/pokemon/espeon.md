@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのエーフィ基礎データ。
 pokemonName: 'エーフィ'
 dexNumber: 196
 usageRank: 152
-updatedDate: '2026-12-13'
+updatedDate: '2026-12-14'
 pubDate: '2026-12-11'
 draft: false
 

@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのバクーダ基礎データ。
 pokemonName: 'バクーダ'
 dexNumber: 323
 usageRank: 999
-updatedDate: '2026-12-13'
+updatedDate: '2026-12-14'
 pubDate: '2026-05-24'
 draft: false
 

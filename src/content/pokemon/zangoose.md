@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのザングース基礎データ
 pokemonName: 'ザングース'
 dexNumber: 335
 usageRank: 30
-updatedDate: '2026-12-13'
+updatedDate: '2026-12-14'
 pubDate: '2026-12-11'
 draft: false
 
