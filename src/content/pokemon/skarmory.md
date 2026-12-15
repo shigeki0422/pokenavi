@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのエアームド基礎データ
 pokemonName: 'エアームド'
 dexNumber: 227
 usageRank: 71
-updatedDate: '2026-12-14'
+updatedDate: '2026-12-15'
 pubDate: '2026-12-11'
 draft: false
 

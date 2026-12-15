@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのハブネーク基礎データ
 pokemonName: 'ハブネーク'
 dexNumber: 336
 usageRank: 189
-updatedDate: '2026-12-14'
+updatedDate: '2026-12-15'
 pubDate: '2026-12-11'
 draft: false
 

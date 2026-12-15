@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのヌメルゴン基礎データ
 pokemonName: 'ヌメルゴン'
 dexNumber: 706
 usageRank: 187
-updatedDate: '2026-12-14'
+updatedDate: '2026-12-15'
 pubDate: '2026-12-11'
 draft: false
 

@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのラティオス基礎データ
 pokemonName: 'ラティオス'
 dexNumber: 381
 usageRank: 6
-updatedDate: '2026-12-14'
+updatedDate: '2026-12-15'
 pubDate: '2026-12-11'
 draft: false
 
