@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのカクレオン基礎データ
 pokemonName: 'カクレオン'
 dexNumber: 352
 usageRank: 108
-updatedDate: '2026-12-15'
+updatedDate: '2026-12-16'
 pubDate: '2026-12-11'
 draft: false
 

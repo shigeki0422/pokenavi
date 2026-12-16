@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのユキノオー基礎データ
 pokemonName: 'ユキノオー'
 dexNumber: 460
 usageRank: 199
-updatedDate: '2026-12-15'
+updatedDate: '2026-12-16'
 pubDate: '2026-12-11'
 draft: false
 

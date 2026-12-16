@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのクエスパトラ基礎デー
 pokemonName: 'クエスパトラ'
 dexNumber: 956
 usageRank: 96
-updatedDate: '2026-12-15'
+updatedDate: '2026-12-16'
 pubDate: '2026-12-11'
 draft: false
 

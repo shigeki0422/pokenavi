@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのファイアロー基礎デー
 pokemonName: 'ファイアロー'
 dexNumber: 663
 usageRank: 141
-updatedDate: '2026-12-15'
+updatedDate: '2026-12-16'
 pubDate: '2026-12-11'
 draft: false
 

@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのレジロック基礎データ
 pokemonName: 'レジロック'
 dexNumber: 377
 usageRank: 106
-updatedDate: '2026-12-15'
+updatedDate: '2026-12-16'
 pubDate: '2026-12-11'
 draft: false
 
