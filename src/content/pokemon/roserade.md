@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのロズレイド基礎データ
 pokemonName: 'ロズレイド'
 dexNumber: 407
 usageRank: 186
-updatedDate: '2026-12-16'
+updatedDate: '2026-12-18'
 pubDate: '2026-12-11'
 draft: false
 

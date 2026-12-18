@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのブリガロン基礎データ
 pokemonName: 'ブリガロン'
 dexNumber: 652
 usageRank: 177
-updatedDate: '2026-12-16'
+updatedDate: '2026-12-18'
 pubDate: '2026-12-11'
 draft: false
 

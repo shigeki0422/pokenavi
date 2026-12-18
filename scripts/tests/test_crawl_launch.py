@@ -66,12 +66,19 @@ def main():
     score3, _, _ = cc.find_ref(str(blank), "home_battle", (1230, 160, 1750, 440))
     check("ラベルが無ければ見つけない", score3 < cc.MATCH_MIN, f"score={score3:.3f}")
 
-    # 割り込みダイアログは画面のどこにあっても閉じられる
-    dlg = tmp / "dialog.png"
-    dcx, dcy = screen_with("dialog_close", 600, 820, dlg)
-    score4, dx, dy = cc.find_ref(str(dlg), cc.DIALOG_CLOSE_REF)
-    check("割り込みダイアログの閉じるを見つける", score4 >= cc.MATCH_MIN, f"score={score4:.3f}")
-    check("閉じるの位置が正しい", abs(dx - dcx) <= 3 and abs(dy - dcy) <= 3, f"{(dx, dy)} != {(dcx, dcy)}")
+    # 割り込みダイアログは画面のどこにあっても閉じられる。ボタンの意匠はダイアログごとに違い、
+    # 1枚のテンプレートでは拾えない（2026-12-18 のグローバルチャレンジ告知で起動が止まった）ので、
+    # 登録済みの意匠はすべて「どれか1つが当たれば閉じられる」ことを固定する
+    check("閉じるの参照画像が2種類以上ある", len(cc.DIALOG_CLOSE_REFS) >= 2, f"{cc.DIALOG_CLOSE_REFS}")
+    for ref_name in cc.DIALOG_CLOSE_REFS:
+        dlg = tmp / f"dialog_{ref_name}.png"
+        dcx, dcy = screen_with(ref_name, 600, 820, dlg)
+        score4, dx, dy = max((cc.find_ref(str(dlg), r) for r in cc.DIALOG_CLOSE_REFS),
+                             key=lambda t: t[0])
+        check(f"{ref_name}: 割り込みダイアログの閉じるを見つける",
+              score4 >= cc.MATCH_MIN, f"score={score4:.3f}")
+        check(f"{ref_name}: 閉じるの位置が正しい",
+              abs(dx - dcx) <= 3 and abs(dy - dcy) <= 3, f"{(dx, dy)} != {(dcx, dcy)}")
 
     print(f"PASS={PASS} FAIL={FAIL}")
     return 1 if FAIL else 0

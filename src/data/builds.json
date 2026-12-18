@@ -1052,6 +1052,64 @@
     },
     {
       "core": {
+        "name": "カイリュー",
+        "icon": "0149-00",
+        "rank": 8,
+        "slug": "dragonite",
+        "suggest": "dragonite",
+        "suggestLabel": "カイリュー",
+        "label": "カイリュー"
+      },
+      "partners": [
+        {
+          "name": "アシレーヌ",
+          "icon": "0730-00",
+          "rank": 1,
+          "slug": "primarina",
+          "suggest": "primarina",
+          "suggestLabel": "アシレーヌ",
+          "label": "アシレーヌ"
+        },
+        {
+          "name": "グソクムシャ",
+          "icon": "0768-00",
+          "rank": 2,
+          "slug": "golisopod",
+          "suggest": "mega-golisopod",
+          "suggestLabel": "メガグソクムシャ",
+          "label": "メガグソクムシャ"
+        },
+        {
+          "name": "ヒードラン",
+          "icon": "0485-00",
+          "rank": 3,
+          "slug": "heatran",
+          "suggest": "heatran",
+          "suggestLabel": "ヒードラン",
+          "label": "ヒードラン"
+        },
+        {
+          "name": "ガブリアス",
+          "icon": "0445-00",
+          "rank": 1,
+          "slug": "garchomp",
+          "suggest": "garchomp",
+          "suggestLabel": "ガブリアス",
+          "label": "ガブリアス"
+        },
+        {
+          "name": "ラティオス",
+          "icon": "0381-00",
+          "rank": 5,
+          "slug": "latios",
+          "suggest": "latios",
+          "suggestLabel": "ラティオス",
+          "label": "ラティオス"
+        }
+      ]
+    },
+    {
+      "core": {
         "name": "カバルドン",
         "icon": "0450-00",
         "rank": 8,
@@ -1279,64 +1337,6 @@
           "suggest": "gengar",
           "suggestLabel": "ゲンガー",
           "label": "ゲンガー"
-        }
-      ]
-    },
-    {
-      "core": {
-        "name": "カイリュー",
-        "icon": "0149-00",
-        "rank": 9,
-        "slug": "dragonite",
-        "suggest": "dragonite",
-        "suggestLabel": "カイリュー",
-        "label": "カイリュー"
-      },
-      "partners": [
-        {
-          "name": "アシレーヌ",
-          "icon": "0730-00",
-          "rank": 1,
-          "slug": "primarina",
-          "suggest": "primarina",
-          "suggestLabel": "アシレーヌ",
-          "label": "アシレーヌ"
-        },
-        {
-          "name": "グソクムシャ",
-          "icon": "0768-00",
-          "rank": 2,
-          "slug": "golisopod",
-          "suggest": "mega-golisopod",
-          "suggestLabel": "メガグソクムシャ",
-          "label": "メガグソクムシャ"
-        },
-        {
-          "name": "ヒードラン",
-          "icon": "0485-00",
-          "rank": 3,
-          "slug": "heatran",
-          "suggest": "heatran",
-          "suggestLabel": "ヒードラン",
-          "label": "ヒードラン"
-        },
-        {
-          "name": "ガブリアス",
-          "icon": "0445-00",
-          "rank": 1,
-          "slug": "garchomp",
-          "suggest": "garchomp",
-          "suggestLabel": "ガブリアス",
-          "label": "ガブリアス"
-        },
-        {
-          "name": "ラティオス",
-          "icon": "0381-00",
-          "rank": 5,
-          "slug": "latios",
-          "suggest": "latios",
-          "suggestLabel": "ラティオス",
-          "label": "ラティオス"
         }
       ]
     },

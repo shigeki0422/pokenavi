@@ -181,8 +181,12 @@ LAUNCH_STEPS = [
     ("bd_rankbattle",   (250, 140, 1200, 1060), 8),
     ("rank_pokemontab", (1680, 90, 2080, 240), 8),
 ]
-# 起動時に割り込む全画面ダイアログ（お知らせ・大会の告知）。「閉じる」を見つけたら閉じる
-DIALOG_CLOSE_REF = "dialog_close"
+# 起動時に割り込む全画面ダイアログ（お知らせ・大会の告知）。「閉じる」を見つけたら閉じる。
+# ボタンの地色と大きさがダイアログごとに違い、1枚のテンプレートでは拾えない
+# （2026-12-18 のグローバルチャレンジ告知は お知らせ版 と 0.69 しか一致しなかった）。
+# 新しい意匠が出たら、止まったときのプローブから「閉じる」ボタンを切り出してここへ足す。
+# 「大会へ」のような隣のボタンを押さないよう、ボタン1つに収まる範囲で切ること
+DIALOG_CLOSE_REFS = ["dialog_close", "dialog_close_gc"]
 
 
 def find_ref(screen_path, ref_name, region=None, ref_dir=None):
@@ -222,7 +226,8 @@ def wait_and_tap(ref_name, region, wait_after, timeout=60):
             if score >= MATCH_MIN:
                 tap(cx, cy, wait=wait_after)
                 return
-            d_score, dx, dy = find_ref(probe, DIALOG_CLOSE_REF)
+            d_score, dx, dy = max(
+                (find_ref(probe, r) for r in DIALOG_CLOSE_REFS), key=lambda t: t[0])
             if d_score >= MATCH_MIN and closed < 4:
                 closed += 1
                 log(f"起動シーケンス: 割り込みダイアログを閉じる（{closed}回目）")
