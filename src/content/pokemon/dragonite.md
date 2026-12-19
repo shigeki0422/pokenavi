@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのカイリュー基礎データ
 pokemonName: 'カイリュー'
 dexNumber: 149
 usageRank: 8
-updatedDate: '2026-12-18'
+updatedDate: '2026-12-19'
 pubDate: '2026-12-11'
 draft: false
 

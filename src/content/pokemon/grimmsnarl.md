@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのオーロンゲ基礎データ
 pokemonName: 'オーロンゲ'
 dexNumber: 861
 usageRank: 53
-updatedDate: '2026-12-18'
+updatedDate: '2026-12-19'
 pubDate: '2026-12-11'
 draft: false
 

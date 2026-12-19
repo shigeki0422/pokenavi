@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのオーロット基礎データ
 pokemonName: 'オーロット'
 dexNumber: 709
 usageRank: 999
-updatedDate: '2026-12-18'
+updatedDate: '2026-12-19'
 pubDate: '2026-12-03'
 draft: false
 
