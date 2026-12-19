@@ -1,0 +1,40 @@
+{
+ "slug": "meganium-analysis-m9",
+ "subject": "メガニウム",
+ "icon": "0154-00",
+ "season": "M-9",
+ "prev_season": "M-8",
+ "majority_pct": 20,
+ "aliases": {},
+ "cards": [
+  {
+   "arch": "フルアタ型",
+   "pool_group": "メガ・フルアタ",
+   "item": "メガニウムナイト",
+   "nature": "ひかえめ",
+   "ability": "しんりょく",
+   "ev": [
+    32,
+    0,
+    0,
+    32,
+    0,
+    2
+   ],
+   "moves": [
+    "ソーラービーム",
+    "マジカルシャイン",
+    "ウェザーボール",
+    "だいちのちから"
+   ],
+   "mpool": [
+    "ソーラービーム",
+    "マジカルシャイン",
+    "ウェザーボール",
+    "だいちのちから"
+   ]
+  }
+ ],
+ "boosts": [],
+ "extra_pokemon": []
+}

@@ -1,0 +1,22 @@
+{
+ "slug": "gliscor-analysis-m9",
+ "subject": "グライオン",
+ "icon": "0472-00",
+ "season": "M-9",
+ "prev_season": "M-8",
+ "majority_pct": 20,
+ "cards": [
+  {
+   "arch": "どくどくだま型",
+   "pool_group": "どくどくだま",
+   "item": "どくどくだま",
+   "nature": "わんぱく",
+   "ability": "ポイズンヒール",
+   "ev": [32, 0, 32, 0, 2, 0],
+   "moves": ["じしん", "どくどく", "まもる", "みがわり"],
+   "mpool": ["じしん", "どくどく", "まもる", "みがわり", "とんぼがえり", "ステルスロック"]
+  }
+ ],
+ "boosts": [],
+ "extra_pokemon": ["ミミッキュ", "ルカリオ"]
+}
