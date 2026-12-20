@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのデカヌチャン基礎デー
 pokemonName: 'デカヌチャン'
 dexNumber: 959
 usageRank: 118
-updatedDate: '2026-12-19'
+updatedDate: '2026-12-20'
 pubDate: '2026-12-11'
 draft: false
 

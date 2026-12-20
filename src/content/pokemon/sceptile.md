@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのジュカイン基礎データ
 pokemonName: 'ジュカイン'
 dexNumber: 254
 usageRank: 117
-updatedDate: '2026-12-19'
+updatedDate: '2026-12-20'
 pubDate: '2026-12-11'
 draft: false
 analysisSlug: 'sceptile-analysis-m3'

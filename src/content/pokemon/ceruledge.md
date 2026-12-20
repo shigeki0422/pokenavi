@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのソウブレイズ基礎デー
 pokemonName: 'ソウブレイズ'
 dexNumber: 937
 usageRank: 46
-updatedDate: '2026-12-19'
+updatedDate: '2026-12-20'
 pubDate: '2026-12-11'
 draft: false
 

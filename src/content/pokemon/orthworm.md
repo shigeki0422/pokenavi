@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのミミズズ基礎データ。
 pokemonName: 'ミミズズ'
 dexNumber: 968
 usageRank: 132
-updatedDate: '2026-12-19'
+updatedDate: '2026-12-20'
 pubDate: '2026-12-11'
 draft: false
 

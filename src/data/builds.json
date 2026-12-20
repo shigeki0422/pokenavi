@@ -1574,6 +1574,64 @@
     },
     {
       "core": {
+        "name": "ルカリオ",
+        "icon": "0448-00",
+        "rank": 14,
+        "slug": "lucario",
+        "suggest": "mega-lucario-z",
+        "suggestLabel": "メガルカリオZ",
+        "label": "メガルカリオZ"
+      },
+      "partners": [
+        {
+          "name": "アシレーヌ",
+          "icon": "0730-00",
+          "rank": 1,
+          "slug": "primarina",
+          "suggest": "primarina",
+          "suggestLabel": "アシレーヌ",
+          "label": "アシレーヌ"
+        },
+        {
+          "name": "ガブリアス",
+          "icon": "0445-00",
+          "rank": 1,
+          "slug": "garchomp",
+          "suggest": "garchomp",
+          "suggestLabel": "ガブリアス",
+          "label": "ガブリアス"
+        },
+        {
+          "name": "カバルドン",
+          "icon": "0450-00",
+          "rank": 8,
+          "slug": "hippowdon",
+          "suggest": "hippowdon",
+          "suggestLabel": "カバルドン",
+          "label": "カバルドン"
+        },
+        {
+          "name": "イダイトウ(オス)",
+          "icon": "0902-00",
+          "rank": 14,
+          "slug": "basculegion",
+          "suggest": "basculegion",
+          "suggestLabel": "イダイトウ(オス)",
+          "label": "イダイトウ(オス)"
+        },
+        {
+          "name": "ゴリランダー",
+          "icon": "0812-00",
+          "rank": 6,
+          "slug": "rillaboom",
+          "suggest": "rillaboom",
+          "suggestLabel": "ゴリランダー",
+          "label": "ゴリランダー"
+        }
+      ]
+    },
+    {
+      "core": {
         "name": "グライオン",
         "icon": "0472-00",
         "rank": 15,
@@ -1627,64 +1685,6 @@
           "suggest": "toxapex",
           "suggestLabel": "ドヒドイデ",
           "label": "ドヒドイデ"
-        }
-      ]
-    },
-    {
-      "core": {
-        "name": "ルカリオ",
-        "icon": "0448-00",
-        "rank": 15,
-        "slug": "lucario",
-        "suggest": "mega-lucario-z",
-        "suggestLabel": "メガルカリオZ",
-        "label": "メガルカリオZ"
-      },
-      "partners": [
-        {
-          "name": "アシレーヌ",
-          "icon": "0730-00",
-          "rank": 1,
-          "slug": "primarina",
-          "suggest": "primarina",
-          "suggestLabel": "アシレーヌ",
-          "label": "アシレーヌ"
-        },
-        {
-          "name": "ガブリアス",
-          "icon": "0445-00",
-          "rank": 1,
-          "slug": "garchomp",
-          "suggest": "garchomp",
-          "suggestLabel": "ガブリアス",
-          "label": "ガブリアス"
-        },
-        {
-          "name": "カバルドン",
-          "icon": "0450-00",
-          "rank": 8,
-          "slug": "hippowdon",
-          "suggest": "hippowdon",
-          "suggestLabel": "カバルドン",
-          "label": "カバルドン"
-        },
-        {
-          "name": "イダイトウ(オス)",
-          "icon": "0902-00",
-          "rank": 14,
-          "slug": "basculegion",
-          "suggest": "basculegion",
-          "suggestLabel": "イダイトウ(オス)",
-          "label": "イダイトウ(オス)"
-        },
-        {
-          "name": "ゴリランダー",
-          "icon": "0812-00",
-          "rank": 6,
-          "slug": "rillaboom",
-          "suggest": "rillaboom",
-          "suggestLabel": "ゴリランダー",
-          "label": "ゴリランダー"
         }
       ]
     },

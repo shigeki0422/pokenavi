@@ -5,7 +5,7 @@ pokemonName: 'ウォッシュロトム'
 dexNumber: 479
 usageRank: 30
 imageForm: '02'
-updatedDate: '2026-12-19'
+updatedDate: '2026-12-20'
 pubDate: '2026-12-11'
 draft: false
 

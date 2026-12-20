@@ -4,10 +4,10 @@ description: 'ポケモンチャンピオンズのポリゴンZ基礎データ�
 pokemonName: 'ポリゴンZ'
 dexNumber: 474
 usageRank: 49
-updatedDate: '2026-12-19'
+updatedDate: '2026-12-20'
 pubDate: '2026-12-11'
 draft: false
-
+analysisSlug: 'porygon-z-analysis-m9'
 faq:
   season: 'M-9'
   topMoves: ['れいとうビーム', 'ボルトチェンジ', 'トライアタック', 'あくのはどう']
@@ -834,6 +834,8 @@ document.querySelectorAll('.pn-rate-wrap').forEach(function(wrap){
 
 ---
 
+<div class="pn-analysis">
+
 ## 考察記事
 
 <a href="/blog/porygon-z-analysis-m9/" style="display:flex;align-items:center;gap:12px;padding:16px;border:1px solid #e2e8f0;border-radius:8px;text-decoration:none;background:#f8fafc;transition:box-shadow 0.2s;margin-bottom:8px" onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,0.1)'" onmouseout="this.style.boxShadow=''">
@@ -843,3 +845,5 @@ document.querySelectorAll('.pn-rate-wrap').forEach(function(wrap){
     <div style="font-size:0.95rem;font-weight:bold;color:#1e293b">【ポケモンチャンピオンズ】ポリゴンZ 考察 M-9 シーズン 使用率47位の3型解説</div>
   </div>
 </a>
+
+</div>
