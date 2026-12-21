@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのネギガナイト基礎デー
 pokemonName: 'ネギガナイト'
 dexNumber: 865
 usageRank: 144
-updatedDate: '2026-12-20'
+updatedDate: '2026-12-21'
 pubDate: '2026-12-11'
 draft: false
 analysisSlug: 'sirfetchd-analysis-m6'

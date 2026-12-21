@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのバシャーモ基礎データ
 pokemonName: 'バシャーモ'
 dexNumber: 257
 usageRank: 29
-updatedDate: '2026-12-20'
+updatedDate: '2026-12-21'
 pubDate: '2026-12-11'
 draft: false
 

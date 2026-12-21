@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのフォレトス基礎データ
 pokemonName: 'フォレトス'
 dexNumber: 205
 usageRank: 194
-updatedDate: '2026-12-20'
+updatedDate: '2026-12-21'
 pubDate: '2026-12-11'
 draft: false
 

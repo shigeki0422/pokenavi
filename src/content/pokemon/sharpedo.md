@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのサメハダー基礎データ
 pokemonName: 'サメハダー'
 dexNumber: 319
 usageRank: 160
-updatedDate: '2026-12-20'
+updatedDate: '2026-12-21'
 pubDate: '2026-12-11'
 draft: false
 

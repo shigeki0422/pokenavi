@@ -281,7 +281,7 @@
       "b": {
         "name": "ドラパルト",
         "icon": "0887-00",
-        "rank": 55,
+        "rank": 54,
         "slug": "dragapult",
         "suggest": "dragapult",
         "suggestLabel": "ドラパルト",
@@ -996,7 +996,7 @@
       "core": {
         "name": "マスカーニャ",
         "icon": "0908-00",
-        "rank": 7,
+        "rank": 6,
         "slug": "meowscarada",
         "suggest": "meowscarada",
         "suggestLabel": "マスカーニャ",
