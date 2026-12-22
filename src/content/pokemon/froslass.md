@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのユキメノコ基礎データ
 pokemonName: 'ユキメノコ'
 dexNumber: 478
 usageRank: 90
-updatedDate: '2026-12-21'
+updatedDate: '2026-12-22'
 pubDate: '2026-12-11'
 draft: false
 analysisSlug: 'froslass-analysis-m2'

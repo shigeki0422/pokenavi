@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのイダイトウ(オス)基礎�
 pokemonName: 'イダイトウ(オス)'
 dexNumber: 902
 usageRank: 17
-updatedDate: '2026-12-21'
+updatedDate: '2026-12-22'
 pubDate: '2026-12-11'
 draft: false
 analysisSlug: 'basculegion-analysis-m2'

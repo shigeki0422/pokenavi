@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのグレンアルマ基礎デー
 pokemonName: 'グレンアルマ'
 dexNumber: 936
 usageRank: 113
-updatedDate: '2026-12-21'
+updatedDate: '2026-12-22'
 pubDate: '2026-12-11'
 draft: false
 analysisSlug: 'armarouge-analysis-m7'

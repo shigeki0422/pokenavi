@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのミロカロス基礎データ
 pokemonName: 'ミロカロス'
 dexNumber: 350
 usageRank: 39
-updatedDate: '2026-12-21'
+updatedDate: '2026-12-22'
 pubDate: '2026-12-11'
 draft: false
 

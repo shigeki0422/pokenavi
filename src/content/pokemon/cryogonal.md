@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのフリージオ基礎データ
 pokemonName: 'フリージオ'
 dexNumber: 615
 usageRank: 157
-updatedDate: '2026-12-21'
+updatedDate: '2026-12-22'
 pubDate: '2026-12-11'
 draft: false
 

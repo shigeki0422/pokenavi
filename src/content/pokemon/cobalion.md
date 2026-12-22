@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのコバルオン基礎データ
 pokemonName: 'コバルオン'
 dexNumber: 638
 usageRank: 91
-updatedDate: '2026-12-21'
+updatedDate: '2026-12-22'
 pubDate: '2026-12-11'
 draft: false
 

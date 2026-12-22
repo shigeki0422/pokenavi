@@ -1052,6 +1052,64 @@
     },
     {
       "core": {
+        "name": "ブリジュラス",
+        "icon": "1018-00",
+        "rank": 7,
+        "slug": "archaludon",
+        "suggest": "archaludon",
+        "suggestLabel": "ブリジュラス",
+        "label": "ブリジュラス"
+      },
+      "partners": [
+        {
+          "name": "アシレーヌ",
+          "icon": "0730-00",
+          "rank": 1,
+          "slug": "primarina",
+          "suggest": "primarina",
+          "suggestLabel": "アシレーヌ",
+          "label": "アシレーヌ"
+        },
+        {
+          "name": "ガブリアス",
+          "icon": "0445-00",
+          "rank": 1,
+          "slug": "garchomp",
+          "suggest": "garchomp",
+          "suggestLabel": "ガブリアス",
+          "label": "ガブリアス"
+        },
+        {
+          "name": "グソクムシャ",
+          "icon": "0768-00",
+          "rank": 2,
+          "slug": "golisopod",
+          "suggest": "mega-golisopod",
+          "suggestLabel": "メガグソクムシャ",
+          "label": "メガグソクムシャ"
+        },
+        {
+          "name": "ミミッキュ",
+          "icon": "0778-00",
+          "rank": 10,
+          "slug": "mimikyu",
+          "suggest": "mimikyu",
+          "suggestLabel": "ミミッキュ",
+          "label": "ミミッキュ"
+        },
+        {
+          "name": "フラエッテ(永遠)",
+          "icon": "0670-05",
+          "rank": 24,
+          "slug": "floette-eternal",
+          "suggest": null,
+          "suggestLabel": null,
+          "label": "フラエッテ(永遠)"
+        }
+      ]
+    },
+    {
+      "core": {
         "name": "カイリュー",
         "icon": "0149-00",
         "rank": 8,
@@ -1163,64 +1221,6 @@
           "suggest": "aegislash",
           "suggestLabel": "ギルガルド",
           "label": "ギルガルド"
-        }
-      ]
-    },
-    {
-      "core": {
-        "name": "ブリジュラス",
-        "icon": "1018-00",
-        "rank": 8,
-        "slug": "archaludon",
-        "suggest": "archaludon",
-        "suggestLabel": "ブリジュラス",
-        "label": "ブリジュラス"
-      },
-      "partners": [
-        {
-          "name": "アシレーヌ",
-          "icon": "0730-00",
-          "rank": 1,
-          "slug": "primarina",
-          "suggest": "primarina",
-          "suggestLabel": "アシレーヌ",
-          "label": "アシレーヌ"
-        },
-        {
-          "name": "ガブリアス",
-          "icon": "0445-00",
-          "rank": 1,
-          "slug": "garchomp",
-          "suggest": "garchomp",
-          "suggestLabel": "ガブリアス",
-          "label": "ガブリアス"
-        },
-        {
-          "name": "グソクムシャ",
-          "icon": "0768-00",
-          "rank": 2,
-          "slug": "golisopod",
-          "suggest": "mega-golisopod",
-          "suggestLabel": "メガグソクムシャ",
-          "label": "メガグソクムシャ"
-        },
-        {
-          "name": "ミミッキュ",
-          "icon": "0778-00",
-          "rank": 10,
-          "slug": "mimikyu",
-          "suggest": "mimikyu",
-          "suggestLabel": "ミミッキュ",
-          "label": "ミミッキュ"
-        },
-        {
-          "name": "フラエッテ(永遠)",
-          "icon": "0670-05",
-          "rank": 24,
-          "slug": "floette-eternal",
-          "suggest": null,
-          "suggestLabel": null,
-          "label": "フラエッテ(永遠)"
         }
       ]
     },
@@ -1564,7 +1564,7 @@
         {
           "name": "ブリジュラス",
           "icon": "1018-00",
-          "rank": 8,
+          "rank": 7,
           "slug": "archaludon",
           "suggest": "archaludon",
           "suggestLabel": "ブリジュラス",
