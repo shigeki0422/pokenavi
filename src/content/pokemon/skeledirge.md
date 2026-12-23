@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのラウドボーン基礎デー
 pokemonName: 'ラウドボーン'
 dexNumber: 911
 usageRank: 50
-updatedDate: '2026-12-22'
+updatedDate: '2026-12-23'
 pubDate: '2026-12-11'
 draft: false
 

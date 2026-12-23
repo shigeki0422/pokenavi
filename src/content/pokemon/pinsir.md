@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのカイロス基礎データ。
 pokemonName: 'カイロス'
 dexNumber: 127
 usageRank: 192
-updatedDate: '2026-12-22'
+updatedDate: '2026-12-23'
 pubDate: '2026-12-11'
 draft: false
 

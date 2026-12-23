@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのプテラ基礎データ。種
 pokemonName: 'プテラ'
 dexNumber: 142
 usageRank: 185
-updatedDate: '2026-12-22'
+updatedDate: '2026-12-23'
 pubDate: '2026-12-11'
 draft: false
 

@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのヒードラン基礎データ
 pokemonName: 'ヒードラン'
 dexNumber: 485
 usageRank: 4
-updatedDate: '2026-12-22'
+updatedDate: '2026-12-23'
 pubDate: '2026-12-11'
 draft: false
 analysisSlug: 'heatran-analysis-m9'
