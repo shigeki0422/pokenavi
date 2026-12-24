@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのドサイドン基礎データ
 pokemonName: 'ドサイドン'
 dexNumber: 464
 usageRank: 174
-updatedDate: '2026-12-23'
+updatedDate: '2026-12-24'
 pubDate: '2026-12-11'
 draft: false
 

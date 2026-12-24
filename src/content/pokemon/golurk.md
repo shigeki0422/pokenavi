@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのゴルーグ基礎データ。
 pokemonName: 'ゴルーグ'
 dexNumber: 623
 usageRank: 193
-updatedDate: '2026-12-23'
+updatedDate: '2026-12-24'
 pubDate: '2026-05-24'
 draft: false
 

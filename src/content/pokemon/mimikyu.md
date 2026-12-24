@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのミミッキュ基礎データ
 pokemonName: 'ミミッキュ'
 dexNumber: 778
 usageRank: 12
-updatedDate: '2026-12-23'
+updatedDate: '2026-12-24'
 pubDate: '2026-12-11'
 draft: false
 

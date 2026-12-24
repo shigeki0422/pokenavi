@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのヤドラン基礎データ。
 pokemonName: 'ヤドラン'
 dexNumber: 80
 usageRank: 124
-updatedDate: '2026-12-23'
+updatedDate: '2026-12-24'
 pubDate: '2026-12-11'
 draft: false
 analysisSlug: 'slowbro-analysis-m2'

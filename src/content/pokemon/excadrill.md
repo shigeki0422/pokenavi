@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのドリュウズ基礎データ
 pokemonName: 'ドリュウズ'
 dexNumber: 530
 usageRank: 83
-updatedDate: '2026-12-23'
+updatedDate: '2026-12-24'
 pubDate: '2026-12-11'
 draft: false
 

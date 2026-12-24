@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのテラキオン基礎データ
 pokemonName: 'テラキオン'
 dexNumber: 639
 usageRank: 77
-updatedDate: '2026-12-23'
+updatedDate: '2026-12-24'
 pubDate: '2026-12-11'
 draft: false
 

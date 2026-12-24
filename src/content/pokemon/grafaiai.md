@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのタギングル基礎データ
 pokemonName: 'タギングル'
 dexNumber: 945
 usageRank: 103
-updatedDate: '2026-12-23'
+updatedDate: '2026-12-24'
 pubDate: '2026-12-11'
 draft: false
 
