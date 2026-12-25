@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのゴリランダー基礎デー
 pokemonName: 'ゴリランダー'
 dexNumber: 812
 usageRank: 11
-updatedDate: '2026-12-24'
+updatedDate: '2026-12-25'
 pubDate: '2026-12-11'
 draft: false
 

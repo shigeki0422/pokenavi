@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのバチンウニ基礎データ
 pokemonName: 'バチンウニ'
 dexNumber: 871
 usageRank: 999
-updatedDate: '2026-12-24'
+updatedDate: '2026-12-25'
 pubDate: '2026-12-03'
 draft: false
 

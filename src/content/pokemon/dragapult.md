@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのドラパルト基礎データ
 pokemonName: 'ドラパルト'
 dexNumber: 887
 usageRank: 51
-updatedDate: '2026-12-24'
+updatedDate: '2026-12-25'
 pubDate: '2026-12-11'
 draft: false
 

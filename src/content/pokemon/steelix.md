@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのハガネール基礎データ
 pokemonName: 'ハガネール'
 dexNumber: 208
 usageRank: 185
-updatedDate: '2026-12-24'
+updatedDate: '2026-12-25'
 pubDate: '2026-12-03'
 draft: false
 
