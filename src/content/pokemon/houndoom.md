@@ -4,22 +4,22 @@ description: 'ポケモンチャンピオンズのヘルガー基礎データ。
 pokemonName: 'ヘルガー'
 dexNumber: 229
 usageRank: 999
-updatedDate: '2026-12-25'
+updatedDate: '2026-12-26'
 pubDate: '2026-12-11'
 draft: false
 
 faq:
-  season: 'M-9'
-  topMoves: ['あくのはどう', 'かえんほうしゃ', 'みちづれ', 'ねっさのだいち']
-  topMovePct: [88.4, 69.0, 48.4, 29.4]
-  topItems: ['ヘルガナイト', 'きあいのタスキ', 'こだわりメガネ']
-  topItemPct: [59.3, 28.3, 3.1]
+  season: 'M-8'
+  topMoves: ['あくのはどう', 'かえんほうしゃ', 'みちづれ', 'ヘドロばくだん']
+  topMovePct: [85.6, 71.7, 43.9, 33.9]
+  topItems: ['ヘルガナイト', 'きあいのタスキ', 'こだわりスカーフ']
+  topItemPct: [47.9, 41.8, 5.0]
   topAbility: 'もらいび'
-  topAbilityPct: 90.1
+  topAbilityPct: 87.4
   topNature: 'おくびょう'
-  topNaturePct: 73.3
+  topNaturePct: 56.8
   topNature2: 'ひかえめ'
-  topNaturePct2: 10.1
+  topNaturePct2: 23.4
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">

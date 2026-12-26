@@ -4,22 +4,22 @@ description: 'ポケモンチャンピオンズのガメノデス基礎データ
 pokemonName: 'ガメノデス'
 dexNumber: 689
 usageRank: 999
-updatedDate: '2026-12-25'
+updatedDate: '2026-12-26'
 pubDate: '2026-12-11'
 draft: false
 analysisSlug: 'barbaracle-analysis-m3'
 faq:
-  season: 'M-9'
+  season: 'M-8'
   topMoves: ['からをやぶる', 'インファイト', 'ロックブラスト', 'シャドークロー']
-  topMovePct: [98.9, 95.0, 67.6, 33.8]
-  topItems: ['ガメノデスナイト', 'きあいのタスキ', 'しろいハーブ']
-  topItemPct: [94.9, 3.4, 0.6]
+  topMovePct: [96.1, 93.2, 76.3, 45.7]
+  topItems: ['ガメノデスナイト', 'きあいのタスキ', 'ピントレンズ']
+  topItemPct: [93.0, 3.0, 1.2]
   topAbility: 'かたいツメ'
-  topAbilityPct: 88.7
+  topAbilityPct: 93.2
   topNature: 'いじっぱり'
-  topNaturePct: 74.7
+  topNaturePct: 78.0
   topNature2: 'ようき'
-  topNaturePct2: 23.9
+  topNaturePct2: 19.0
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">

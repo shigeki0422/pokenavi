@@ -5,22 +5,22 @@ pokemonName: 'アローラペルシアン'
 dexNumber: 53
 usageRank: 999
 imageForm: '01'
-updatedDate: '2026-12-25'
+updatedDate: '2026-12-26'
 pubDate: '2026-12-11'
 draft: false
 
 faq:
-  season: 'M-9'
+  season: 'M-8'
   topMoves: ['イカサマ', 'すてゼリフ', 'ちょうはつ', 'ねこだまし']
-  topMovePct: [95.5, 89.4, 50.6, 38.7]
+  topMovePct: [98.6, 92.7, 75.9, 60.0]
   topItems: ['たべのこし', 'ゴツゴツメット', 'こだわりスカーフ']
-  topItemPct: [35.5, 23.8, 19.9]
+  topItemPct: [59.2, 16.3, 13.2]
   topAbility: 'ファーコート'
-  topAbilityPct: 99.2
-  topNature: 'わんぱく'
-  topNaturePct: 36.7
-  topNature2: 'ようき'
-  topNaturePct2: 26.4
+  topAbilityPct: 98.7
+  topNature: 'ようき'
+  topNaturePct: 44.1
+  topNature2: 'わんぱく'
+  topNaturePct2: 23.2
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">

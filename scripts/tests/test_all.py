@@ -12121,6 +12121,7 @@ check("すじがねいり みがわりを無視して本体にダメージ", _sg
 _sg64n = make_poke(hp_b=255, def_b=150); _sg64n._substitute_hp = 50
 execute(make_poke(ability="しんりょく"), _sg64n, "たいあたり")
 check("すじがねいり以外はみがわりが受ける(負例)", _sg64n.hp == _sg64n.max_hp and _sg64n._substitute_hp < 50)
+random.seed(0)  # でんじはは命中90。固定しないと1割の確率で外れてこのテストだけ落ちる
 _sg64s = make_poke(hp_b=255); _sg64s._substitute_hp = 50
 execute(make_poke(ability="すじがねいり"), _sg64s, "でんじは")
 check("すじがねいり みがわりを無視して変化技も通る", _sg64s.status == "paralysis")

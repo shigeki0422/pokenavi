@@ -4,22 +4,9 @@ description: 'ポケモンチャンピオンズのハブネーク基礎データ
 pokemonName: 'ハブネーク'
 dexNumber: 336
 usageRank: 999
-updatedDate: '2026-12-25'
 pubDate: '2026-12-11'
 draft: false
 
-faq:
-  season: 'M-9'
-  topMoves: ['いのちがけ', 'へびにらみ', 'ダストシュート', 'すりかえ']
-  topMovePct: [52.2, 51.0, 46.2, 44.7]
-  topItems: ['こだわりスカーフ', 'きあいのタスキ', 'せんせいのツメ']
-  topItemPct: [50.3, 14.2, 6.5]
-  topAbility: 'すりぬけ'
-  topAbilityPct: 90.6
-  topNature: 'ようき'
-  topNaturePct: 30.4
-  topNature2: 'おくびょう'
-  topNaturePct2: 24.5
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">

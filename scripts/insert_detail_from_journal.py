@@ -9,7 +9,7 @@ from pathlib import Path
 DB = Path(__file__).parent / "pokenavi.db"
 
 WF_DIRS = [
-    "/Users/shigeki/work/pokenavi/crawl_data/ocr_out_2026-12-11",
+    "/Users/shigeki/work/pokenavi/crawl_data/ocr_out_2026-12-26",
 ]
 
 # 表示が0.1%刻みで丸められているため、正しいデータでも top10 の合計が 100.1〜100.2% になる
@@ -18,6 +18,7 @@ WF_DIRS = [
 EV_SUM_MAX = 100.5
 
 OCR_MOVES = {
+    "サンダーブリズン": "サンダープリズン",
     "マドショット": "マッドショット",
     "じさいせい": "じこさいせい",
     "プレイブバード": "ブレイブバード",
@@ -560,7 +561,7 @@ def resolve_partner_by_icon(name, detail_dir, idx):
     best = max(table, key=near)
     return table[best] if near(best) >= 50 else name
 
-CRAWLED_DATE = "2026-12-11"
+CRAWLED_DATE = "2026-12-26"
 
 # 実在する別の技名に誤読され、マスター照合では検出できないケースの位置指定上書き。
 # GATE2（リスト内重複）で気付いたものを、必ずクロール画像で確認してから登録する。

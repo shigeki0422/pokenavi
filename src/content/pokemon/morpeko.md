@@ -4,22 +4,22 @@ description: 'ポケモンチャンピオンズのモルペコ基礎データ。
 pokemonName: 'モルペコ'
 dexNumber: 877
 usageRank: 999
-updatedDate: '2026-12-25'
+updatedDate: '2026-12-26'
 pubDate: '2026-12-11'
 draft: false
 
 faq:
-  season: 'M-9'
+  season: 'M-8'
   topMoves: ['オーラぐるま', 'まもる', 'がむしゃら', 'でんこうせっか']
-  topMovePct: [100.0, 64.1, 57.2, 35.7]
-  topItems: ['きあいのタスキ', 'こだわりスカーフ', 'こだわりハチマキ']
-  topItemPct: [90.7, 2.5, 2.0]
+  topMovePct: [98.4, 61.6, 48.8, 30.5]
+  topItems: ['きあいのタスキ', 'いのちのたま', 'こだわりスカーフ']
+  topItemPct: [80.3, 5.3, 2.4]
   topAbility: 'はらぺこスイッチ'
   topAbilityPct: 100.0
-  topNature: 'いじっぱり'
-  topNaturePct: 52.6
-  topNature2: 'ようき'
-  topNaturePct2: 42.0
+  topNature: 'ようき'
+  topNaturePct: 51.1
+  topNature2: 'いじっぱり'
+  topNaturePct2: 42.2
 ---
 
 <div style="display:flex;align-items:center;gap:16px;margin:0 0 24px">
