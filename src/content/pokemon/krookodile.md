@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのワルビアル基礎データ
 pokemonName: 'ワルビアル'
 dexNumber: 553
 usageRank: 176
-updatedDate: '2026-12-26'
+updatedDate: '2026-12-27'
 pubDate: '2026-12-26'
 draft: false
 

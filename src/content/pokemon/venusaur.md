@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのフシギバナ基礎データ
 pokemonName: 'フシギバナ'
 dexNumber: 3
 usageRank: 58
-updatedDate: '2026-12-26'
+updatedDate: '2026-12-27'
 pubDate: '2026-12-26'
 draft: false
 

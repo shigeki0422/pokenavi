@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのイルカマン基礎データ
 pokemonName: 'イルカマン'
 dexNumber: 964
 usageRank: 125
-updatedDate: '2026-12-26'
+updatedDate: '2026-12-27'
 pubDate: '2026-12-26'
 draft: false
 

@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのアーマーガア基礎デー
 pokemonName: 'アーマーガア'
 dexNumber: 823
 usageRank: 13
-updatedDate: '2026-12-26'
+updatedDate: '2026-12-27'
 pubDate: '2026-12-26'
 draft: false
 

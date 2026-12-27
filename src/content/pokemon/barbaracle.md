@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのガメノデス基礎データ
 pokemonName: 'ガメノデス'
 dexNumber: 689
 usageRank: 999
-updatedDate: '2026-12-26'
+updatedDate: '2026-12-27'
 pubDate: '2026-12-11'
 draft: false
 analysisSlug: 'barbaracle-analysis-m3'

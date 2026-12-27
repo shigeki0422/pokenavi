@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのレジアイス基礎データ
 pokemonName: 'レジアイス'
 dexNumber: 378
 usageRank: 74
-updatedDate: '2026-12-26'
+updatedDate: '2026-12-27'
 pubDate: '2026-12-26'
 draft: false
 

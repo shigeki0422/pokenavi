@@ -5,7 +5,7 @@ pokemonName: 'ビビヨン'
 dexNumber: 666
 usageRank: 122
 imageForm: '18'
-updatedDate: '2026-12-26'
+updatedDate: '2026-12-27'
 pubDate: '2026-12-26'
 draft: false
 
