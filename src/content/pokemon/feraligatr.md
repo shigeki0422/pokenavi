@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのオーダイル基礎データ
 pokemonName: 'オーダイル'
 dexNumber: 160
 usageRank: 183
-updatedDate: '2026-12-27'
+updatedDate: '2026-12-28'
 pubDate: '2026-12-26'
 draft: false
 

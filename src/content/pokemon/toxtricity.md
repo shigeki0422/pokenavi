@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのストリンダー(ハイ)基�
 pokemonName: 'ストリンダー(ハイ)'
 dexNumber: 849
 usageRank: 140
-updatedDate: '2026-12-27'
+updatedDate: '2026-12-28'
 pubDate: '2026-12-26'
 draft: false
 

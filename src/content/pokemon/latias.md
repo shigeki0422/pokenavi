@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのラティアス基礎データ
 pokemonName: 'ラティアス'
 dexNumber: 380
 usageRank: 18
-updatedDate: '2026-12-27'
+updatedDate: '2026-12-28'
 pubDate: '2026-12-26'
 draft: false
 analysisSlug: 'latias-analysis-m9'

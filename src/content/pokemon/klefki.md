@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのクレッフィ基礎データ
 pokemonName: 'クレッフィ'
 dexNumber: 707
 usageRank: 171
-updatedDate: '2026-12-27'
+updatedDate: '2026-12-28'
 pubDate: '2026-12-26'
 draft: false
 

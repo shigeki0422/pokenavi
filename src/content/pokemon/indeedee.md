@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのイエッサン(オス)基礎�
 pokemonName: 'イエッサン(オス)'
 dexNumber: 876
 usageRank: 47
-updatedDate: '2026-12-27'
+updatedDate: '2026-12-28'
 pubDate: '2026-12-26'
 draft: false
 

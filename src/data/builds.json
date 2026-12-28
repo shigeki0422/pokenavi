@@ -1516,67 +1516,9 @@
     },
     {
       "core": {
-        "name": "イダイトウ(オス)",
-        "icon": "0902-00",
-        "rank": 14,
-        "slug": "basculegion",
-        "suggest": "basculegion",
-        "suggestLabel": "イダイトウ(オス)",
-        "label": "イダイトウ(オス)"
-      },
-      "partners": [
-        {
-          "name": "ガブリアス",
-          "icon": "0445-00",
-          "rank": 1,
-          "slug": "garchomp",
-          "suggest": "garchomp",
-          "suggestLabel": "ガブリアス",
-          "label": "ガブリアス"
-        },
-        {
-          "name": "グソクムシャ",
-          "icon": "0768-00",
-          "rank": 2,
-          "slug": "golisopod",
-          "suggest": "mega-golisopod",
-          "suggestLabel": "メガグソクムシャ",
-          "label": "メガグソクムシャ"
-        },
-        {
-          "name": "アシレーヌ",
-          "icon": "0730-00",
-          "rank": 1,
-          "slug": "primarina",
-          "suggest": "primarina",
-          "suggestLabel": "アシレーヌ",
-          "label": "アシレーヌ"
-        },
-        {
-          "name": "ブリジュラス",
-          "icon": "1018-00",
-          "rank": 6,
-          "slug": "archaludon",
-          "suggest": "archaludon",
-          "suggestLabel": "ブリジュラス",
-          "label": "ブリジュラス"
-        },
-        {
-          "name": "ルカリオ",
-          "icon": "0448-00",
-          "rank": 14,
-          "slug": "lucario",
-          "suggest": "mega-lucario-z",
-          "suggestLabel": "メガルカリオZ",
-          "label": "メガルカリオZ"
-        }
-      ]
-    },
-    {
-      "core": {
         "name": "ルカリオ",
         "icon": "0448-00",
-        "rank": 14,
+        "rank": 13,
         "slug": "lucario",
         "suggest": "mega-lucario-z",
         "suggestLabel": "メガルカリオZ",
@@ -1627,6 +1569,64 @@
           "suggest": "dragonite",
           "suggestLabel": "カイリュー",
           "label": "カイリュー"
+        }
+      ]
+    },
+    {
+      "core": {
+        "name": "イダイトウ(オス)",
+        "icon": "0902-00",
+        "rank": 14,
+        "slug": "basculegion",
+        "suggest": "basculegion",
+        "suggestLabel": "イダイトウ(オス)",
+        "label": "イダイトウ(オス)"
+      },
+      "partners": [
+        {
+          "name": "ガブリアス",
+          "icon": "0445-00",
+          "rank": 1,
+          "slug": "garchomp",
+          "suggest": "garchomp",
+          "suggestLabel": "ガブリアス",
+          "label": "ガブリアス"
+        },
+        {
+          "name": "グソクムシャ",
+          "icon": "0768-00",
+          "rank": 2,
+          "slug": "golisopod",
+          "suggest": "mega-golisopod",
+          "suggestLabel": "メガグソクムシャ",
+          "label": "メガグソクムシャ"
+        },
+        {
+          "name": "アシレーヌ",
+          "icon": "0730-00",
+          "rank": 1,
+          "slug": "primarina",
+          "suggest": "primarina",
+          "suggestLabel": "アシレーヌ",
+          "label": "アシレーヌ"
+        },
+        {
+          "name": "ブリジュラス",
+          "icon": "1018-00",
+          "rank": 6,
+          "slug": "archaludon",
+          "suggest": "archaludon",
+          "suggestLabel": "ブリジュラス",
+          "label": "ブリジュラス"
+        },
+        {
+          "name": "ルカリオ",
+          "icon": "0448-00",
+          "rank": 13,
+          "slug": "lucario",
+          "suggest": "mega-lucario-z",
+          "suggestLabel": "メガルカリオZ",
+          "label": "メガルカリオZ"
         }
       ]
     },
