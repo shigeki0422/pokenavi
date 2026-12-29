@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのキラフロル基礎データ
 pokemonName: 'キラフロル'
 dexNumber: 970
 usageRank: 40
-updatedDate: '2026-12-28'
+updatedDate: '2026-12-29'
 pubDate: '2026-12-26'
 draft: false
 

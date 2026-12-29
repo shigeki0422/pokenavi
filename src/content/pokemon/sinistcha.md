@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのヤバソチャ基礎データ
 pokemonName: 'ヤバソチャ'
 dexNumber: 1013
 usageRank: 107
-updatedDate: '2026-12-28'
+updatedDate: '2026-12-29'
 pubDate: '2026-12-26'
 draft: false
 

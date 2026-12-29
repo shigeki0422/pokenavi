@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのランクルス基礎データ
 pokemonName: 'ランクルス'
 dexNumber: 579
 usageRank: 169
-updatedDate: '2026-12-28'
+updatedDate: '2026-12-29'
 pubDate: '2026-12-26'
 draft: false
 

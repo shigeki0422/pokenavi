@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのハッサム基礎データ。
 pokemonName: 'ハッサム'
 dexNumber: 212
 usageRank: 43
-updatedDate: '2026-12-28'
+updatedDate: '2026-12-29'
 pubDate: '2026-12-26'
 draft: false
 

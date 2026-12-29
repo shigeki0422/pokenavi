@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのレジギガス基礎データ
 pokemonName: 'レジギガス'
 dexNumber: 486
 usageRank: 155
-updatedDate: '2026-12-28'
+updatedDate: '2026-12-29'
 pubDate: '2026-12-26'
 draft: false
 

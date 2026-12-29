@@ -1518,7 +1518,7 @@
       "core": {
         "name": "ルカリオ",
         "icon": "0448-00",
-        "rank": 13,
+        "rank": 12,
         "slug": "lucario",
         "suggest": "mega-lucario-z",
         "suggestLabel": "メガルカリオZ",
@@ -1622,7 +1622,7 @@
         {
           "name": "ルカリオ",
           "icon": "0448-00",
-          "rank": 13,
+          "rank": 12,
           "slug": "lucario",
           "suggest": "mega-lucario-z",
           "suggestLabel": "メガルカリオZ",

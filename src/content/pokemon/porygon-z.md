@@ -1,10 +1,10 @@
 ---
 title: 'ポリゴンZ | ポケモンチャンピオンズ 使用率・基礎データ'
-description: 'ポケモンチャンピオンズのポリゴンZ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率49位。'
+description: 'ポケモンチャンピオンズのポリゴンZ基礎データ。種族値・タイプ相性・特性と、技・持ち物・性格・チームメイトの使用率TOP10を掲載。使用率50位。'
 pokemonName: 'ポリゴンZ'
 dexNumber: 474
-usageRank: 49
-updatedDate: '2026-12-28'
+usageRank: 50
+updatedDate: '2026-12-29'
 pubDate: '2026-12-26'
 draft: false
 analysisSlug: 'porygon-z-analysis-m9'
@@ -30,7 +30,7 @@ faq:
       <img src="/images/types/type-00-normal.png" alt="ノーマル" style="width:40px;height:40px;vertical-align:middle" />
     </div>
     <div style="font-size:0.85rem;color:#555">
-      全国図鑑 <strong>No.474</strong>　／　使用率 <strong style="color:#dc2626">49位</strong>
+      全国図鑑 <strong>No.474</strong>　／　使用率 <strong style="color:#dc2626">50位</strong>
     </div>
     <div style="font-size:0.78rem;color:#999;margin-top:4px">データ集計日：2026-12-26</div>
   </div>

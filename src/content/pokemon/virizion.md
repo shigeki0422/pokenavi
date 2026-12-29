@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのビリジオン基礎データ
 pokemonName: 'ビリジオン'
 dexNumber: 640
 usageRank: 150
-updatedDate: '2026-12-28'
+updatedDate: '2026-12-29'
 pubDate: '2026-12-26'
 draft: false
 
