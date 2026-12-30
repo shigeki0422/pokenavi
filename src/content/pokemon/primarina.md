@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのアシレーヌ基礎データ
 pokemonName: 'アシレーヌ'
 dexNumber: 730
 usageRank: 1
-updatedDate: '2026-12-29'
+updatedDate: '2026-12-30'
 pubDate: '2026-12-26'
 draft: false
 

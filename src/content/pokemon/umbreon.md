@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのブラッキー基礎データ
 pokemonName: 'ブラッキー'
 dexNumber: 197
 usageRank: 31
-updatedDate: '2026-12-29'
+updatedDate: '2026-12-30'
 pubDate: '2026-12-26'
 draft: false
 

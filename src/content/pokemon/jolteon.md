@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのサンダース基礎データ
 pokemonName: 'サンダース'
 dexNumber: 135
 usageRank: 177
-updatedDate: '2026-12-29'
+updatedDate: '2026-12-30'
 pubDate: '2026-12-26'
 draft: false
 

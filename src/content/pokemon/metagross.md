@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのメタグロス基礎データ
 pokemonName: 'メタグロス'
 dexNumber: 376
 usageRank: 18
-updatedDate: '2026-12-29'
+updatedDate: '2026-12-30'
 pubDate: '2026-12-26'
 draft: false
 

@@ -10179,6 +10179,11 @@ def _t46_suggest_mu(EX=None):
           _agg is not None and _agg([1.5, -0.5], [80, None]) == {"v": "△", "dep": True})
     _npx = _sh46.which("npx")
     check("46 一覧の記号の照合: npx（tsx）がある", _npx is not None)
+    # npx は --no-install なので tsx が node_modules に無いと 46/47 が落ちる（キャッシュ頼みだと新版公開で外れる）
+    _pkg46 = _j46.load(open(_o46.path.join(_root, "package.json"), encoding="utf-8"))
+    check("46 一覧の記号の照合: tsx が devDependencies にある",
+          "tsx" in _pkg46.get("devDependencies", {})
+          and _o46.path.exists(_o46.path.join(_root, "node_modules", ".bin", "tsx")))
     if not _npx:
         return
     with _tf46.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as _f:
