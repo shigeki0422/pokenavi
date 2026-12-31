@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのサザンドラ基礎データ
 pokemonName: 'サザンドラ'
 dexNumber: 635
 usageRank: 61
-updatedDate: '2026-12-30'
+updatedDate: '2026-12-31'
 pubDate: '2026-12-26'
 draft: false
 
