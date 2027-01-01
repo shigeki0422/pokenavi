@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのヘルガー基礎データ。
 pokemonName: 'ヘルガー'
 dexNumber: 229
 usageRank: 999
-updatedDate: '2026-12-31'
+updatedDate: '2027-01-01'
 pubDate: '2026-12-11'
 draft: false
 

@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのエースバーン基礎デー
 pokemonName: 'エースバーン'
 dexNumber: 815
 usageRank: 25
-updatedDate: '2026-12-31'
+updatedDate: '2027-01-01'
 pubDate: '2026-12-26'
 draft: false
 

@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのグソクムシャ基礎デー
 pokemonName: 'グソクムシャ'
 dexNumber: 768
 usageRank: 3
-updatedDate: '2026-12-31'
+updatedDate: '2027-01-01'
 pubDate: '2026-12-26'
 draft: false
 

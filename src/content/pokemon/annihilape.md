@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのコノヨザル基礎データ
 pokemonName: 'コノヨザル'
 dexNumber: 979
 usageRank: 73
-updatedDate: '2026-12-31'
+updatedDate: '2027-01-01'
 pubDate: '2026-12-26'
 draft: false
 

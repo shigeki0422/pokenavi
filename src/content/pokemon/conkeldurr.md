@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのローブシン基礎データ
 pokemonName: 'ローブシン'
 dexNumber: 534
 usageRank: 106
-updatedDate: '2026-12-31'
+updatedDate: '2027-01-01'
 pubDate: '2026-12-26'
 draft: false
 analysisSlug: 'conkeldurr-analysis-m2'

@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのツンベアー基礎データ
 pokemonName: 'ツンベアー'
 dexNumber: 614
 usageRank: 999
-updatedDate: '2026-12-31'
+updatedDate: '2027-01-01'
 pubDate: '2026-05-24'
 draft: false
 

@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのオニゴーリ基礎データ
 pokemonName: 'オニゴーリ'
 dexNumber: 362
 usageRank: 165
-updatedDate: '2026-12-31'
+updatedDate: '2027-01-01'
 pubDate: '2026-12-26'
 draft: false
 

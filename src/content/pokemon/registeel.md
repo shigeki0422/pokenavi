@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのレジスチル基礎データ
 pokemonName: 'レジスチル'
 dexNumber: 379
 usageRank: 71
-updatedDate: '2026-12-31'
+updatedDate: '2027-01-01'
 pubDate: '2026-12-26'
 draft: false
 
