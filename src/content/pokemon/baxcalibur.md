@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのセグレイブ基礎データ
 pokemonName: 'セグレイブ'
 dexNumber: 998
 usageRank: 26
-updatedDate: '2027-01-01'
+updatedDate: '2027-01-02'
 pubDate: '2026-12-26'
 draft: false
 

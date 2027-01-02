@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのイキリンコ(グリーン)�
 pokemonName: 'イキリンコ(グリーン)'
 dexNumber: 931
 usageRank: 999
-updatedDate: '2027-01-01'
+updatedDate: '2027-01-02'
 pubDate: '2026-05-24'
 draft: false
 

@@ -4,7 +4,7 @@ description: 'ポケモンチャンピオンズのヘイラッシャ基礎デー
 pokemonName: 'ヘイラッシャ'
 dexNumber: 977
 usageRank: 27
-updatedDate: '2027-01-01'
+updatedDate: '2027-01-02'
 pubDate: '2026-12-26'
 draft: false
 analysisSlug: 'dondozo-analysis-m9'
